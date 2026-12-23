@@ -1,0 +1,1275 @@
+{
+ "topics": [
+  {
+   "id": "abc",
+   "title": "ABC",
+   "picture": "letter_abc",
+   "color": "FF6B6B",
+   "letters": true,
+   "lessons": [
+    [
+     {
+      "word": "A",
+      "example": "apple",
+      "sentence": "A is for apple.",
+      "ask": "Find the letter A.",
+      "id": "abc_a",
+      "picture": "red_apple"
+     },
+     {
+      "word": "B",
+      "example": "ball",
+      "sentence": "B is for ball.",
+      "ask": "Find the letter B.",
+      "id": "abc_b",
+      "picture": "soccer_ball"
+     },
+     {
+      "word": "C",
+      "example": "cat",
+      "sentence": "C is for cat.",
+      "ask": "Find the letter C.",
+      "id": "abc_c",
+      "picture": "cat"
+     },
+     {
+      "word": "D",
+      "example": "dog",
+      "sentence": "D is for dog.",
+      "ask": "Find the letter D.",
+      "id": "abc_d",
+      "picture": "dog"
+     }
+    ],
+    [
+     {
+      "word": "E",
+      "example": "egg",
+      "sentence": "E is for egg.",
+      "ask": "Find the letter E.",
+      "id": "abc_e",
+      "picture": "egg"
+     },
+     {
+      "word": "F",
+      "example": "fish",
+      "sentence": "F is for fish.",
+      "ask": "Find the letter F.",
+      "id": "abc_f",
+      "picture": "fish"
+     },
+     {
+      "word": "G",
+      "example": "goat",
+      "sentence": "G is for goat.",
+      "ask": "Find the letter G.",
+      "id": "abc_g",
+      "picture": "goat"
+     },
+     {
+      "word": "H",
+      "example": "house",
+      "sentence": "H is for house.",
+      "ask": "Find the letter H.",
+      "id": "abc_h",
+      "picture": "house"
+     }
+    ],
+    [
+     {
+      "word": "I",
+      "example": "ice cream",
+      "sentence": "I is for ice cream.",
+      "ask": "Find the letter I.",
+      "id": "abc_i",
+      "picture": "soft_ice_cream"
+     },
+     {
+      "word": "J",
+      "example": "jeans",
+      "sentence": "J is for jeans.",
+      "ask": "Find the letter J.",
+      "id": "abc_j",
+      "picture": "jeans"
+     },
+     {
+      "word": "K",
+      "example": "kite",
+      "sentence": "K is for kite.",
+      "ask": "Find the letter K.",
+      "id": "abc_k",
+      "picture": "kite"
+     },
+     {
+      "word": "L",
+      "example": "lion",
+      "sentence": "L is for lion.",
+      "ask": "Find the letter L.",
+      "id": "abc_l",
+      "picture": "lion"
+     }
+    ],
+    [
+     {
+      "word": "M",
+      "example": "moon",
+      "sentence": "M is for moon.",
+      "ask": "Find the letter M.",
+      "id": "abc_m",
+      "picture": "full_moon_face"
+     },
+     {
+      "word": "N",
+      "example": "nose",
+      "sentence": "N is for nose.",
+      "ask": "Find the letter N.",
+      "id": "abc_n",
+      "picture": "nose"
+     },
+     {
+      "word": "O",
+      "example": "orange",
+      "sentence": "O is for orange.",
+      "ask": "Find the letter O.",
+      "id": "abc_o",
+      "picture": "tangerine"
+     },
+     {
+      "word": "P",
+      "example": "pencil",
+      "sentence": "P is for pencil.",
+      "ask": "Find the letter P.",
+      "id": "abc_p",
+      "picture": "pencil"
+     }
+    ],
+    [
+     {
+      "word": "Q",
+      "example": "queen",
+      "sentence": "Q is for queen.",
+      "ask": "Find the letter Q.",
+      "id": "abc_q",
+      "picture": "princess"
+     },
+     {
+      "word": "R",
+      "example": "rabbit",
+      "sentence": "R is for rabbit.",
+      "ask": "Find the letter R.",
+      "id": "abc_r",
+      "picture": "rabbit"
+     },
+     {
+      "word": "S",
+      "example": "sun",
+      "sentence": "S is for sun.",
+      "ask": "Find the letter S.",
+      "id": "abc_s",
+      "picture": "sun"
+     },
+     {
+      "word": "T",
+      "example": "tree",
+      "sentence": "T is for tree.",
+      "ask": "Find the letter T.",
+      "id": "abc_t",
+      "picture": "deciduous_tree"
+     }
+    ],
+    [
+     {
+      "word": "U",
+      "example": "umbrella",
+      "sentence": "U is for umbrella.",
+      "ask": "Find the letter U.",
+      "id": "abc_u",
+      "picture": "umbrella"
+     },
+     {
+      "word": "V",
+      "example": "van",
+      "sentence": "V is for van.",
+      "ask": "Find the letter V.",
+      "id": "abc_v",
+      "picture": "minibus"
+     },
+     {
+      "word": "W",
+      "example": "watermelon",
+      "sentence": "W is for watermelon.",
+      "ask": "Find the letter W.",
+      "id": "abc_w",
+      "picture": "watermelon"
+     }
+    ],
+    [
+     {
+      "word": "X",
+      "example": "fox",
+      "sentence": "Fox ends with X.",
+      "ask": "Find the letter X.",
+      "id": "abc_x",
+      "picture": "fox"
+     },
+     {
+      "word": "Y",
+      "example": "yo-yo",
+      "sentence": "Y is for yo-yo.",
+      "ask": "Find the letter Y.",
+      "id": "abc_y",
+      "picture": "yo_yo"
+     },
+     {
+      "word": "Z",
+      "example": "zebra",
+      "sentence": "Z is for zebra.",
+      "ask": "Find the letter Z.",
+      "id": "abc_z",
+      "picture": "zebra"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "hello",
+   "title": "Nice Words",
+   "picture": "waving_hand",
+   "color": "FF9F43",
+   "letters": false,
+   "lessons": [
+    [
+     {
+      "word": "hello",
+      "sentence": "Hello, my friend!",
+      "ask": "Which one is hello?",
+      "id": "hello_hello",
+      "picture": "waving_hand"
+     },
+     {
+      "word": "please",
+      "sentence": "Yes, please.",
+      "ask": "Which one is please?",
+      "id": "hello_please",
+      "picture": "palms_up_together"
+     },
+     {
+      "word": "thank you",
+      "sentence": "Thank you very much.",
+      "ask": "Which one is thank you?",
+      "id": "hello_thank_you",
+      "picture": "folded_hands"
+     },
+     {
+      "word": "sorry",
+      "sentence": "I am sorry.",
+      "ask": "Which one is sorry?",
+      "id": "hello_sorry",
+      "picture": "pensive_face"
+     }
+    ],
+    [
+     {
+      "word": "yes",
+      "sentence": "Yes, I can.",
+      "ask": "Which one is yes?",
+      "id": "hello_yes",
+      "picture": "thumbs_up"
+     },
+     {
+      "word": "no",
+      "sentence": "No, thank you.",
+      "ask": "Which one is no?",
+      "id": "hello_no",
+      "picture": "thumbs_down"
+     },
+     {
+      "word": "good morning",
+      "sentence": "Good morning, Mom!",
+      "ask": "Which one is good morning?",
+      "id": "hello_good_morning",
+      "picture": "sunrise"
+     },
+     {
+      "word": "good night",
+      "sentence": "Good night, Dad!",
+      "ask": "Which one is good night?",
+      "id": "hello_good_night",
+      "picture": "night_with_stars"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "numbers",
+   "title": "Numbers",
+   "picture": "number_3",
+   "color": "4D9DE0",
+   "letters": false,
+   "lessons": [
+    [
+     {
+      "word": "one",
+      "sentence": "I see one apple.",
+      "ask": "Find one.",
+      "id": "numbers_one",
+      "picture": "number_1"
+     },
+     {
+      "word": "two",
+      "sentence": "I see two apples.",
+      "ask": "Find two.",
+      "id": "numbers_two",
+      "picture": "number_2"
+     },
+     {
+      "word": "three",
+      "sentence": "I see three apples.",
+      "ask": "Find three.",
+      "id": "numbers_three",
+      "picture": "number_3"
+     },
+     {
+      "word": "four",
+      "sentence": "I see four apples.",
+      "ask": "Find four.",
+      "id": "numbers_four",
+      "picture": "number_4"
+     },
+     {
+      "word": "five",
+      "sentence": "I see five apples.",
+      "ask": "Find five.",
+      "id": "numbers_five",
+      "picture": "number_5"
+     }
+    ],
+    [
+     {
+      "word": "six",
+      "sentence": "I see six apples.",
+      "ask": "Find six.",
+      "id": "numbers_six",
+      "picture": "number_6"
+     },
+     {
+      "word": "seven",
+      "sentence": "I see seven apples.",
+      "ask": "Find seven.",
+      "id": "numbers_seven",
+      "picture": "number_7"
+     },
+     {
+      "word": "eight",
+      "sentence": "I see eight apples.",
+      "ask": "Find eight.",
+      "id": "numbers_eight",
+      "picture": "number_8"
+     },
+     {
+      "word": "nine",
+      "sentence": "I see nine apples.",
+      "ask": "Find nine.",
+      "id": "numbers_nine",
+      "picture": "number_9"
+     },
+     {
+      "word": "ten",
+      "sentence": "I see ten apples.",
+      "ask": "Find ten.",
+      "id": "numbers_ten",
+      "picture": "number_10"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "colors",
+   "title": "Colors",
+   "picture": "artist_palette",
+   "color": "9B5DE5",
+   "letters": false,
+   "lessons": [
+    [
+     {
+      "word": "red",
+      "sentence": "It is red.",
+      "ask": "Find the color red.",
+      "id": "colors_red",
+      "picture": "color_e53935"
+     },
+     {
+      "word": "blue",
+      "sentence": "It is blue.",
+      "ask": "Find the color blue.",
+      "id": "colors_blue",
+      "picture": "color_1e88e5"
+     },
+     {
+      "word": "yellow",
+      "sentence": "It is yellow.",
+      "ask": "Find the color yellow.",
+      "id": "colors_yellow",
+      "picture": "color_fdd835"
+     },
+     {
+      "word": "green",
+      "sentence": "It is green.",
+      "ask": "Find the color green.",
+      "id": "colors_green",
+      "picture": "color_43a047"
+     }
+    ],
+    [
+     {
+      "word": "orange",
+      "sentence": "It is orange.",
+      "ask": "Find the color orange.",
+      "id": "colors_orange",
+      "picture": "color_fb8c00"
+     },
+     {
+      "word": "purple",
+      "sentence": "It is purple.",
+      "ask": "Find the color purple.",
+      "id": "colors_purple",
+      "picture": "color_8e24aa"
+     },
+     {
+      "word": "black",
+      "sentence": "It is black.",
+      "ask": "Find the color black.",
+      "id": "colors_black",
+      "picture": "color_2b2b2b"
+     },
+     {
+      "word": "white",
+      "sentence": "It is white.",
+      "ask": "Find the color white.",
+      "id": "colors_white",
+      "picture": "color_ffffff"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "animals",
+   "title": "Animals",
+   "picture": "lion",
+   "color": "43AA8B",
+   "letters": false,
+   "lessons": [
+    [
+     {
+      "word": "cat",
+      "sentence": "It is a cat.",
+      "ask": "Where is the cat?",
+      "id": "animals_cat",
+      "picture": "cat"
+     },
+     {
+      "word": "dog",
+      "sentence": "It is a dog.",
+      "ask": "Where is the dog?",
+      "id": "animals_dog",
+      "picture": "dog"
+     },
+     {
+      "word": "bird",
+      "sentence": "It is a bird.",
+      "ask": "Where is the bird?",
+      "id": "animals_bird",
+      "picture": "bird"
+     },
+     {
+      "word": "fish",
+      "sentence": "It is a fish.",
+      "ask": "Where is the fish?",
+      "id": "animals_fish",
+      "picture": "fish"
+     }
+    ],
+    [
+     {
+      "word": "cow",
+      "sentence": "It is a cow.",
+      "ask": "Where is the cow?",
+      "id": "animals_cow",
+      "picture": "cow"
+     },
+     {
+      "word": "horse",
+      "sentence": "It is a horse.",
+      "ask": "Where is the horse?",
+      "id": "animals_horse",
+      "picture": "horse"
+     },
+     {
+      "word": "sheep",
+      "sentence": "It is a sheep.",
+      "ask": "Where is the sheep?",
+      "id": "animals_sheep",
+      "picture": "ewe"
+     },
+     {
+      "word": "duck",
+      "sentence": "It is a duck.",
+      "ask": "Where is the duck?",
+      "id": "animals_duck",
+      "picture": "duck"
+     }
+    ],
+    [
+     {
+      "word": "lion",
+      "sentence": "It is a lion.",
+      "ask": "Where is the lion?",
+      "id": "animals_lion",
+      "picture": "lion"
+     },
+     {
+      "word": "elephant",
+      "sentence": "It is an elephant.",
+      "ask": "Where is the elephant?",
+      "id": "animals_elephant",
+      "picture": "elephant"
+     },
+     {
+      "word": "monkey",
+      "sentence": "It is a monkey.",
+      "ask": "Where is the monkey?",
+      "id": "animals_monkey",
+      "picture": "monkey"
+     },
+     {
+      "word": "rabbit",
+      "sentence": "It is a rabbit.",
+      "ask": "Where is the rabbit?",
+      "id": "animals_rabbit",
+      "picture": "rabbit"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "family",
+   "title": "My Family",
+   "picture": "man_woman_boy_girl",
+   "color": "F15BB5",
+   "letters": false,
+   "lessons": [
+    [
+     {
+      "word": "mother",
+      "sentence": "This is my mother.",
+      "ask": "Where is the mother?",
+      "id": "family_mother",
+      "picture": "woman"
+     },
+     {
+      "word": "father",
+      "sentence": "This is my father.",
+      "ask": "Where is the father?",
+      "id": "family_father",
+      "picture": "man"
+     },
+     {
+      "word": "sister",
+      "sentence": "This is my sister.",
+      "ask": "Where is the sister?",
+      "id": "family_sister",
+      "picture": "girl"
+     },
+     {
+      "word": "brother",
+      "sentence": "This is my brother.",
+      "ask": "Where is the brother?",
+      "id": "family_brother",
+      "picture": "boy"
+     }
+    ],
+    [
+     {
+      "word": "grandmother",
+      "sentence": "This is my grandmother.",
+      "ask": "Where is the grandmother?",
+      "id": "family_grandmother",
+      "picture": "old_woman"
+     },
+     {
+      "word": "grandfather",
+      "sentence": "This is my grandfather.",
+      "ask": "Where is the grandfather?",
+      "id": "family_grandfather",
+      "picture": "old_man"
+     },
+     {
+      "word": "baby",
+      "sentence": "It is a baby.",
+      "ask": "Where is the baby?",
+      "id": "family_baby",
+      "picture": "baby"
+     },
+     {
+      "word": "friend",
+      "sentence": "This is my friend.",
+      "ask": "Where is the friend?",
+      "id": "family_friend",
+      "picture": "child"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "body",
+   "title": "My Body",
+   "picture": "eye",
+   "color": "FF8FA3",
+   "letters": false,
+   "lessons": [
+    [
+     {
+      "word": "eye",
+      "sentence": "This is my eye.",
+      "ask": "Where is the eye?",
+      "id": "body_eye",
+      "picture": "eye"
+     },
+     {
+      "word": "ear",
+      "sentence": "This is my ear.",
+      "ask": "Where is the ear?",
+      "id": "body_ear",
+      "picture": "ear"
+     },
+     {
+      "word": "nose",
+      "sentence": "This is my nose.",
+      "ask": "Where is the nose?",
+      "id": "body_nose",
+      "picture": "nose"
+     },
+     {
+      "word": "mouth",
+      "sentence": "This is my mouth.",
+      "ask": "Where is the mouth?",
+      "id": "body_mouth",
+      "picture": "mouth"
+     }
+    ],
+    [
+     {
+      "word": "hand",
+      "sentence": "This is my hand.",
+      "ask": "Where is the hand?",
+      "id": "body_hand",
+      "picture": "hand_with_fingers_splayed"
+     },
+     {
+      "word": "foot",
+      "sentence": "This is my foot.",
+      "ask": "Where is the foot?",
+      "id": "body_foot",
+      "picture": "foot"
+     },
+     {
+      "word": "leg",
+      "sentence": "This is my leg.",
+      "ask": "Where is the leg?",
+      "id": "body_leg",
+      "picture": "leg"
+     },
+     {
+      "word": "tooth",
+      "sentence": "This is my tooth.",
+      "ask": "Where is the tooth?",
+      "id": "body_tooth",
+      "picture": "tooth"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "food",
+   "title": "Food",
+   "picture": "red_apple",
+   "color": "E76F51",
+   "letters": false,
+   "lessons": [
+    [
+     {
+      "word": "apple",
+      "sentence": "I like apples.",
+      "ask": "Where is the apple?",
+      "id": "food_apple",
+      "picture": "red_apple"
+     },
+     {
+      "word": "banana",
+      "sentence": "I like bananas.",
+      "ask": "Where is the banana?",
+      "id": "food_banana",
+      "picture": "banana"
+     },
+     {
+      "word": "bread",
+      "sentence": "I like bread.",
+      "ask": "Where is the bread?",
+      "id": "food_bread",
+      "picture": "bread"
+     },
+     {
+      "word": "milk",
+      "sentence": "I like milk.",
+      "ask": "Where is the milk?",
+      "id": "food_milk",
+      "picture": "glass_of_milk"
+     }
+    ],
+    [
+     {
+      "word": "egg",
+      "sentence": "I like eggs.",
+      "ask": "Where is the egg?",
+      "id": "food_egg",
+      "picture": "egg"
+     },
+     {
+      "word": "rice",
+      "sentence": "I like rice.",
+      "ask": "Where is the rice?",
+      "id": "food_rice",
+      "picture": "cooked_rice"
+     },
+     {
+      "word": "carrot",
+      "sentence": "I like carrots.",
+      "ask": "Where is the carrot?",
+      "id": "food_carrot",
+      "picture": "carrot"
+     },
+     {
+      "word": "cheese",
+      "sentence": "I like cheese.",
+      "ask": "Where is the cheese?",
+      "id": "food_cheese",
+      "picture": "cheese_wedge"
+     }
+    ],
+    [
+     {
+      "word": "grapes",
+      "sentence": "I like grapes.",
+      "ask": "Where is the grapes?",
+      "id": "food_grapes",
+      "picture": "grapes"
+     },
+     {
+      "word": "cake",
+      "sentence": "I like cake.",
+      "ask": "Where is the cake?",
+      "id": "food_cake",
+      "picture": "shortcake"
+     },
+     {
+      "word": "tomato",
+      "sentence": "I like tomatoes.",
+      "ask": "Where is the tomato?",
+      "id": "food_tomato",
+      "picture": "tomato"
+     },
+     {
+      "word": "mango",
+      "sentence": "I like mangoes.",
+      "ask": "Where is the mango?",
+      "id": "food_mango",
+      "picture": "mango"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "home",
+   "title": "My Home",
+   "picture": "house_with_garden",
+   "color": "6A994E",
+   "letters": false,
+   "lessons": [
+    [
+     {
+      "word": "house",
+      "sentence": "This is a house.",
+      "ask": "Where is the house?",
+      "id": "home_house",
+      "picture": "house"
+     },
+     {
+      "word": "door",
+      "sentence": "This is a door.",
+      "ask": "Where is the door?",
+      "id": "home_door",
+      "picture": "door"
+     },
+     {
+      "word": "bed",
+      "sentence": "This is a bed.",
+      "ask": "Where is the bed?",
+      "id": "home_bed",
+      "picture": "bed"
+     },
+     {
+      "word": "chair",
+      "sentence": "This is a chair.",
+      "ask": "Where is the chair?",
+      "id": "home_chair",
+      "picture": "chair"
+     }
+    ],
+    [
+     {
+      "word": "window",
+      "sentence": "This is a window.",
+      "ask": "Where is the window?",
+      "id": "home_window",
+      "picture": "window"
+     },
+     {
+      "word": "clock",
+      "sentence": "This is a clock.",
+      "ask": "Where is the clock?",
+      "id": "home_clock",
+      "picture": "mantelpiece_clock"
+     },
+     {
+      "word": "key",
+      "sentence": "This is a key.",
+      "ask": "Where is the key?",
+      "id": "home_key",
+      "picture": "key"
+     },
+     {
+      "word": "spoon",
+      "sentence": "This is a spoon.",
+      "ask": "Where is the spoon?",
+      "id": "home_spoon",
+      "picture": "spoon"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "school",
+   "title": "School",
+   "picture": "backpack",
+   "color": "3A86FF",
+   "letters": false,
+   "lessons": [
+    [
+     {
+      "word": "book",
+      "sentence": "I have a book.",
+      "ask": "Where is the book?",
+      "id": "school_book",
+      "picture": "orange_book"
+     },
+     {
+      "word": "pencil",
+      "sentence": "I have a pencil.",
+      "ask": "Where is the pencil?",
+      "id": "school_pencil",
+      "picture": "pencil"
+     },
+     {
+      "word": "bag",
+      "sentence": "I have a bag.",
+      "ask": "Where is the bag?",
+      "id": "school_bag",
+      "picture": "backpack"
+     },
+     {
+      "word": "ruler",
+      "sentence": "I have a ruler.",
+      "ask": "Where is the ruler?",
+      "id": "school_ruler",
+      "picture": "straight_ruler"
+     }
+    ],
+    [
+     {
+      "word": "crayon",
+      "sentence": "I have a crayon.",
+      "ask": "Where is the crayon?",
+      "id": "school_crayon",
+      "picture": "crayon"
+     },
+     {
+      "word": "teacher",
+      "sentence": "I have a teacher.",
+      "ask": "Where is the teacher?",
+      "id": "school_teacher",
+      "picture": "woman_teacher"
+     },
+     {
+      "word": "bell",
+      "sentence": "I hear a bell.",
+      "ask": "Where is the bell?",
+      "id": "school_bell",
+      "picture": "bell"
+     },
+     {
+      "word": "school",
+      "sentence": "I like my school.",
+      "ask": "Where is the school?",
+      "id": "school_school",
+      "picture": "school"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "clothes",
+   "title": "Clothes",
+   "picture": "t_shirt",
+   "color": "00A6A6",
+   "letters": false,
+   "lessons": [
+    [
+     {
+      "word": "shirt",
+      "sentence": "I have a shirt.",
+      "ask": "Where is the shirt?",
+      "id": "clothes_shirt",
+      "picture": "t_shirt"
+     },
+     {
+      "word": "dress",
+      "sentence": "I have a dress.",
+      "ask": "Where is the dress?",
+      "id": "clothes_dress",
+      "picture": "dress"
+     },
+     {
+      "word": "shoe",
+      "sentence": "I have a shoe.",
+      "ask": "Where is the shoe?",
+      "id": "clothes_shoe",
+      "picture": "running_shoe"
+     },
+     {
+      "word": "cap",
+      "sentence": "I have a cap.",
+      "ask": "Where is the cap?",
+      "id": "clothes_cap",
+      "picture": "billed_cap"
+     }
+    ],
+    [
+     {
+      "word": "coat",
+      "sentence": "I have a coat.",
+      "ask": "Where is the coat?",
+      "id": "clothes_coat",
+      "picture": "coat"
+     },
+     {
+      "word": "sock",
+      "sentence": "I have socks.",
+      "ask": "Where is the sock?",
+      "id": "clothes_sock",
+      "picture": "socks"
+     },
+     {
+      "word": "scarf",
+      "sentence": "I have a scarf.",
+      "ask": "Where is the scarf?",
+      "id": "clothes_scarf",
+      "picture": "scarf"
+     },
+     {
+      "word": "glove",
+      "sentence": "I have gloves.",
+      "ask": "Where is the glove?",
+      "id": "clothes_glove",
+      "picture": "gloves"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "go",
+   "title": "Things That Go",
+   "picture": "automobile",
+   "color": "F3722C",
+   "letters": false,
+   "lessons": [
+    [
+     {
+      "word": "car",
+      "sentence": "I see a car.",
+      "ask": "Where is the car?",
+      "id": "go_car",
+      "picture": "automobile"
+     },
+     {
+      "word": "bus",
+      "sentence": "I see a bus.",
+      "ask": "Where is the bus?",
+      "id": "go_bus",
+      "picture": "bus"
+     },
+     {
+      "word": "bike",
+      "sentence": "I see a bike.",
+      "ask": "Where is the bike?",
+      "id": "go_bike",
+      "picture": "bicycle"
+     },
+     {
+      "word": "train",
+      "sentence": "I see a train.",
+      "ask": "Where is the train?",
+      "id": "go_train",
+      "picture": "locomotive"
+     }
+    ],
+    [
+     {
+      "word": "boat",
+      "sentence": "I see a boat.",
+      "ask": "Where is the boat?",
+      "id": "go_boat",
+      "picture": "sailboat"
+     },
+     {
+      "word": "plane",
+      "sentence": "I see a plane.",
+      "ask": "Where is the plane?",
+      "id": "go_plane",
+      "picture": "airplane"
+     },
+     {
+      "word": "truck",
+      "sentence": "I see a truck.",
+      "ask": "Where is the truck?",
+      "id": "go_truck",
+      "picture": "delivery_truck"
+     },
+     {
+      "word": "rocket",
+      "sentence": "I see a rocket.",
+      "ask": "Where is the rocket?",
+      "id": "go_rocket",
+      "picture": "rocket"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "outside",
+   "title": "Outside",
+   "picture": "rainbow",
+   "color": "4CC9F0",
+   "letters": false,
+   "lessons": [
+    [
+     {
+      "word": "sun",
+      "sentence": "I see the sun.",
+      "ask": "Where is the sun?",
+      "id": "outside_sun",
+      "picture": "sun"
+     },
+     {
+      "word": "moon",
+      "sentence": "I see the moon.",
+      "ask": "Where is the moon?",
+      "id": "outside_moon",
+      "picture": "crescent_moon"
+     },
+     {
+      "word": "star",
+      "sentence": "I see the star.",
+      "ask": "Where is the star?",
+      "id": "outside_star",
+      "picture": "star"
+     },
+     {
+      "word": "cloud",
+      "sentence": "I see the cloud.",
+      "ask": "Where is the cloud?",
+      "id": "outside_cloud",
+      "picture": "cloud"
+     }
+    ],
+    [
+     {
+      "word": "tree",
+      "sentence": "I see the tree.",
+      "ask": "Where is the tree?",
+      "id": "outside_tree",
+      "picture": "deciduous_tree"
+     },
+     {
+      "word": "flower",
+      "sentence": "I see the flower.",
+      "ask": "Where is the flower?",
+      "id": "outside_flower",
+      "picture": "tulip"
+     },
+     {
+      "word": "rain",
+      "sentence": "I see the rain.",
+      "ask": "Where is the rain?",
+      "id": "outside_rain",
+      "picture": "cloud_with_rain"
+     },
+     {
+      "word": "snow",
+      "sentence": "I see the snow.",
+      "ask": "Where is the snow?",
+      "id": "outside_snow",
+      "picture": "snowflake"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "feelings",
+   "title": "Feelings",
+   "picture": "grinning_face_with_smiling_eyes",
+   "color": "FFB703",
+   "letters": false,
+   "lessons": [
+    [
+     {
+      "word": "happy",
+      "sentence": "I am happy.",
+      "ask": "Find the happy face.",
+      "id": "feelings_happy",
+      "picture": "grinning_face_with_smiling_eyes"
+     },
+     {
+      "word": "sad",
+      "sentence": "I am sad.",
+      "ask": "Find the sad face.",
+      "id": "feelings_sad",
+      "picture": "crying_face"
+     },
+     {
+      "word": "angry",
+      "sentence": "I am angry.",
+      "ask": "Find the angry face.",
+      "id": "feelings_angry",
+      "picture": "pouting_face"
+     },
+     {
+      "word": "sleepy",
+      "sentence": "I am sleepy.",
+      "ask": "Find the sleepy face.",
+      "id": "feelings_sleepy",
+      "picture": "sleeping_face"
+     }
+    ],
+    [
+     {
+      "word": "hungry",
+      "sentence": "I am hungry.",
+      "ask": "Find the hungry face.",
+      "id": "feelings_hungry",
+      "picture": "face_savoring_food"
+     },
+     {
+      "word": "scared",
+      "sentence": "I am scared.",
+      "ask": "Find the scared face.",
+      "id": "feelings_scared",
+      "picture": "face_screaming_in_fear"
+     },
+     {
+      "word": "sick",
+      "sentence": "I am sick.",
+      "ask": "Find the sick face.",
+      "id": "feelings_sick",
+      "picture": "face_with_thermometer"
+     },
+     {
+      "word": "cold",
+      "sentence": "I am cold.",
+      "ask": "Find the cold face.",
+      "id": "feelings_cold",
+      "picture": "cold_face"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "actions",
+   "title": "I Can",
+   "picture": "person_running",
+   "color": "8338EC",
+   "letters": false,
+   "lessons": [
+    [
+     {
+      "word": "run",
+      "sentence": "I can run.",
+      "ask": "Who can run?",
+      "id": "actions_run",
+      "picture": "person_running"
+     },
+     {
+      "word": "walk",
+      "sentence": "I can walk.",
+      "ask": "Who can walk?",
+      "id": "actions_walk",
+      "picture": "person_walking"
+     },
+     {
+      "word": "swim",
+      "sentence": "I can swim.",
+      "ask": "Who can swim?",
+      "id": "actions_swim",
+      "picture": "person_swimming"
+     },
+     {
+      "word": "sleep",
+      "sentence": "I can sleep.",
+      "ask": "Who can sleep?",
+      "id": "actions_sleep",
+      "picture": "person_in_bed"
+     }
+    ],
+    [
+     {
+      "word": "dance",
+      "sentence": "I can dance.",
+      "ask": "Who can dance?",
+      "id": "actions_dance",
+      "picture": "woman_dancing"
+     },
+     {
+      "word": "climb",
+      "sentence": "I can climb.",
+      "ask": "Who can climb?",
+      "id": "actions_climb",
+      "picture": "person_climbing"
+     },
+     {
+      "word": "ride",
+      "sentence": "I can ride.",
+      "ask": "Who can ride?",
+      "id": "actions_ride",
+      "picture": "person_biking"
+     },
+     {
+      "word": "write",
+      "sentence": "I can write.",
+      "ask": "Who can write?",
+      "id": "actions_write",
+      "picture": "writing_hand"
+     }
+    ]
+   ]
+  }
+ ]
+}

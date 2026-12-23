@@ -1,43 +1,30 @@
 # Kids English Adventure
 
-An offline Flutter app that teaches English to children aged 3 to 11 through
-short, age-adapted lessons with **Pip**, a friendly mascot who speaks and listens.
+An offline app that teaches first English words to young children, with Pip the parrot.
 
-## What's inside
+## How it works
 
-- **5 age tracks** (Little Listeners → Confident Communicators), about 150 lessons
-  with vocabulary, phonics, grammar, sentence patterns, conversations and stories.
-- **Interactive sessions and games:** animal/home/classroom hunts, word match,
-  sentence builder, listen-and-do, drag-and-drop scenes, values challenges.
-- **Speaking practice:** text-to-speech for Pip's voice (`flutter_tts`) and
-  speech recognition for the child's answers (`speech_to_text`), always with a
-  touch fallback.
-- **Adaptive learning ("Adventure Brain"):** tracks mastery and recommends the next lesson.
-- **Rewards, child profiles, and a parent area** behind a parent gate, with learning reports.
-- Values and Islamic manners content woven into lessons.
-
-Everything runs on-device. Login, sync and the AI tutor are local/mock
-implementations; there is no backend server yet.
-
-## Tech stack
-
-- Flutter **3.47.0** (Dart 3.13). Newer Flutter versions (3.50+) currently break
-  some widget tests and show deprecation warnings for `package:flutter/material.dart`.
-- State: `flutter_riverpod` · Routing: `go_router` · Storage: `shared_preferences`
-- Fonts (bundled in `google_fonts/`): Fredoka and Nunito
+- **One menu.** A big Play button always opens the next lesson; topic cards below open any topic. No sign-up or profiles.
+- **15 topics, 37 short lessons:** ABC, nice words, numbers, colors, animals, family, body, food,
+  home, school, clothes, things that go, outside, feelings and actions.
+- **Every lesson has the same steps:** look and listen, find the picture, read the word,
+  make the sentence, get a star. A wrong tap just asks again.
+- **Recorded voice for every word and sentence,** bundled in the app. No internet, microphone or permissions needed.
+- **Parents page** behind a sum: progress, sound effects, start again.
 
 ## Project layout
 
 ```
-lib/
-  core/        theme, routing, services (audio, speech, storage), experience engine
-  features/    one folder per feature (curriculum, games, vocabulary, phonics,
-               stories, rewards, parent, child_profile, ai_tutor, ...)
-test/
-  unit/ widget/ integration/ core_validation/   automated tests
-  golden/      screenshot (golden) tests
-  reports/     design, curriculum and QA audit reports
+lib/main.dart               starts the app
+lib/features/learn/         the whole app: content, lesson plan, voice, screens
+assets/learn/               lesson content, pictures, recorded voice
+tool/build_learning_assets.py   add or change words here, then rebuild assets/learn
+test/learn/                 plays every lesson on three screen sizes
 ```
+
+The other folders in `lib/` are the earlier version of the app. `main.dart` no longer uses them.
+
+Built with Flutter **3.47.0**. Pictures: Microsoft Fluent Emoji (MIT). Voice: Kokoro-82M (Apache 2.0).
 
 ## Running
 
@@ -82,7 +69,6 @@ works for local testing but is rejected by Google Play.
 
 ## Store notes
 
-- The app is aimed at children, so Google Play's **Families policy** applies, and the
-  Data safety form must say that microphone audio is used for speech recognition.
+- The app is aimed at children, so Google Play's **Families policy** applies. It collects no data.
 - Android application ID: `com.kidsenglishadventure.app.kids_english_adventure`.
   It cannot be changed after the first Play Store upload.

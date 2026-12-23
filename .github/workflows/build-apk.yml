@@ -2,14 +2,19 @@ name: Build APK
 
 on:
   push:
-    branches: [main, master, release-readiness]
+    branches: [main, master, release-readiness, simple-kids-app]
   pull_request:
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    permissions:
+      contents: write # to attach the APK to the preview release
     steps:
       - uses: actions/checkout@v4
 
@@ -32,7 +37,7 @@ jobs:
 
       # Golden (screenshot) tests are left out: they only match on the OS they were recorded on.
       - name: Tests
-        run: flutter test test/unit test/widget test/integration test/core_validation test/widget_test.dart
+        run: flutter test test/unit test/widget test/integration test/core_validation test/learn
 
       - name: Build release APK
         run: flutter build apk --release
@@ -43,3 +48,14 @@ jobs:
           name: kids-english-adventure-apk
           path: build/app/outputs/flutter-apk/app-release.apk
           retention-days: 30
+
+      # A plain .apk link that opens on a phone, without a GitHub login or a zip.
+      - name: Publish APK to the preview release
+        if: github.event_name == 'push' && github.ref_name == 'simple-kids-app'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp build/app/outputs/flutter-apk/app-release.apk kids-english-adventure.apk
+          gh release view preview >/dev/null 2>&1 || gh release create preview --prerelease \
+            --target "$GITHUB_SHA" --title "Preview build" --notes "Latest test build. Not signed for Google Play."
+          gh release upload preview kids-english-adventure.apk --clobber

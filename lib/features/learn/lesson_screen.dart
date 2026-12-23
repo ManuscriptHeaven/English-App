@@ -1,0 +1,625 @@
+import 'dart:async';
+import 'dart:math';
+
+import 'package:flutter/material.dart';
+
+import 'content.dart';
+import 'lesson_plan.dart';
+import 'progress.dart';
+import 'voice.dart';
+import 'widgets.dart';
+
+/// Runs one lesson, one step per screen, and ends with a star.
+class LessonScreen extends StatefulWidget {
+  const LessonScreen({
+    super.key,
+    required this.lesson,
+    required this.content,
+    required this.progress,
+    required this.voice,
+    this.random,
+  });
+
+  final LearnLesson lesson;
+  final LearnContent content;
+  final LearnProgress progress;
+  final LearnVoice voice;
+  final Random? random;
+
+  @override
+  State<LessonScreen> createState() => _LessonScreenState();
+}
+
+class _LessonScreenState extends State<LessonScreen> {
+  late final _steps = planLesson(
+    widget.lesson,
+    finished: widget.progress.finished(widget.content),
+    random: widget.random,
+  );
+  int _index = 0;
+
+  // Each new step ignores taps for a moment, so an excited double tap never
+  // answers or closes a screen the child has not seen yet.
+  bool _arriving = false;
+  Timer? _arrival;
+
+  bool get _finished => _index >= _steps.length;
+
+  /// Leaves step [from]. A second tap while that step fades out does nothing.
+  void _next(int from) {
+    if (!mounted || from != _index || _finished) return;
+    setState(() {
+      _index++;
+      _arriving = true;
+    });
+    _arrival?.cancel();
+    _arrival = Timer(const Duration(milliseconds: 400), () => setState(() => _arriving = false));
+    if (_finished) {
+      widget.progress.finish(widget.lesson);
+      widget.voice.effect(Effect.star);
+      widget.voice.say([Say.lessonDone]);
+    }
+  }
+
+  @override
+  void dispose() {
+    _arrival?.cancel();
+    widget.voice.stop();
+    super.dispose();
+  }
+
+  void _playNext() {
+    final next = widget.progress.next(widget.content.path);
+    Navigator.of(context).pushReplacement(
+      MaterialPageRoute<void>(
+        builder: (_) => LessonScreen(
+          lesson: next,
+          content: widget.content,
+          progress: widget.progress,
+          voice: widget.voice,
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final index = _index;
+    void next() => _next(index);
+    return LearnPage(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+        child: Column(
+          children: [
+            Row(
+              children: [
+                IconButton(
+                  key: const ValueKey('home'),
+                  tooltip: 'Home',
+                  onPressed: () => Navigator.of(context).pop(),
+                  iconSize: 38,
+                  color: LearnColors.softInk,
+                  icon: const Icon(Icons.home_rounded),
+                ),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: TweenAnimationBuilder<double>(
+                    tween: Tween(begin: 0, end: _index / _steps.length),
+                    duration: const Duration(milliseconds: 400),
+                    builder: (_, v, _) => LinearProgressIndicator(
+                      value: v,
+                      minHeight: 18,
+                      borderRadius: BorderRadius.circular(9),
+                      backgroundColor: Colors.white,
+                      color: LearnColors.star,
+                      semanticsLabel: 'Lesson progress',
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                const Picture('assets/learn/pictures/star.webp', size: 40),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Expanded(
+              child: AbsorbPointer(
+                absorbing: _arriving,
+                child: AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 250),
+                  child: KeyedSubtree(
+                    key: ValueKey(_index),
+                    child: _finished
+                        ? _Done(
+                            lesson: widget.lesson,
+                            voice: widget.voice,
+                            onNext: _playNext,
+                            onHome: () => Navigator.of(context).pop(),
+                          )
+                        : switch (_steps[_index]) {
+                            final LearnStep s => _LearnView(s, widget.voice, next),
+                            final ListenStep s => _ListenView(s, widget.voice, next),
+                            final ReadStep s => _ReadView(s, widget.voice, next),
+                            final SentenceStep s => _SentenceView(s, widget.voice, next),
+                          },
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+String _praise() => Say.praise[Random().nextInt(Say.praise.length)];
+
+// ------------------------------------------------------------------ learn
+
+class _LearnView extends StatefulWidget {
+  const _LearnView(this.step, this.voice, this.onDone);
+  final LearnStep step;
+  final LearnVoice voice;
+  final VoidCallback onDone;
+
+  @override
+  State<_LearnView> createState() => _LearnViewState();
+}
+
+class _LearnViewState extends State<_LearnView> {
+  bool _heard = false;
+
+  LearnWord get _word => widget.step.word;
+
+  @override
+  void initState() {
+    super.initState();
+    _introduce();
+  }
+
+  Future<void> _introduce() async {
+    await widget.voice.say([
+      _word.word,
+      _word.sentence,
+      if (widget.step.inviteToSpeak) Say.nowYou,
+      _word.word,
+    ]);
+    if (mounted) setState(() => _heard = true);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final again = widget.step.inviteToSpeak ? Say.nowYou : _word.sentence;
+    return Column(
+      children: [
+        Expanded(
+          child: BigButton(
+            key: const ValueKey('learn_card'),
+            onTap: () => widget.voice.say([_word.word]),
+            color: Colors.white,
+            edge: const Color(0xFFB9D7EA),
+            semanticLabel: '${_word.label}. Tap to hear it.',
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              children: [
+                Expanded(child: Center(child: Picture(_word.pictureAsset, size: 300))),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    _word.label,
+                    style: TextStyle(
+                      fontSize: _word.isLetter ? 84 : 60,
+                      height: 1.1,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+                if (_word.isLetter)
+                  Text(_word.example!, style: const TextStyle(fontSize: 34, fontWeight: FontWeight.w600)),
+                const Icon(Icons.volume_up_rounded, size: 40, color: LearnColors.go),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 12),
+        PipSays(
+          again,
+          onTap: () => widget.voice.say(widget.step.inviteToSpeak ? [Say.nowYou, _word.word] : [again]),
+        ),
+        const SizedBox(height: 12),
+        Pulse(
+          on: _heard,
+          child: BigButton(
+            key: const ValueKey('next'),
+            semanticLabel: 'Next',
+            onTap: widget.onDone,
+            child: const Center(child: Icon(Icons.arrow_forward_rounded, size: 48, color: Colors.white)),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+// ----------------------------------------------------- shared answer logic
+
+/// Choosing one answer. A wrong tap fades that choice and asks again, so a
+/// child always reaches the right one and is never marked as failing.
+mixin _Choosing<T extends StatefulWidget> on State<T> {
+  final _tried = <LearnWord>{};
+  bool _right = false;
+
+  LearnWord get answer;
+  LearnVoice get voice;
+  VoidCallback get onDone;
+  List<String> get question;
+
+  Future<void> choose(LearnWord word) async {
+    if (_right) return;
+    if (word == answer) {
+      setState(() => _right = true);
+      voice.effect(Effect.correct);
+      await voice.say([answer.word, _praise()]);
+      onDone();
+    } else {
+      setState(() => _tried.add(word));
+      voice.effect(Effect.tryAgain);
+      await voice.say([Say.tryAgain, ...question]);
+    }
+  }
+
+  AnswerCard card(LearnWord w, {required bool picture}) => AnswerCard(
+    key: ValueKey('answer_${w.id}'),
+    word: w,
+    showPicture: picture,
+    right: _right && w == answer,
+    tried: _tried.contains(w),
+    onTap: () => choose(w),
+  );
+}
+
+// ----------------------------------------------------------------- listen
+
+class _ListenView extends StatefulWidget {
+  const _ListenView(this.step, this.voice, this.onDone);
+  final ListenStep step;
+  final LearnVoice voice;
+  final VoidCallback onDone;
+
+  @override
+  State<_ListenView> createState() => _ListenViewState();
+}
+
+class _ListenViewState extends State<_ListenView> with _Choosing {
+  @override
+  LearnWord get answer => widget.step.word;
+  @override
+  LearnVoice get voice => widget.voice;
+  @override
+  VoidCallback get onDone => widget.onDone;
+  @override
+  List<String> get question => [answer.ask];
+
+  @override
+  void initState() {
+    super.initState();
+    voice.say(question);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final choices = widget.step.choices;
+    Widget cell(LearnWord w) => Expanded(
+      child: Padding(
+        padding: const EdgeInsets.all(6),
+        child: card(w, picture: !w.isLetter),
+      ),
+    );
+    return Column(
+      children: [
+        // Showing "Find the letter A" would give the answer away.
+        PipSays(answer.isLetter ? Say.listenAndTap : answer.ask, onTap: () => voice.say(question)),
+        const SizedBox(height: 12),
+        if (choices.length <= 3)
+          for (final w in choices) cell(w)
+        else
+          for (var i = 0; i < choices.length; i += 2)
+            Expanded(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [for (final w in choices.skip(i).take(2)) cell(w)],
+              ),
+            ),
+      ],
+    );
+  }
+}
+
+// ------------------------------------------------------------------- read
+
+class _ReadView extends StatefulWidget {
+  const _ReadView(this.step, this.voice, this.onDone);
+  final ReadStep step;
+  final LearnVoice voice;
+  final VoidCallback onDone;
+
+  @override
+  State<_ReadView> createState() => _ReadViewState();
+}
+
+class _ReadViewState extends State<_ReadView> with _Choosing {
+  @override
+  LearnWord get answer => widget.step.word;
+  @override
+  LearnVoice get voice => widget.voice;
+  @override
+  VoidCallback get onDone => widget.onDone;
+  @override
+  List<String> get question => answer.isLetter ? [answer.example!, Say.whatLetter] : [Say.readAndTap];
+
+  @override
+  void initState() {
+    super.initState();
+    voice.say(question);
+  }
+
+  @override
+  Widget build(BuildContext context) => Column(
+    children: [
+      PipSays(question.last, onTap: () => voice.say(question)),
+      Expanded(
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Center(child: Picture(answer.pictureAsset, size: 280)),
+        ),
+      ),
+      if (answer.isLetter)
+        SizedBox(
+          height: 120,
+          child: Row(
+            children: [
+              for (final w in widget.step.choices)
+                Expanded(
+                  child: Padding(padding: const EdgeInsets.all(6), child: card(w, picture: false)),
+                ),
+            ],
+          ),
+        )
+      else
+        for (final w in widget.step.choices)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 5),
+            child: SizedBox(height: 74, child: card(w, picture: false)),
+          ),
+    ],
+  );
+}
+
+// --------------------------------------------------------------- sentence
+
+class _SentenceView extends StatefulWidget {
+  const _SentenceView(this.step, this.voice, this.onDone);
+  final SentenceStep step;
+  final LearnVoice voice;
+  final VoidCallback onDone;
+
+  @override
+  State<_SentenceView> createState() => _SentenceViewState();
+}
+
+class _SentenceViewState extends State<_SentenceView> {
+  final _used = <int>[]; // tile positions, in the order they were placed
+  int? _wrongTile;
+  int _wrongCount = 0;
+
+  SentenceStep get _step => widget.step;
+  bool get _complete => _used.length == _step.answer.length;
+
+  @override
+  void initState() {
+    super.initState();
+    _ask();
+  }
+
+  Future<void> _ask() => widget.voice.say([Say.makeSentence, _step.word.sentence]);
+
+  Future<void> _tap(int i) async {
+    if (_complete || _used.contains(i)) return;
+    if (_step.tiles[i] != _step.answer[_used.length]) {
+      setState(() {
+        _wrongTile = i;
+        _wrongCount++;
+      });
+      widget.voice.effect(Effect.tryAgain);
+      await widget.voice.say([Say.tryAgain, _step.word.sentence]);
+      return;
+    }
+    setState(() {
+      _used.add(i);
+      _wrongTile = null;
+      _wrongCount = 0;
+    });
+    if (!_complete) {
+      await widget.voice.say([_step.tiles[i]]);
+      return;
+    }
+    widget.voice.effect(Effect.correct);
+    await widget.voice.say([_step.word.sentence, _praise()]);
+    widget.onDone();
+  }
+
+  Widget _tileText(String text) =>
+      Text(text, style: const TextStyle(fontSize: 28, height: 1.1, fontWeight: FontWeight.w600));
+
+  @override
+  Widget build(BuildContext context) {
+    // After a wrong tap the right tile pulses, so nobody gets stuck.
+    final hint = _wrongCount > 0 && !_complete
+        ? [for (var i = 0; i < _step.tiles.length; i++) i]
+              .firstWhere((i) => !_used.contains(i) && _step.tiles[i] == _step.answer[_used.length])
+        : null;
+    return Column(
+      children: [
+        PipSays(Say.makeSentence, onTap: _ask),
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: Center(child: Picture(_step.word.pictureAsset, size: 240)),
+          ),
+        ),
+        Container(
+          width: double.infinity,
+          constraints: const BoxConstraints(minHeight: 76),
+          padding: const EdgeInsets.all(12),
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: _complete ? const Color(0xFFB9F2C5) : Colors.white,
+            borderRadius: BorderRadius.circular(24),
+          ),
+          child: _complete
+              ? Text(
+                  _step.word.sentence,
+                  key: const ValueKey('sentence_done'),
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(fontSize: 30, height: 1.15, fontWeight: FontWeight.w700),
+                )
+              : Wrap(
+                  spacing: 10,
+                  runSpacing: 6,
+                  alignment: WrapAlignment.center,
+                  children: [
+                    for (var i = 0; i < _step.answer.length; i++)
+                      i < _used.length
+                          ? _tileText(_step.tiles[_used[i]])
+                          : Container(
+                              width: 56,
+                              height: 36,
+                              decoration: BoxDecoration(
+                                border: Border(
+                                  bottom: BorderSide(
+                                    width: 4,
+                                    color: i == _used.length ? LearnColors.go : const Color(0xFFB4BDCB),
+                                  ),
+                                ),
+                              ),
+                            ),
+                  ],
+                ),
+        ),
+        const SizedBox(height: 16),
+        Wrap(
+          spacing: 12,
+          runSpacing: 10,
+          alignment: WrapAlignment.center,
+          children: [
+            for (var i = 0; i < _step.tiles.length; i++)
+              Visibility.maintain(
+                visible: !_used.contains(i),
+                child: Pulse(
+                  on: hint == i,
+                  child: Shake(
+                    count: _wrongTile == i ? _wrongCount : 0,
+                    child: BigButton(
+                      key: ValueKey('tile_$i'),
+                      onTap: () => _tap(i),
+                      semanticLabel: _step.tiles[i],
+                      color: hint == i ? const Color(0xFFFFE9A8) : Colors.white,
+                      edge: hint == i ? LearnColors.star : const Color(0xFFB9D7EA),
+                      radius: 20,
+                      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+                      child: _tileText(_step.tiles[i]),
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        ),
+        const SizedBox(height: 16),
+      ],
+    );
+  }
+}
+
+// ------------------------------------------------------------------- done
+
+class _Done extends StatelessWidget {
+  const _Done({required this.lesson, required this.voice, required this.onNext, required this.onHome});
+  final LearnLesson lesson;
+  final LearnVoice voice;
+  final VoidCallback onNext;
+  final VoidCallback onHome;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    children: [
+      Expanded(
+        child: Center(
+          child: TweenAnimationBuilder<double>(
+            tween: Tween(begin: 0, end: 1),
+            duration: const Duration(milliseconds: 900),
+            curve: Curves.elasticOut,
+            builder: (_, v, child) => Transform.scale(scale: v, child: child),
+            child: const Picture('assets/learn/pictures/star.webp', size: 240),
+          ),
+        ),
+      ),
+      const Text(
+        'You did it!',
+        key: ValueKey('done'),
+        style: TextStyle(fontSize: 48, fontWeight: FontWeight.w700),
+      ),
+      const SizedBox(height: 12),
+      Row(
+        children: [
+          for (final w in lesson.words)
+            Expanded(
+              child: Semantics(
+                button: true,
+                label: w.label,
+                excludeSemantics: true,
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => voice.say([w.word]),
+                  child: Column(
+                    children: [
+                      Picture(w.pictureAsset, size: 64),
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          w.label,
+                          style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w600),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
+      const SizedBox(height: 24),
+      Row(
+        children: [
+          BigButton(
+            semanticLabel: 'Home',
+            onTap: onHome,
+            color: Colors.white,
+            edge: const Color(0xFFB9D7EA),
+            child: const Icon(Icons.home_rounded, size: 48, color: LearnColors.softInk),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Pulse(
+              child: BigButton(
+                key: const ValueKey('play_next'),
+                semanticLabel: 'Play the next lesson',
+                onTap: onNext,
+                child: const Center(child: Icon(Icons.play_arrow_rounded, size: 48, color: Colors.white)),
+              ),
+            ),
+          ),
+        ],
+      ),
+    ],
+  );
+}

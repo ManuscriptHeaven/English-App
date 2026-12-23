@@ -1,5 +1,5 @@
 name: kids_english_adventure
-description: "A new Flutter project."
+description: "Easy first English for children."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.0.0+1
+version: 2.0.0+2
 
 environment:
   sdk: ^3.13.0
@@ -42,6 +42,7 @@ dependencies:
   equatable: ^2.0.7
   flutter_tts: ^4.2.2
   speech_to_text: ^7.0.0
+  audioplayers: ^6.8.1
 
 dev_dependencies:
   flutter_test:
@@ -67,6 +68,19 @@ flutter:
 
   assets:
     - google_fonts/
+    - assets/learn/
+    - assets/learn/pictures/
+    - assets/learn/voice/
+    - assets/learn/effects/
+
+  fonts:
+    - family: Fredoka
+      fonts:
+        - asset: google_fonts/Fredoka-Regular.ttf
+        - asset: google_fonts/Fredoka-SemiBold.ttf
+          weight: 600
+        - asset: google_fonts/Fredoka-Bold.ttf
+          weight: 700
 
   # assets:
   #   - images/a_dot_burr.jpeg
