@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'features/learn/content.dart';
 import 'features/learn/home_screen.dart';
 import 'features/learn/progress.dart';
+import 'features/learn/recorder.dart';
 import 'features/learn/voice.dart';
 import 'features/learn/widgets.dart';
 
@@ -23,6 +24,7 @@ Future<void> main() async {
       content: content,
       progress: progress,
       voice: RecordedVoice(effectsOn: () => progress.effectsOn),
+      recorder: DeviceRecorder(),
     ),
   );
 }
@@ -33,19 +35,26 @@ class KidsEnglishAdventureApp extends StatefulWidget {
     required this.content,
     required this.progress,
     required this.voice,
+    required this.recorder,
   });
 
   final LearnContent content;
   final LearnProgress progress;
   final LearnVoice voice;
+  final LearnRecorder recorder;
 
   @override
   State<KidsEnglishAdventureApp> createState() => _KidsEnglishAdventureAppState();
 }
 
 class _KidsEnglishAdventureAppState extends State<KidsEnglishAdventureApp> {
-  // Pip goes quiet when the app is put away.
-  late final _lifecycle = AppLifecycleListener(onHide: widget.voice.stop);
+  // Pip goes quiet and the microphone closes when the app is put away.
+  late final _lifecycle = AppLifecycleListener(
+    onHide: () {
+      widget.voice.stop();
+      widget.recorder.finish();
+    },
+  );
 
   @override
   void initState() {
@@ -66,6 +75,11 @@ class _KidsEnglishAdventureAppState extends State<KidsEnglishAdventureApp> {
     theme: learnTheme(),
     // Cards are already large; cap extra system scaling so they still fit.
     builder: (_, child) => MediaQuery.withClampedTextScaling(maxScaleFactor: 1.15, child: child!),
-    home: LearnHomeScreen(content: widget.content, progress: widget.progress, voice: widget.voice),
+    home: LearnHomeScreen(
+      content: widget.content,
+      progress: widget.progress,
+      voice: widget.voice,
+      recorder: widget.recorder,
+    ),
   );
 }

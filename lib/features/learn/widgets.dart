@@ -124,12 +124,13 @@ class Picture extends StatelessWidget {
       Image.asset(asset, width: size, height: size, fit: BoxFit.contain, excludeFromSemantics: true);
 }
 
-/// Pip with a speech bubble. Tapping either says the line again.
+/// Pip, or the person [who], with a speech bubble. Tapping says the line again.
 class PipSays extends StatelessWidget {
-  const PipSays(this.text, {super.key, required this.onTap, this.size = 76});
+  const PipSays(this.text, {super.key, required this.onTap, this.size = 76, this.who});
   final String text;
   final VoidCallback onTap;
   final double size;
+  final String? who;
 
   @override
   Widget build(BuildContext context) => Semantics(
@@ -142,7 +143,7 @@ class PipSays extends StatelessWidget {
       onTap: onTap,
       child: Row(
         children: [
-          Picture('assets/learn/pictures/parrot.webp', size: size),
+          Picture(pictureAsset(who ?? 'parrot'), size: size),
           const SizedBox(width: 8),
           Expanded(
             child: Container(
@@ -231,21 +232,29 @@ class _PulseState extends State<Pulse> with SingleTickerProviderStateMixin {
 }
 
 /// A tappable answer: white, green once right, faded once tried.
-class AnswerCard extends StatelessWidget {
-  const AnswerCard({
+class ChoiceCard extends StatelessWidget {
+  const ChoiceCard({
     super.key,
-    required this.word,
-    required this.showPicture,
+    required this.label,
+    this.pictureAsset,
     required this.right,
     required this.tried,
+    this.active = false,
+    this.fontSize = 36,
     required this.onTap,
   });
 
-  final LearnWord word;
-  final bool showPicture;
+  final String label;
+
+  /// Shown instead of the label.
+  final String? pictureAsset;
   final bool right;
   final bool tried;
-  final VoidCallback? onTap;
+
+  /// Being read out loud.
+  final bool active;
+  final double fontSize;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) => Shake(
@@ -255,22 +264,22 @@ class AnswerCard extends StatelessWidget {
       opacity: tried ? 0.3 : 1,
       child: BigButton(
         onTap: tried ? null : onTap,
-        semanticLabel: word.label,
-        color: right ? const Color(0xFFB9F2C5) : Colors.white,
+        semanticLabel: label,
+        color: right
+            ? const Color(0xFFB9F2C5)
+            : active
+            ? const Color(0xFFFFE9A8)
+            : Colors.white,
         edge: right ? LearnColors.go : const Color(0xFFB9D7EA),
         padding: const EdgeInsets.all(12),
         child: Center(
-          child: showPicture
-              ? Picture(word.pictureAsset, size: double.infinity)
+          child: pictureAsset != null
+              ? Picture(pictureAsset!, size: double.infinity)
               : FittedBox(
                   fit: BoxFit.scaleDown,
                   child: Text(
-                    word.label,
-                    style: TextStyle(
-                      fontSize: word.isLetter ? 64 : 36,
-                      fontWeight: FontWeight.w600,
-                      height: 1.1,
-                    ),
+                    label,
+                    style: TextStyle(fontSize: fontSize, fontWeight: FontWeight.w600, height: 1.1),
                   ),
                 ),
         ),

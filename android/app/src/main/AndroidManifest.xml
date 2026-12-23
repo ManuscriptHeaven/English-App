@@ -1,12 +1,15 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
-    <!-- The app works offline and never listens, so it asks for no permissions.
-         "remove" also drops the ones plugins would add. -->
-    <uses-permission android:name="android.permission.RECORD_AUDIO" tools:node="remove" />
+    <!-- Speaking practice: the child hears their own voice back. Recordings stay
+         on the device and are deleted when the exercise ends. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- The app works offline. "remove" drops permissions that plugins would add. -->
     <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
     <uses-permission android:name="android.permission.BLUETOOTH" tools:node="remove" />
     <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" tools:node="remove" />
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" tools:node="remove" />
+
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
 
     <application
         android:label="Kids English Adventure"

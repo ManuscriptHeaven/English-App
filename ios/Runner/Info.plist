@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Kids English Adventure uses the microphone so your child can practise speaking English words with Pip.</string>
+	<string>Your child practices speaking and hears their own voice back. Recordings stay on this device and are deleted.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
 	<string>Kids English Adventure uses speech recognition to check your child's spoken English answers.</string>
 	<key>CFBundleDisplayName</key>

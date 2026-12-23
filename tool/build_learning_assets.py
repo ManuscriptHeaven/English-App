@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds everything in assets/learn/: lesson content, pictures and recorded voice.
 
-Edit TOPICS below to add or change words, then run:
+Edit TOPICS below (Level 1) or level2.py (Level 2) to add or change words, then run:
 
   python tool/build_learning_assets.py --emoji <fluentui-emoji checkout> \
       --kokoro <kokoro-v1.0.onnx> --voices <voices-v1.0.bin> [--jobs 3]
@@ -10,13 +10,17 @@ Pictures: Microsoft Fluent Emoji (MIT). Voice: Kokoro-82M (Apache 2.0).
 Needs: pip install kokoro-onnx soundfile pillow numpy, plus ffmpeg.
 Clips that already exist are kept; delete one to record it again.
 """
-import argparse, json, math, re, subprocess, tempfile
+import argparse, json, math, re, subprocess, tempfile, zlib
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
+import level2
+
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets" / "learn"
-VOICE, SPEED = "af_heart", 0.8
+VOICE, SPEED = "af_heart", 0.8  # Pip
+# Other people in the Level 2 talks. Their clips are called <person>_<line>.
+PEOPLE = dict(man="am_michael", woman="af_bella", friend="af_sky")
 
 # Each topic: id, title, cover picture, colour, sentence and question patterns,
 # then lessons, each a list of (word, picture[, sentence override]).
@@ -111,6 +115,8 @@ PHRASES = [
     "I am Pip. Let's learn English!", "Look and listen.", "Now you say it!",
     "Listen and tap.", "Read and tap.", "Make the sentence.", "Yes!", "Great job!",
     "Well done!", "Try again.", "You got a star!", "What letter does it start with?",
+    "Spell the word.", "Yes", "No", "Words", "Talking",
+    "Now it is your turn.", "Good talking!", "I can not hear you. Try again.",
 ]
 # Letters are spelled the way they sound so the voice never reads "A" as "uh".
 LETTER_SOUND = dict(zip("ABCDEFGHIJKLMNOPQRSTUVWXYZ", (
@@ -120,7 +126,9 @@ LETTER_SOUND = dict(zip("ABCDEFGHIJKLMNOPQRSTUVWXYZ", (
 
 def slug(text):
     """Must match audioSlug() in lib/features/learn/content.dart."""
-    return re.sub(r"[^a-z0-9]+", "_", text.lower()).strip("_")
+    name = re.sub(r"[^a-z0-9]+", "_", text.lower()).strip("_")
+    # Composed pictures have long recipes; a short stable code names the file.
+    return name if len(name) <= 90 else f"{name[:40]}_{zlib.crc32(name.encode()):08x}"
 
 
 def build_content():
@@ -154,6 +162,31 @@ def build_content():
                 words.append(w)
             out.append(words)
         topics.append(dict(id=tid, title=title, picture=slug(cover), color=color, letters=letters, lessons=out))
+    for tid, title, cover, color, lessons in level2.TOPICS:
+        clips[title] = title
+        out = []
+        for name, steps in lessons:
+            done = []
+            for st in steps:
+                st = {k: v for k, v in st.items() if v is not None}
+                if "picture" in st:
+                    st["picture"] = slug(st["picture"])
+                if "choices" in st:
+                    st["choices"] = [{**c, "picture": slug(c["picture"])} if "picture" in c else c for c in st["choices"]]
+                if "who" in st:
+                    st["who"] = slug(st["who"])
+                heard = "cue" if "cue" in st else "ask"
+                if "by" in st:
+                    clips[f"{st['by']} {st[heard]}"] = st[heard]
+                lines = [st.get(k) for k in ("word", "sentence", "text", "then", "tip", *(() if "by" in st else ("ask",)))] + [c["text"] for c in st.get("choices", [])]
+                for line in filter(None, lines):
+                    clips.setdefault(line, line if line[-1] in ".?!" else line + ".")
+                for line in filter(None, (st.get("sentence"), st.get("text"))):
+                    for tile in re.findall(r"[A-Za-z']+", line):  # words can be tapped to hear them
+                        clips.setdefault(tile, tile + ".")
+                done.append(st)
+            out.append(dict(title=name or title, steps=done))
+        topics.append(dict(id=tid, title=title, picture=slug(cover), color=color, level=2, lessons=out))
     by_file = {}
     for text, say in clips.items():
         by_file.setdefault(slug(text), say)
@@ -173,17 +206,56 @@ def emoji_file(root, name):
     raise SystemExit(f"No picture called {name}")
 
 
+def scene(spec, emoji):
+    """A square picture made of a simple background and several emoji."""
+    from PIL import Image, ImageDraw
+    k, big = 512, 1024
+    place, *things = spec.split("|")
+    look = dict(grass=("#BDE8FF", "#8FD16A", .66), room=("#FFE9C9", "#E0B27F", .74), night=("#27346B", "#3F6B4F", .74),
+                sea=("#BDE8FF", "#3FA7DC", .56), beach=("#BDE8FF", "#F6DDA0", .58), rain=("#A9BFD0", "#7FB36A", .68))
+    img = Image.new("RGBA", (big, big))
+    if place != "none":
+        sky, ground, line = look[place]
+        d = ImageDraw.Draw(img)
+        d.rectangle((0, 0, big, big), fill=sky)
+        if place == "room":
+            d.rectangle((0, big * line, big, big), fill=ground)
+        else:
+            d.ellipse((-big * .5, big * line, big * 1.5, big * 2.2), fill=ground)
+        if place == "rain":
+            for i in range(46):
+                x, y = (i * 211) % big, (i * 367) % int(big * .8)
+                d.line((x, y, x - 10, y + 44), fill="#E4F1FB", width=6)
+        mask = Image.new("L", (big, big))
+        ImageDraw.Draw(mask).rounded_rectangle((0, 0, big - 1, big - 1), 110, fill=255)
+        img.putalpha(mask)
+    img = img.resize((k, k), Image.LANCZOS)
+    for thing in things:
+        name, pos = thing.split("@")
+        x, y, size = (float(v) * k / 100 for v in pos.split(","))
+        e = emoji(name).resize((int(size), int(size)), Image.LANCZOS)
+        img.alpha_composite(e, (max(0, min(k - e.width, int(x - size / 2))), max(0, min(k - e.height, int(y - size / 2)))))
+    return img
+
+
 def build_pictures(root):
     import io
     from PIL import Image, ImageDraw, ImageFilter, ImageFont
     out = OUT / "pictures"
     out.mkdir(parents=True, exist_ok=True)
+    for old in out.glob("*.webp"):
+        old.unlink()
     font = lambda size: ImageFont.truetype(str(ROOT / "google_fonts/Fredoka-Bold.ttf"), size)
     emoji = lambda n: Image.open(io.BytesIO(emoji_file(root, n))).convert("RGBA").resize((256, 256))
     names = {"Parrot", "Star", "Trophy"}
     for t in TOPICS:
         names.add(t[2])
         names |= {w[1] for lesson in t[6] for w in lesson}
+    for t in level2.TOPICS:
+        names.add(t[2])
+        for _, steps in t[4]:
+            for st in steps:
+                names |= {p for p in [st.get("picture"), st.get("who"), *(c.get("picture") for c in st.get("choices", []))] if p}
     for name in sorted(names):
         path = out / f"{slug(name)}.webp"
         if name.startswith("number:"):
@@ -219,6 +291,8 @@ def build_pictures(root):
             d = ImageDraw.Draw(img)
             for ch, x, y, c in (("A", 62, 100, "#E53935"), ("B", 188, 100, "#1E88E5"), ("C", 126, 190, "#43A047")):
                 d.text((x, y), ch, font=font(130), fill=c, anchor="mm", stroke_width=6, stroke_fill="white")
+        elif name.startswith("scene:"):
+            img = scene(name[6:], emoji)
         elif ":" in name:
             img = Image.new("RGBA", (256, 256))
             for part, (x, y) in zip(name.split(":"), ((0, 0), (116, 0), (20, 116), (112, 116))):
@@ -261,16 +335,18 @@ def _record(item):
     import numpy as np
     import soundfile as sf
     name, say = item
+    who = name.split("_")[0]
+    voice, speed = (PEOPLE[who], 0.85) if who in PEOPLE and len(say.split()) > 1 else (VOICE, SPEED)
     # The voice adds a stray "uh" at the very start of a recording, which turns
     # "ball" into "a ball". So it says "Listen." first and that part is cut off.
     # Not every lead-in leaves a clear pause before every word, so try a few.
-    for lead_in in ("Listen.", "Okay.", "Ready?", "Hello.", "Good.", "Yes.", "Look.", "Stop.", "Hello!", "Next."):
-        samples, rate = _k.create(f"{lead_in} {say[0].upper()}{say[1:]}", voice=VOICE, speed=SPEED, lang="en-us")
+    for lead_in in ("Listen.", "Okay.", "Ready?", "Hello.", "Good.", "Yes.", "Look.", "Stop.", "Hello!", "Next.", "Now, listen.", "Good boy.", "One."):
+        samples, rate = _k.create(f"{lead_in} {say[0].upper()}{say[1:]}", voice=voice, speed=speed, lang="en-us")
         cut = _end_of_first_pause(samples, rate)
         if cut:
             break
     else:
-        raise ValueError(f"no clean recording of {say!r}")
+        return say  # reported at the end; reword the line
     samples = samples[cut:]
     loud = np.where(np.abs(samples) > 0.01)[0]
     samples = samples[max(0, loud[0] - rate // 20): loud[-1] + rate // 8]
@@ -324,7 +400,9 @@ def main():
         todo = [(n, s) for n, s in clips.items() if not (OUT / "voice" / f"{n}.mp3").exists()]
         print(len(clips), "clips,", len(todo), "to record")
         with ProcessPoolExecutor(a.jobs, initializer=_load, initargs=(a.kokoro, a.voices)) as ex:
-            list(ex.map(_record, todo, chunksize=4))
+            failed = [say for say in ex.map(_record, todo, chunksize=4) if say]
+        if failed:
+            print("No clean recording, please reword:", *failed, sep="\n  ")
     for old in (OUT / "voice").glob("*.mp3"):
         if old.stem not in clips:
             old.unlink()

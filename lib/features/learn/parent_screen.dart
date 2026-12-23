@@ -86,7 +86,6 @@ class ParentScreen extends StatelessWidget {
       listenable: progress,
       builder: (context, _) {
         final done = progress.finished(content);
-        final words = done.fold(0, (n, l) => n + l.words.length);
         return Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 620),
@@ -94,31 +93,42 @@ class ParentScreen extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
               children: [
                 Text(
-                  '${done.length} of ${content.path.length} lessons done, $words words and letters practiced',
+                  '${done.length} of ${content.allLessons.length} lessons done',
                   style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
                 ),
                 const SizedBox(height: 8),
                 const Text(
-                  'One lesson takes about 3 minutes. Sit together, say each word out loud with Pip, '
-                  'and use the words again during the day.',
+                  'Level 1 teaches first words. Level 2 is for children who can read short words: '
+                  'they listen to daily talks, answer out loud and hear themselves back.\n\n'
+                  'One lesson takes 3 to 5 minutes. Afterwards, use the same questions at home, '
+                  'such as "What do you want for breakfast?"',
                   style: TextStyle(fontSize: 17, height: 1.4),
                 ),
                 const SizedBox(height: 16),
-                for (final t in content.topics)
+                for (final level in LearnContent.levels) ...[
                   Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 5),
-                    child: Row(
-                      children: [
-                        Picture(t.pictureAsset, size: 34),
-                        const SizedBox(width: 10),
-                        Expanded(child: Text(t.title, style: const TextStyle(fontSize: 18))),
-                        Text(
-                          '${progress.doneIn(t)} of ${t.lessons.length}',
-                          style: const TextStyle(fontSize: 18),
-                        ),
-                      ],
+                    padding: const EdgeInsets.only(top: 10, bottom: 4),
+                    child: Text(
+                      'Level $level: ${Say.levelNames[level - 1]}',
+                      style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
                     ),
                   ),
+                  for (final t in content.topicsIn(level))
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 5),
+                      child: Row(
+                        children: [
+                          Picture(t.pictureAsset, size: 34),
+                          const SizedBox(width: 10),
+                          Expanded(child: Text(t.title, style: const TextStyle(fontSize: 18))),
+                          Text(
+                            '${progress.doneIn(t)} of ${t.lessons.length}',
+                            style: const TextStyle(fontSize: 18),
+                          ),
+                        ],
+                      ),
+                    ),
+                ],
                 const Divider(height: 32),
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
@@ -137,7 +147,8 @@ class ParentScreen extends StatelessWidget {
                   contentPadding: EdgeInsets.zero,
                   title: const Text('Privacy and credits', style: TextStyle(fontSize: 18)),
                   subtitle: const Text(
-                    'The app works offline and collects nothing. '
+                    'The app works offline and collects nothing. The microphone is only used when your child '
+                    'taps it. The recording is played back, then deleted, and never leaves this device. '
                     'Pictures: Microsoft Fluent Emoji (MIT). Voice: Kokoro (Apache 2.0).',
                   ),
                   onTap: () => showLicensePage(context: context, applicationName: 'Kids English Adventure'),

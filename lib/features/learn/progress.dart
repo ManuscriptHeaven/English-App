@@ -7,10 +7,11 @@ import 'content.dart';
 
 /// Which lessons were finished, kept on this device only.
 class LearnProgress extends ChangeNotifier {
-  LearnProgress._(this._prefs, this._plays, this._effectsOn);
+  LearnProgress._(this._prefs, this._plays, this._effectsOn, this._level);
 
   static const _key = 'learn_progress_v1';
   static const _effectsKey = 'learn_effects_on';
+  static const _levelKey = 'learn_level';
 
   static Future<LearnProgress> load() async {
     final prefs = await SharedPreferences.getInstance();
@@ -20,18 +21,24 @@ class LearnProgress extends ChangeNotifier {
     } catch (_) {
       // A damaged save must never keep a child out of the app.
     }
-    return LearnProgress._(prefs, plays, prefs.getBool(_effectsKey) ?? true);
+    return LearnProgress._(
+      prefs,
+      plays,
+      prefs.getBool(_effectsKey) ?? true,
+      prefs.getInt(_levelKey) == 2 ? 2 : 1,
+    );
   }
 
   final SharedPreferences _prefs;
   final Map<String, int> _plays;
   bool _effectsOn;
+  int _level;
 
   int plays(LearnLesson lesson) => _plays[lesson.id] ?? 0;
   bool isDone(LearnLesson lesson) => plays(lesson) > 0;
 
   int doneIn(LearnTopic topic) => topic.lessons.where(isDone).length;
-  List<LearnLesson> finished(LearnContent content) => content.path.where(isDone).toList();
+  List<LearnLesson> finished(LearnContent content) => content.allLessons.where(isDone).toList();
 
   /// One star for every lesson the child has finished, repeats included.
   int get stars => _plays.values.fold(0, (a, b) => a + b);
@@ -50,6 +57,14 @@ class LearnProgress extends ChangeNotifier {
     _plays.clear();
     notifyListeners();
     await _prefs.remove(_key);
+  }
+
+  /// The level shown on the home screen, remembered between visits.
+  int get level => _level;
+  set level(int level) {
+    _level = level;
+    notifyListeners();
+    _prefs.setInt(_levelKey, level);
   }
 
   bool get effectsOn => _effectsOn;

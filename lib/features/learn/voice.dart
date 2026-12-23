@@ -12,6 +12,9 @@ abstract class LearnVoice {
   /// Says each line in turn. Starting a new call stops the one before it.
   /// Completes when the last line ends or when it is interrupted.
   Future<void> say(List<String> lines);
+
+  /// Plays a recording the child just made. Behaves like [say].
+  Future<void> playBack(String path);
   void effect(Effect effect);
   Future<void> stop();
 }
@@ -31,17 +34,23 @@ class RecordedVoice implements LearnVoice {
   Completer<void>? _interrupted;
 
   @override
-  Future<void> say(List<String> lines) async {
+  Future<void> say(List<String> lines) =>
+      _play([for (final line in lines) AssetSource('learn/voice/${audioSlug(line)}.mp3')]);
+
+  @override
+  Future<void> playBack(String path) => _play([DeviceFileSource(path)]);
+
+  Future<void> _play(List<Source> sources) async {
     final turn = ++_turn;
     if (!(_interrupted?.isCompleted ?? true)) _interrupted!.complete();
     final interrupted = _interrupted = Completer<void>();
-    for (final line in lines) {
+    for (final source in sources) {
       if (turn != _turn) return;
       try {
         final ended = _voice.onPlayerComplete.first;
-        await _voice.play(AssetSource('learn/voice/${audioSlug(line)}.mp3'));
+        await _voice.play(source);
         // The time limit keeps a lesson moving if a phone never reports the end.
-        await Future.any([ended, interrupted.future]).timeout(const Duration(seconds: 6));
+        await Future.any([ended, interrupted.future]).timeout(const Duration(seconds: 12));
         if (turn == _turn) await Future<void>.delayed(const Duration(milliseconds: 250));
       } catch (_) {
         // A sound problem must never block the lesson.

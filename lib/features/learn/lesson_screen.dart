@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 import 'content.dart';
 import 'lesson_plan.dart';
 import 'progress.dart';
+import 'recorder.dart';
+import 'script_views.dart';
 import 'voice.dart';
 import 'widgets.dart';
 
@@ -17,6 +19,7 @@ class LessonScreen extends StatefulWidget {
     required this.content,
     required this.progress,
     required this.voice,
+    required this.recorder,
     this.random,
   });
 
@@ -24,6 +27,7 @@ class LessonScreen extends StatefulWidget {
   final LearnContent content;
   final LearnProgress progress;
   final LearnVoice voice;
+  final LearnRecorder recorder;
   final Random? random;
 
   @override
@@ -68,18 +72,27 @@ class _LessonScreenState extends State<LessonScreen> {
     super.dispose();
   }
 
-  void _playNext() {
-    final next = widget.progress.next(widget.content.path);
+  void _open(LearnLesson lesson) {
     Navigator.of(context).pushReplacement(
       MaterialPageRoute<void>(
         builder: (_) => LessonScreen(
-          lesson: next,
+          lesson: lesson,
           content: widget.content,
           progress: widget.progress,
           voice: widget.voice,
+          recorder: widget.recorder,
         ),
       ),
     );
+  }
+
+  void _playNext() {
+    final progress = widget.progress;
+    var level = widget.lesson.topic.level;
+    // Finishing all of Level 1 leads straight into Level 2.
+    if (level == 1 && widget.content.path(1).every(progress.isDone)) level = 2;
+    progress.level = level;
+    _open(progress.next(widget.content.path(level)));
   }
 
   @override
@@ -133,13 +146,17 @@ class _LessonScreenState extends State<LessonScreen> {
                             lesson: widget.lesson,
                             voice: widget.voice,
                             onNext: _playNext,
+                            onAgain: () => _open(widget.lesson),
                             onHome: () => Navigator.of(context).pop(),
                           )
                         : switch (_steps[_index]) {
                             final LearnStep s => _LearnView(s, widget.voice, next),
                             final ListenStep s => _ListenView(s, widget.voice, next),
                             final ReadStep s => _ReadView(s, widget.voice, next),
-                            final SentenceStep s => _SentenceView(s, widget.voice, next),
+                            final TilesStep s => _TilesView(s, widget.voice, next),
+                            final PageStep s => PageStepView(s, widget.voice, next),
+                            final AskStep s => AskStepView(s, widget.voice, next),
+                            final SpeakStep s => SpeakStepView(s, widget.voice, widget.recorder, next),
                           },
                   ),
                 ),
@@ -151,8 +168,6 @@ class _LessonScreenState extends State<LessonScreen> {
     );
   }
 }
-
-String _praise() => Say.praise[Random().nextInt(Say.praise.length)];
 
 // ------------------------------------------------------------------ learn
 
@@ -259,7 +274,7 @@ mixin _Choosing<T extends StatefulWidget> on State<T> {
     if (word == answer) {
       setState(() => _right = true);
       voice.effect(Effect.correct);
-      await voice.say([answer.word, _praise()]);
+      await voice.say([answer.word, praise()]);
       onDone();
     } else {
       setState(() => _tried.add(word));
@@ -268,10 +283,11 @@ mixin _Choosing<T extends StatefulWidget> on State<T> {
     }
   }
 
-  AnswerCard card(LearnWord w, {required bool picture}) => AnswerCard(
+  ChoiceCard card(LearnWord w, {required bool picture}) => ChoiceCard(
     key: ValueKey('answer_${w.id}'),
-    word: w,
-    showPicture: picture,
+    label: w.label,
+    pictureAsset: picture ? w.pictureAsset : null,
+    fontSize: w.isLetter ? 64 : 36,
     right: _right && w == answer,
     tried: _tried.contains(w),
     onTap: () => choose(w),
@@ -397,22 +413,23 @@ class _ReadViewState extends State<_ReadView> with _Choosing {
 
 // --------------------------------------------------------------- sentence
 
-class _SentenceView extends StatefulWidget {
-  const _SentenceView(this.step, this.voice, this.onDone);
-  final SentenceStep step;
+class _TilesView extends StatefulWidget {
+  const _TilesView(this.step, this.voice, this.onDone);
+  final TilesStep step;
   final LearnVoice voice;
   final VoidCallback onDone;
 
   @override
-  State<_SentenceView> createState() => _SentenceViewState();
+  State<_TilesView> createState() => _TilesViewState();
 }
 
-class _SentenceViewState extends State<_SentenceView> {
+class _TilesViewState extends State<_TilesView> {
   final _used = <int>[]; // tile positions, in the order they were placed
   int? _wrongTile;
   int _wrongCount = 0;
 
-  SentenceStep get _step => widget.step;
+  TilesStep get _step => widget.step;
+  String get _title => _step.spelling ? Say.spell : Say.makeSentence;
   bool get _complete => _used.length == _step.answer.length;
 
   @override
@@ -421,7 +438,7 @@ class _SentenceViewState extends State<_SentenceView> {
     _ask();
   }
 
-  Future<void> _ask() => widget.voice.say([Say.makeSentence, _step.word.sentence]);
+  Future<void> _ask() => widget.voice.say([_title, _step.text]);
 
   Future<void> _tap(int i) async {
     if (_complete || _used.contains(i)) return;
@@ -431,7 +448,7 @@ class _SentenceViewState extends State<_SentenceView> {
         _wrongCount++;
       });
       widget.voice.effect(Effect.tryAgain);
-      await widget.voice.say([Say.tryAgain, _step.word.sentence]);
+      await widget.voice.say([Say.tryAgain, _step.text]);
       return;
     }
     setState(() {
@@ -444,12 +461,14 @@ class _SentenceViewState extends State<_SentenceView> {
       return;
     }
     widget.voice.effect(Effect.correct);
-    await widget.voice.say([_step.word.sentence, _praise()]);
+    await widget.voice.say([_step.text, praise()]);
     widget.onDone();
   }
 
-  Widget _tileText(String text) =>
-      Text(text, style: const TextStyle(fontSize: 28, height: 1.1, fontWeight: FontWeight.w600));
+  Widget _tileText(String text) => Text(
+    text,
+    style: TextStyle(fontSize: _step.spelling ? 38 : 28, height: 1.1, fontWeight: FontWeight.w600),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -460,11 +479,11 @@ class _SentenceViewState extends State<_SentenceView> {
         : null;
     return Column(
       children: [
-        PipSays(Say.makeSentence, onTap: _ask),
+        PipSays(_title, onTap: _ask),
         Expanded(
           child: Padding(
             padding: const EdgeInsets.all(12),
-            child: Center(child: Picture(_step.word.pictureAsset, size: 240)),
+            child: Center(child: Picture(_step.pictureAsset, size: 240)),
           ),
         ),
         Container(
@@ -478,7 +497,7 @@ class _SentenceViewState extends State<_SentenceView> {
           ),
           child: _complete
               ? Text(
-                  _step.word.sentence,
+                  _step.text,
                   key: const ValueKey('sentence_done'),
                   textAlign: TextAlign.center,
                   style: const TextStyle(fontSize: 30, height: 1.15, fontWeight: FontWeight.w700),
@@ -507,32 +526,44 @@ class _SentenceViewState extends State<_SentenceView> {
                 ),
         ),
         const SizedBox(height: 16),
-        Wrap(
-          spacing: 12,
-          runSpacing: 10,
-          alignment: WrapAlignment.center,
-          children: [
-            for (var i = 0; i < _step.tiles.length; i++)
-              Visibility.maintain(
-                visible: !_used.contains(i),
-                child: Pulse(
-                  on: hint == i,
-                  child: Shake(
-                    count: _wrongTile == i ? _wrongCount : 0,
-                    child: BigButton(
-                      key: ValueKey('tile_$i'),
-                      onTap: () => _tap(i),
-                      semanticLabel: _step.tiles[i],
-                      color: hint == i ? const Color(0xFFFFE9A8) : Colors.white,
-                      edge: hint == i ? LearnColors.star : const Color(0xFFB9D7EA),
-                      radius: 20,
-                      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
-                      child: _tileText(_step.tiles[i]),
-                    ),
-                  ),
+        // Long sentences have many tiles; they shrink a little rather than run off
+        // the screen.
+        Flexible(
+          child: LayoutBuilder(
+            builder: (_, box) => FittedBox(
+              fit: BoxFit.scaleDown,
+              child: SizedBox(
+                width: box.maxWidth,
+                child: Wrap(
+                  spacing: 12,
+                  runSpacing: 10,
+                  alignment: WrapAlignment.center,
+                  children: [
+                    for (var i = 0; i < _step.tiles.length; i++)
+                      Visibility.maintain(
+                        visible: !_used.contains(i),
+                        child: Pulse(
+                          on: hint == i,
+                          child: Shake(
+                            count: _wrongTile == i ? _wrongCount : 0,
+                            child: BigButton(
+                              key: ValueKey('tile_$i'),
+                              onTap: () => _tap(i),
+                              semanticLabel: _step.tiles[i],
+                              color: hint == i ? const Color(0xFFFFE9A8) : Colors.white,
+                              edge: hint == i ? LearnColors.star : const Color(0xFFB9D7EA),
+                              radius: 20,
+                              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+                              child: _tileText(_step.tiles[i]),
+                            ),
+                          ),
+                        ),
+                      ),
+                  ],
                 ),
               ),
-          ],
+            ),
+          ),
         ),
         const SizedBox(height: 16),
       ],
@@ -543,10 +574,17 @@ class _SentenceViewState extends State<_SentenceView> {
 // ------------------------------------------------------------------- done
 
 class _Done extends StatelessWidget {
-  const _Done({required this.lesson, required this.voice, required this.onNext, required this.onHome});
+  const _Done({
+    required this.lesson,
+    required this.voice,
+    required this.onNext,
+    required this.onAgain,
+    required this.onHome,
+  });
   final LearnLesson lesson;
   final LearnVoice voice;
   final VoidCallback onNext;
+  final VoidCallback onAgain;
   final VoidCallback onHome;
 
   @override
@@ -605,7 +643,16 @@ class _Done extends StatelessWidget {
             onTap: onHome,
             color: Colors.white,
             edge: const Color(0xFFB9D7EA),
-            child: const Icon(Icons.home_rounded, size: 48, color: LearnColors.softInk),
+            child: const Icon(Icons.home_rounded, size: 40, color: LearnColors.softInk),
+          ),
+          const SizedBox(width: 12),
+          BigButton(
+            key: const ValueKey('again'),
+            semanticLabel: 'Play this lesson again',
+            onTap: onAgain,
+            color: Colors.white,
+            edge: const Color(0xFFB9D7EA),
+            child: const Icon(Icons.replay_rounded, size: 40, color: LearnColors.softInk),
           ),
           const SizedBox(width: 14),
           Expanded(
@@ -614,7 +661,7 @@ class _Done extends StatelessWidget {
                 key: const ValueKey('play_next'),
                 semanticLabel: 'Play the next lesson',
                 onTap: onNext,
-                child: const Center(child: Icon(Icons.play_arrow_rounded, size: 48, color: Colors.white)),
+                child: const Center(child: Icon(Icons.play_arrow_rounded, size: 40, color: Colors.white)),
               ),
             ),
           ),

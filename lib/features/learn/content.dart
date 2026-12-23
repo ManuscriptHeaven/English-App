@@ -41,30 +41,145 @@ class LearnWord {
   String get pictureAsset => 'assets/learn/pictures/$picture.webp';
 }
 
+/// One answer to a [ScriptStep] question.
+class ScriptChoice {
+  const ScriptChoice({required this.text, this.picture});
+
+  final String text;
+  final String? picture;
+}
+
+enum ScriptType { page, ask, speak, build, spell }
+
+/// One written-out step of a Level 2 lesson.
+class ScriptStep {
+  const ScriptStep({
+    required this.type,
+    required this.text,
+    this.picture,
+    this.choices = const [],
+    this.then,
+    this.cue,
+    this.by,
+    this.who,
+    this.tip,
+    this.recall = false,
+  });
+
+  factory ScriptStep.fromJson(Map<String, dynamic> json) => ScriptStep(
+    type: ScriptType.values.byName(json['type'] as String),
+    text: (json['text'] ?? json['ask'] ?? json['sentence'] ?? json['word']) as String,
+    picture: json['picture'] as String?,
+    choices: [
+      for (final c in json['choices'] as List? ?? const [])
+        ScriptChoice(text: c['text'] as String, picture: c['picture'] as String?),
+    ],
+    then: json['then'] as String?,
+    cue: json['cue'] as String?,
+    by: json['by'] as String?,
+    who: json['who'] as String?,
+    tip: json['tip'] as String?,
+    recall: json['recall'] as bool? ?? false,
+  );
+
+  final ScriptType type;
+
+  /// The sentence, question or word this step is about.
+  final String text;
+  final String? picture;
+
+  /// Questions only. The first choice is the right one.
+  final List<ScriptChoice> choices;
+
+  /// Said after a right answer.
+  final String? then;
+
+  /// What another person says before the child speaks.
+  final String? cue;
+
+  /// Whose voice says the question or [cue]: man, woman or friend. Pip if null.
+  final String? by;
+
+  /// Picture of that person.
+  final String? who;
+
+  /// Extra instruction, such as "Say your own name."
+  final String? tip;
+
+  /// The child answers from memory; the line shows only when asked for.
+  final bool recall;
+
+  /// The recording of [line] in the voice of [by].
+  String voiced(String line) => by == null ? line : '$by $line';
+
+  /// Every line this step can say, used to check that all are recorded.
+  Iterable<String> get lines => [
+    if (type == ScriptType.ask) voiced(text) else text,
+    for (final c in choices) c.text,
+    ?then,
+    if (cue != null) voiced(cue!),
+    ?tip,
+    if (type == ScriptType.page || type == ScriptType.build) ...sentenceWords(text),
+    if (type == ScriptType.spell) ...text.toUpperCase().split(''),
+  ];
+}
+
+List<String> sentenceWords(String sentence) =>
+    RegExp(r"[A-Za-z']+").allMatches(sentence).map((m) => m[0]!).toList();
+
+String pictureAsset(String picture) => 'assets/learn/pictures/$picture.webp';
+
 class LearnLesson {
-  const LearnLesson({required this.id, required this.topic, required this.words});
+  const LearnLesson({
+    required this.id,
+    required this.title,
+    required this.topic,
+    this.words = const [],
+    this.script = const [],
+  });
 
   final String id;
+  final String title;
   final LearnTopic topic;
+
+  /// Level 1: the words to learn.
   final List<LearnWord> words;
+
+  /// Level 2: the steps, in order.
+  final List<ScriptStep> script;
 }
 
 class LearnTopic {
-  LearnTopic({
-    required this.id,
-    required this.title,
-    required this.picture,
-    required this.color,
-    required List<List<LearnWord>> words,
-  }) {
+  LearnTopic.fromJson(Map<String, dynamic> json)
+    : id = json['id'] as String,
+      title = json['title'] as String,
+      picture = json['picture'] as String,
+      level = json['level'] as int? ?? 1,
+      color = Color(0xFF000000 | int.parse(json['color'] as String, radix: 16)) {
+    final raw = json['lessons'] as List;
     lessons = [
-      for (var i = 0; i < words.length; i++) LearnLesson(id: '${id}_${i + 1}', topic: this, words: words[i]),
+      for (var i = 0; i < raw.length; i++)
+        if (raw[i] case final List<dynamic> words)
+          LearnLesson(
+            id: '${id}_${i + 1}',
+            title: title,
+            topic: this,
+            words: [for (final w in words) LearnWord.fromJson(w as Map<String, dynamic>)],
+          )
+        else
+          LearnLesson(
+            id: '${id}_${i + 1}',
+            title: raw[i]['title'] as String,
+            topic: this,
+            script: [for (final s in raw[i]['steps'] as List) ScriptStep.fromJson(s as Map<String, dynamic>)],
+          ),
     ];
   }
 
   final String id;
   final String title;
   final String picture;
+  final int level;
   final Color color;
   late final List<LearnLesson> lessons;
 
@@ -74,38 +189,44 @@ class LearnTopic {
 /// All topics, read from `assets/learn/content.json`
 /// (written by `tool/build_learning_assets.py`).
 class LearnContent {
-  LearnContent(this.topics) {
+  LearnContent.fromJson(Map<String, dynamic> json)
+    : topics = [for (final t in json['topics'] as List) LearnTopic.fromJson(t as Map<String, dynamic>)];
+
+  static Future<LearnContent> load() async => LearnContent.fromJson(
+    jsonDecode(await rootBundle.loadString('assets/learn/content.json')) as Map<String, dynamic>,
+  );
+
+  static const levels = [1, 2];
+
+  final List<LearnTopic> topics;
+
+  List<LearnTopic> topicsIn(int level) => topics.where((t) => t.level == level).toList();
+
+  /// The order the Play button follows in each level.
+  late final Map<int, List<LearnLesson>> _paths = {
+    1: _roundRobin(topicsIn(1)),
+    // Every second lesson is a conversation, the heart of Level 2.
+    2: _alternate(topicsIn(2).first.lessons, _roundRobin(topicsIn(2).skip(1).toList())),
+  };
+
+  List<LearnLesson> path(int level) => _paths[level]!;
+
+  late final List<LearnLesson> allLessons = [for (final l in levels) ...path(l)];
+
+  /// The first lesson of every topic, then the second of every topic, and so
+  /// on, so children meet something new each time.
+  static List<LearnLesson> _roundRobin(List<LearnTopic> topics) {
     final longest = topics.fold(0, (n, t) => t.lessons.length > n ? t.lessons.length : n);
-    path = [
+    return [
       for (var i = 0; i < longest; i++)
         for (final topic in topics)
           if (i < topic.lessons.length) topic.lessons[i],
     ];
   }
 
-  factory LearnContent.fromJson(Map<String, dynamic> json) => LearnContent([
-    for (final t in json['topics'] as List)
-      LearnTopic(
-        id: t['id'] as String,
-        title: t['title'] as String,
-        picture: t['picture'] as String,
-        color: Color(0xFF000000 | int.parse(t['color'] as String, radix: 16)),
-        words: [
-          for (final lesson in t['lessons'] as List)
-            [for (final w in lesson as List) LearnWord.fromJson(w as Map<String, dynamic>)],
-        ],
-      ),
-  ]);
-
-  static Future<LearnContent> load() async => LearnContent.fromJson(
-    jsonDecode(await rootBundle.loadString('assets/learn/content.json')) as Map<String, dynamic>,
-  );
-
-  final List<LearnTopic> topics;
-
-  /// The order the Play button follows: the first lesson of every topic, then
-  /// the second of every topic, so children meet something new each time.
-  late final List<LearnLesson> path;
+  static List<LearnLesson> _alternate(List<LearnLesson> a, List<LearnLesson> b) => [
+    for (var i = 0; i < a.length || i < b.length; i++) ...[if (i < a.length) a[i], if (i < b.length) b[i]],
+  ];
 }
 
 /// File name of a recorded clip. Must match `slug()` in the asset builder.
@@ -121,10 +242,29 @@ abstract final class Say {
   static const readAndTap = 'Read and tap.';
   static const whatLetter = 'What letter does it start with?';
   static const tryAgain = 'Try again.';
+  static const yourTurn = 'Now it is your turn.';
+  static const goodTalking = 'Good talking!';
+  static const cannotHear = 'I can not hear you. Try again.';
+  static const spell = 'Spell the word.';
   static const lessonDone = 'You got a star!';
   static const praise = ['Yes!', 'Great job!', 'Well done!'];
 
+  static const levelNames = ['Words', 'Talking'];
+
   static const all = [
-    welcome, nowYou, makeSentence, listenAndTap, readAndTap, whatLetter, tryAgain, lessonDone, ...praise, //
+    welcome,
+    nowYou,
+    makeSentence,
+    listenAndTap,
+    readAndTap,
+    whatLetter,
+    tryAgain,
+    yourTurn,
+    goodTalking,
+    cannotHear,
+    spell,
+    lessonDone,
+    ...praise,
+    ...levelNames, //
   ];
 }
