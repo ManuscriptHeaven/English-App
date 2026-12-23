@@ -4,15 +4,18 @@ An offline app that teaches first English words to young children, with Pip the 
 
 ## How it works
 
-- **One menu.** A big Play button always opens the next lesson; topic cards below open any topic. No sign-up or profiles.
+- **Each child has a name, a picture and their own progress.** With two or more, the app asks who is playing.
+- **Today** is a daily plan of about 10 minutes: a new talk, a review of older lessons (unclear sentences first),
+  and one more lesson such as a story. Play and the topic cards below stay open for more.
 - **Level 1, Words** (37 lessons): ABC, nice words, numbers, colors, animals, family and more.
   Look and listen, find the picture, read the word, make the sentence.
 - **Level 2, Talking** (41 lessons, for children who can read short words): 12 daily talks (home, school,
   shop, doctor...), following instructions, stories with questions, opposites, riddles and spelling.
-- **Speaking practice.** The child answers out loud, hears their own voice, then hears Pip say it.
-  Pronunciation is not graded. The recording stays on the device and is deleted right after.
+- **Speaking check.** The child answers out loud and hears their own voice. The words the phone recognised turn green.
+  An unclear sentence gets one more try with help, and the child can always go on. Recognition runs on the device
+  (Moonshine tiny model through sherpa-onnx); the recording is deleted right after.
 - **Recorded voices for every line,** bundled in the app. No internet needed. The microphone is the only permission.
-- **Parents page** behind a sum: progress, sound effects, start again.
+- **Parents page** behind a sum: children, progress, sentences to practise, sound effects, start again.
 
 ## Project layout
 
@@ -20,14 +23,16 @@ An offline app that teaches first English words to young children, with Pip the 
 lib/main.dart               starts the app
 lib/features/learn/         the whole app: content, lesson plan, voice, screens
 assets/learn/               lesson content, pictures, recorded voice
+assets/speech/              speech recognition model
 tool/build_learning_assets.py   Level 1 words; rebuilds assets/learn
 tool/level2.py              Level 2 lessons
-test/learn/                 plays every lesson on three screen sizes
+test/learn/                 plays every lesson on three screen sizes, checks the speech model
 ```
 
 The other folders in `lib/` are the earlier version of the app. `main.dart` no longer uses them.
 
 Built with Flutter **3.47.0**. Pictures: Microsoft Fluent Emoji (MIT). Voice: Kokoro-82M (Apache 2.0).
+Speech model: Moonshine tiny (MIT).
 
 ## Running
 
@@ -72,6 +77,6 @@ works for local testing but is rejected by Google Play.
 
 ## Store notes
 
-- The app is aimed at children, so Google Play's **Families policy** applies. It collects no data; the microphone is used only for speaking practice on the device.
+- The app is aimed at children, so Google Play's **Families policy** applies. It collects no data; the microphone is used only for speaking practice, checked on the device.
 - Android application ID: `com.kidsenglishadventure.app.kids_english_adventure`.
   It cannot be changed after the first Play Store upload.

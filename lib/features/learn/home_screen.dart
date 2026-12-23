@@ -1,15 +1,17 @@
 import 'package:flutter/material.dart';
 
 import 'content.dart';
+import 'ear.dart';
 import 'lesson_screen.dart';
 import 'parent_screen.dart';
+import 'child_screens.dart';
 import 'progress.dart';
 import 'recorder.dart';
 import 'voice.dart';
 import 'widgets.dart';
 
-/// The only menu in the app: one big Play button, then a card per topic.
-/// Every tap here starts a lesson straight away.
+/// The only menu in the app: today's plan, a Play button for more, then a card
+/// per topic. Every tap here starts a lesson straight away.
 class LearnHomeScreen extends StatefulWidget {
   const LearnHomeScreen({
     super.key,
@@ -17,12 +19,16 @@ class LearnHomeScreen extends StatefulWidget {
     required this.progress,
     required this.voice,
     required this.recorder,
+    required this.ear,
+    required this.onSwitchChild,
   });
 
   final LearnContent content;
   final LearnProgress progress;
   final LearnVoice voice;
   final LearnRecorder recorder;
+  final LearnEar ear;
+  final VoidCallback onSwitchChild;
 
   @override
   State<LearnHomeScreen> createState() => _LearnHomeScreenState();
@@ -35,7 +41,7 @@ class _LearnHomeScreenState extends State<LearnHomeScreen> {
     widget.voice.say([Say.welcome]);
   }
 
-  void _open(LearnLesson lesson) {
+  void _open(LearnLesson lesson, {bool daily = false}) {
     widget.voice.stop();
     Navigator.of(context).push(
       MaterialPageRoute<void>(
@@ -45,9 +51,20 @@ class _LearnHomeScreenState extends State<LearnHomeScreen> {
           progress: widget.progress,
           voice: widget.voice,
           recorder: widget.recorder,
+          ear: widget.ear,
+          daily: daily,
         ),
       ),
     );
+  }
+
+  void _playToday() {
+    final next = widget.progress.today(widget.content).next;
+    if (next == null) {
+      widget.voice.say([Say.dayDone]);
+    } else {
+      _open(widget.content.lesson(next), daily: true);
+    }
   }
 
   void _showLevel(int level) {
@@ -61,7 +78,8 @@ class _LearnHomeScreenState extends State<LearnHomeScreen> {
     if (ok == true && mounted) {
       Navigator.of(context).push(
         MaterialPageRoute<void>(
-          builder: (_) => ParentScreen(content: widget.content, progress: widget.progress),
+          builder: (_) =>
+              ParentScreen(content: widget.content, progress: widget.progress, voice: widget.voice),
         ),
       );
     }
@@ -73,6 +91,7 @@ class _LearnHomeScreenState extends State<LearnHomeScreen> {
     builder: (context, _) {
       final level = widget.progress.level;
       final next = widget.progress.next(widget.content.path(level));
+      final today = widget.progress.today(widget.content);
       final topics = widget.content.topicsIn(level);
       return LearnPage(
         child: CustomScrollView(
@@ -83,27 +102,34 @@ class _LearnHomeScreenState extends State<LearnHomeScreen> {
                 children: [
                   Row(
                     children: [
-                      const Picture('assets/learn/pictures/star.webp', size: 40),
-                      const SizedBox(width: 6),
+                      Expanded(
+                        child: Align(
+                          alignment: Alignment.centerLeft,
+                          child: ChildButton(child: widget.progress.child, onTap: widget.onSwitchChild),
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      const Picture('assets/learn/pictures/star.webp', size: 36),
+                      const SizedBox(width: 4),
                       Text(
                         '${widget.progress.stars}',
                         semanticsLabel: '${widget.progress.stars} stars',
                         style: const TextStyle(fontSize: 30, fontWeight: FontWeight.w700),
                       ),
-                      const Spacer(),
-                      TextButton.icon(
+                      TextButton(
                         onPressed: _openParents,
-                        icon: const Icon(Icons.lock_outline_rounded, size: 20),
-                        label: const Text('Parents'),
                         style: TextButton.styleFrom(
                           foregroundColor: LearnColors.softInk,
                           minimumSize: const Size(48, 48),
                         ),
+                        child: const Text('Parents'),
                       ),
                     ],
                   ),
                   PipSays("Let's learn English!", size: 92, onTap: () => widget.voice.say([Say.welcome])),
                   const SizedBox(height: 12),
+                  _TodayButton(day: today, content: widget.content, onTap: _playToday),
+                  const SizedBox(height: 16),
                   Row(
                     children: [
                       for (final l in LearnContent.levels) ...[
@@ -116,13 +142,16 @@ class _LearnHomeScreenState extends State<LearnHomeScreen> {
                   ),
                   const SizedBox(height: 12),
                   Pulse(
+                    on: today.complete,
                     child: BigButton(
                       key: const ValueKey('play'),
+                      color: const Color(0xFF3A86FF),
+                      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
                       semanticLabel: 'Play. ${next.title}',
                       onTap: () => _open(next),
                       child: Row(
                         children: [
-                          const Icon(Icons.play_circle_fill_rounded, color: Colors.white, size: 76),
+                          const Icon(Icons.play_circle_fill_rounded, color: Colors.white, size: 60),
                           const SizedBox(width: 12),
                           Expanded(
                             child: Column(
@@ -132,7 +161,7 @@ class _LearnHomeScreenState extends State<LearnHomeScreen> {
                                   'Play',
                                   style: TextStyle(
                                     color: Colors.white,
-                                    fontSize: 40,
+                                    fontSize: 32,
                                     height: 1.1,
                                     fontWeight: FontWeight.w700,
                                   ),
@@ -151,7 +180,7 @@ class _LearnHomeScreenState extends State<LearnHomeScreen> {
                               ],
                             ),
                           ),
-                          Picture(next.topic.pictureAsset, size: 72),
+                          Picture(next.topic.pictureAsset, size: 60),
                         ],
                       ),
                     ),
@@ -185,6 +214,60 @@ class _LearnHomeScreenState extends State<LearnHomeScreen> {
       );
     },
   );
+}
+
+/// Starts the next part of today's plan. Once all parts are done it rests.
+class _TodayButton extends StatelessWidget {
+  const _TodayButton({required this.day, required this.content, required this.onTap});
+  final DayPlan day;
+  final LearnContent content;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final part = day.next;
+    final next = part == null ? null : content.lesson(part);
+    final ink = next == null ? LearnColors.ink : Colors.white;
+    return Pulse(
+      on: next != null,
+      child: BigButton(
+        key: const ValueKey('today'),
+        semanticLabel: next == null ? 'All done today' : 'Today. ${next.title}',
+        onTap: onTap,
+        color: next == null ? Colors.white : LearnColors.go,
+        edge: next == null ? LearnColors.star : null,
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      next == null ? 'All done today!' : 'Today',
+                      style: TextStyle(fontSize: 40, height: 1.1, fontWeight: FontWeight.w700, color: ink),
+                    ),
+                  ),
+                  if (next != null)
+                    Text(
+                      next.title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(fontSize: 24, height: 1.2, fontWeight: FontWeight.w600, color: ink),
+                    ),
+                  const SizedBox(height: 4),
+                  DayStars(day, size: 40, emptyColor: Colors.white),
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            Picture(next?.topic.pictureAsset ?? pictureAsset('trophy'), size: 96),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 class _LevelTab extends StatelessWidget {

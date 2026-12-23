@@ -40,6 +40,15 @@ android {
         versionName = flutter.versionName
     }
 
+    packaging {
+        jniLibs {
+            // Compressed, so the APK with the speech model stays a small download.
+            useLegacyPackaging = true
+            // Phones and tablets are ARM; the C++ wrapper is not used by the app.
+            excludes += listOf("lib/x86/**", "lib/x86_64/**", "**/libsherpa-onnx-cxx-api.so")
+        }
+    }
+
     signingConfigs {
         if (keystorePropertiesFile.exists()) {
             create("release") {

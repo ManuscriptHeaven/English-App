@@ -117,6 +117,9 @@ PHRASES = [
     "Well done!", "Try again.", "You got a star!", "What letter does it start with?",
     "Spell the word.", "Yes", "No", "Words", "Talking",
     "Now it is your turn.", "Good talking!", "I can not hear you. Try again.",
+    "Who is playing today?", "What is your name?", "I heard you! You said it!",
+    "So close! Listen to me.", "Now you say it again.", "Good trying!",
+    "You finished today! See you tomorrow!",
 ]
 # Letters are spelled the way they sound so the voice never reads "A" as "uh".
 LETTER_SOUND = dict(zip("ABCDEFGHIJKLMNOPQRSTUVWXYZ", (

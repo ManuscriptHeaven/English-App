@@ -206,10 +206,24 @@ class LearnContent {
   late final Map<int, List<LearnLesson>> _paths = {
     1: _roundRobin(topicsIn(1)),
     // Every second lesson is a conversation, the heart of Level 2.
-    2: _alternate(topicsIn(2).first.lessons, _roundRobin(topicsIn(2).skip(1).toList())),
+    2: _alternate(talks, extras),
   };
 
   List<LearnLesson> path(int level) => _paths[level]!;
+
+  /// Level 2 conversations, one new one for each day.
+  List<LearnLesson> get talks => topicsIn(2).first.lessons;
+
+  /// The other Level 2 lessons: stories, opposites, riddles and so on.
+  late final List<LearnLesson> extras = _roundRobin(topicsIn(2).skip(1).toList());
+
+  /// Stands for the daily review. Its steps are put together when it starts.
+  static const reviewId = 'daily_review';
+  late final review = LearnLesson(id: reviewId, title: 'Remember', topic: topicsIn(2).first);
+
+  late final Map<String, LearnLesson> _byId = {for (final l in allLessons) l.id: l, reviewId: review};
+  bool has(String lessonId) => _byId.containsKey(lessonId);
+  LearnLesson lesson(String id) => _byId[id]!;
 
   late final List<LearnLesson> allLessons = [for (final l in levels) ...path(l)];
 
@@ -247,6 +261,13 @@ abstract final class Say {
   static const cannotHear = 'I can not hear you. Try again.';
   static const spell = 'Spell the word.';
   static const lessonDone = 'You got a star!';
+  static const whoPlays = 'Who is playing today?';
+  static const yourName = 'What is your name?';
+  static const saidIt = 'I heard you! You said it!';
+  static const almost = 'So close! Listen to me.';
+  static const sayAgain = 'Now you say it again.';
+  static const goodTrying = 'Good trying!';
+  static const dayDone = 'You finished today! See you tomorrow!';
   static const praise = ['Yes!', 'Great job!', 'Well done!'];
 
   static const levelNames = ['Words', 'Talking'];
@@ -264,6 +285,13 @@ abstract final class Say {
     cannotHear,
     spell,
     lessonDone,
+    whoPlays,
+    yourName,
+    saidIt,
+    almost,
+    sayAgain,
+    goodTrying,
+    dayDone,
     ...praise,
     ...levelNames, //
   ];

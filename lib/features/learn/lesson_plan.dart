@@ -94,7 +94,8 @@ List<LessonStep> planLesson(LearnLesson lesson, {List<LearnLesson> finished = co
     steps.add(ReadStep(w, choices(w, words, 3)));
   }
 
-  final old = finished.where((l) => l.id != lesson.id).toList();
+  // Level 2 lessons have no words to look back on.
+  final old = finished.where((l) => l.id != lesson.id && l.words.isNotEmpty).toList();
   for (final l in shuffled(old).take(2)) {
     final w = l.words[rng.nextInt(l.words.length)];
     steps.add(ListenStep(w, choices(w, l.words, 3)));
@@ -105,6 +106,42 @@ List<LessonStep> planLesson(LearnLesson lesson, {List<LearnLesson> finished = co
   }
   return steps;
 }
+
+/// The daily review: a few old words to find, then questions and lines from
+/// talks the child knows. Lines in [practise], unclear last time, come first.
+List<LessonStep> planReview({
+  required List<LearnLesson> finished,
+  required String? todaysTalk,
+  List<String> practise = const [],
+  Random? random,
+}) {
+  final rng = random ?? Random();
+  List<T> shuffled<T>(Iterable<T> items) => items.toList()..shuffle(rng);
+
+  final words = shuffled(finished.where((l) => l.words.isNotEmpty)).take(2);
+  final older = finished.where((l) => l.script.isNotEmpty && l.id != todaysTalk).toList();
+  // On the first day the only talk to look back on is the one just played.
+  final scripts = older.any((l) => l.script.any(_isTalkQuestion))
+      ? older
+      : finished.where((l) => l.script.isNotEmpty).toList();
+  final all = shuffled([for (final l in scripts) ...l.script]);
+  // Several lessons share a line such as "Yes, please."; once is enough.
+  final speak = {for (final s in all.where((s) => s.type == ScriptType.speak)) s.text: s}.values;
+  return [
+    for (final l in words)
+      if (l.words[rng.nextInt(l.words.length)] case final w)
+        ListenStep(w, shuffled([w, ...shuffled(l.words.where((o) => o != w)).take(2)])),
+    for (final s in all.where(_isTalkQuestion).take(2)) _scripted(s, rng),
+    for (final s in [
+      ...speak.where((s) => practise.contains(s.text)),
+      ...speak.where((s) => !practise.contains(s.text)),
+    ].take(4))
+      _scripted(s, rng),
+  ];
+}
+
+/// Questions in stories and riddles make no sense on their own; these do.
+bool _isTalkQuestion(ScriptStep s) => s.type == ScriptType.ask && s.by != null;
 
 LessonStep _scripted(ScriptStep s, Random rng) => switch (s.type) {
   ScriptType.page => PageStep(s),

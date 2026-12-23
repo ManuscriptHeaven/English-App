@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 import 'content.dart';
+import 'ear.dart';
 import 'lesson_plan.dart';
 import 'progress.dart';
 import 'recorder.dart';
@@ -20,6 +21,8 @@ class LessonScreen extends StatefulWidget {
     required this.progress,
     required this.voice,
     required this.recorder,
+    required this.ear,
+    this.daily = false,
     this.random,
   });
 
@@ -28,6 +31,10 @@ class LessonScreen extends StatefulWidget {
   final LearnProgress progress;
   final LearnVoice voice;
   final LearnRecorder recorder;
+  final LearnEar ear;
+
+  /// Part of today's plan: the next button leads to the next part.
+  final bool daily;
   final Random? random;
 
   @override
@@ -35,11 +42,7 @@ class LessonScreen extends StatefulWidget {
 }
 
 class _LessonScreenState extends State<LessonScreen> {
-  late final _steps = planLesson(
-    widget.lesson,
-    finished: widget.progress.finished(widget.content),
-    random: widget.random,
-  );
+  late final _steps = _plan();
   int _index = 0;
 
   // Each new step ignores taps for a moment, so an excited double tap never
@@ -48,6 +51,26 @@ class _LessonScreenState extends State<LessonScreen> {
   Timer? _arrival;
 
   bool get _finished => _index >= _steps.length;
+
+  List<LessonStep> _plan() {
+    final progress = widget.progress;
+    final finished = progress.finished(widget.content);
+    if (widget.lesson.id != LearnContent.reviewId) {
+      return planLesson(widget.lesson, finished: finished, random: widget.random);
+    }
+    return planReview(
+      finished: finished,
+      todaysTalk: progress.today(widget.content).parts.first,
+      practise: progress.linesToPractise,
+      random: widget.random,
+    );
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    if (_steps.any((s) => s is SpeakStep)) widget.ear.wake();
+  }
 
   /// Leaves step [from]. A second tap while that step fades out does nothing.
   void _next(int from) {
@@ -61,7 +84,7 @@ class _LessonScreenState extends State<LessonScreen> {
     if (_finished) {
       widget.progress.finish(widget.lesson);
       widget.voice.effect(Effect.star);
-      widget.voice.say([Say.lessonDone]);
+      widget.voice.say([Say.lessonDone, if (_dayComplete) Say.dayDone]);
     }
   }
 
@@ -72,6 +95,8 @@ class _LessonScreenState extends State<LessonScreen> {
     super.dispose();
   }
 
+  bool get _dayComplete => widget.daily && widget.progress.today(widget.content).complete;
+
   void _open(LearnLesson lesson) {
     Navigator.of(context).pushReplacement(
       MaterialPageRoute<void>(
@@ -81,6 +106,8 @@ class _LessonScreenState extends State<LessonScreen> {
           progress: widget.progress,
           voice: widget.voice,
           recorder: widget.recorder,
+          ear: widget.ear,
+          daily: widget.daily,
         ),
       ),
     );
@@ -88,6 +115,10 @@ class _LessonScreenState extends State<LessonScreen> {
 
   void _playNext() {
     final progress = widget.progress;
+    if (widget.daily) {
+      final next = progress.today(widget.content).next;
+      return next == null ? Navigator.of(context).pop() : _open(widget.content.lesson(next));
+    }
     var level = widget.lesson.topic.level;
     // Finishing all of Level 1 leads straight into Level 2.
     if (level == 1 && widget.content.path(1).every(progress.isDone)) level = 2;
@@ -144,6 +175,7 @@ class _LessonScreenState extends State<LessonScreen> {
                     child: _finished
                         ? _Done(
                             lesson: widget.lesson,
+                            day: widget.daily ? widget.progress.today(widget.content) : null,
                             voice: widget.voice,
                             onNext: _playNext,
                             onAgain: () => _open(widget.lesson),
@@ -156,7 +188,14 @@ class _LessonScreenState extends State<LessonScreen> {
                             final TilesStep s => _TilesView(s, widget.voice, next),
                             final PageStep s => PageStepView(s, widget.voice, next),
                             final AskStep s => AskStepView(s, widget.voice, next),
-                            final SpeakStep s => SpeakStepView(s, widget.voice, widget.recorder, next),
+                            final SpeakStep s => SpeakStepView(
+                              s,
+                              voice: widget.voice,
+                              recorder: widget.recorder,
+                              ear: widget.ear,
+                              onSpoken: (line, clear) => widget.progress.spoke(line, clear: clear),
+                              onDone: next,
+                            ),
                           },
                   ),
                 ),
@@ -576,12 +615,16 @@ class _TilesViewState extends State<_TilesView> {
 class _Done extends StatelessWidget {
   const _Done({
     required this.lesson,
+    required this.day,
     required this.voice,
     required this.onNext,
     required this.onAgain,
     required this.onHome,
   });
   final LearnLesson lesson;
+
+  /// Today's plan, when this lesson was part of it.
+  final DayPlan? day;
   final LearnVoice voice;
   final VoidCallback onNext;
   final VoidCallback onAgain;
@@ -601,11 +644,15 @@ class _Done extends StatelessWidget {
           ),
         ),
       ),
-      const Text(
-        'You did it!',
-        key: ValueKey('done'),
-        style: TextStyle(fontSize: 48, fontWeight: FontWeight.w700),
+      FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Text(
+          day?.complete ?? false ? 'All done today!' : 'You did it!',
+          key: const ValueKey('done'),
+          style: const TextStyle(fontSize: 48, fontWeight: FontWeight.w700),
+        ),
       ),
+      if (day != null) ...[const SizedBox(height: 8), DayStars(day!, size: 48)],
       const SizedBox(height: 12),
       Row(
         children: [
@@ -659,9 +706,15 @@ class _Done extends StatelessWidget {
             child: Pulse(
               child: BigButton(
                 key: const ValueKey('play_next'),
-                semanticLabel: 'Play the next lesson',
+                semanticLabel: day?.complete ?? false ? 'Finish' : 'Play the next lesson',
                 onTap: onNext,
-                child: const Center(child: Icon(Icons.play_arrow_rounded, size: 40, color: Colors.white)),
+                child: Center(
+                  child: Icon(
+                    day?.complete ?? false ? Icons.check_rounded : Icons.play_arrow_rounded,
+                    size: 40,
+                    color: Colors.white,
+                  ),
+                ),
               ),
             ),
           ),

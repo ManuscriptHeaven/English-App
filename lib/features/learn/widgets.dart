@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 import 'content.dart';
+import 'progress.dart';
 
 abstract final class LearnColors {
   static const ink = Color(0xFF2B2D42);
@@ -284,6 +285,30 @@ class ChoiceCard extends StatelessWidget {
                 ),
         ),
       ),
+    ),
+  );
+}
+
+/// One star for each part of today's plan, filled in once it is done.
+class DayStars extends StatelessWidget {
+  const DayStars(this.day, {super.key, this.size = 34, this.emptyColor = const Color(0xFFB4BDCB)});
+  final DayPlan day;
+  final double size;
+  final Color emptyColor;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    label: '${day.done.length} of ${day.parts.length} done today',
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        for (final part in day.parts)
+          Icon(
+            day.done.contains(part) ? Icons.star_rounded : Icons.star_outline_rounded,
+            size: size,
+            color: day.done.contains(part) ? LearnColors.star : emptyColor,
+          ),
+      ],
     ),
   );
 }

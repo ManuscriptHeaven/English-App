@@ -4,13 +4,14 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kids_english_adventure/features/learn/app.dart';
 import 'package:kids_english_adventure/features/learn/content.dart';
+import 'package:kids_english_adventure/features/learn/ear.dart';
 import 'package:kids_english_adventure/features/learn/lesson_plan.dart';
 import 'package:kids_english_adventure/features/learn/lesson_screen.dart';
 import 'package:kids_english_adventure/features/learn/progress.dart';
 import 'package:kids_english_adventure/features/learn/recorder.dart';
 import 'package:kids_english_adventure/features/learn/voice.dart';
-import 'package:kids_english_adventure/main.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Finishes instantly and remembers every line, so tests can check that each
@@ -40,11 +41,23 @@ class FakeRecorder implements LearnRecorder {
   Future<bool> ready() async => allowed;
   @override
   Future<String?> listen({required void Function(double level) onLevel}) async =>
-      takes.isEmpty || takes.removeAt(0) ? 'voice.m4a' : null;
+      takes.isEmpty || takes.removeAt(0) ? 'voice.wav' : null;
   @override
   Future<void> finish() async {}
   @override
   Future<void> discard() async => discarded++;
+}
+
+/// Understands each recording as the next entry of [hears], then as [always].
+/// Null means that this phone can not check speech.
+class FakeEar implements LearnEar {
+  FakeEar({this.always, List<String> hears = const []}) : hears = [...hears];
+  final String? always;
+  final List<String> hears;
+  @override
+  void wake() {}
+  @override
+  Future<String?> hear(String path) async => hears.isEmpty ? always : hears.removeAt(0);
 }
 
 bool hasClip(String line) =>
@@ -94,7 +107,7 @@ void main() {
   test('plans always contain the answer, without repeats, and scramble sentences', () {
     for (var seed = 0; seed < 30; seed++) {
       for (final lesson in content.path(1)) {
-        final steps = planLesson(lesson, finished: content.path(1), random: Random(seed));
+        final steps = planLesson(lesson, finished: content.allLessons, random: Random(seed));
         expect(steps.whereType<LearnStep>().map((s) => s.word), lesson.words);
         for (final s in steps) {
           final (word, choices) = switch (s) {
@@ -170,6 +183,7 @@ void main() {
 
   test('next goes through every lesson before repeating, and progress is saved', () async {
     final progress = await LearnProgress.load();
+    await progress.addChild('Ali', 'lion');
     final seen = <String>{};
     for (var i = 0; i < content.path(1).length; i++) {
       final next = progress.next(content.path(1));
@@ -186,8 +200,108 @@ void main() {
   });
 
   test('damaged saved progress starts fresh instead of crashing', () async {
-    SharedPreferences.setMockInitialValues({'learn_progress_v1': 'oops'});
-    expect((await LearnProgress.load()).stars, 0);
+    for (final bad in ['oops', '[]', '{"children": 3}', '{"children": [{"id": 1}]}']) {
+      SharedPreferences.setMockInitialValues({'learn_progress_v1': 'oops', 'learn_children_v1': bad});
+      final progress = await LearnProgress.load();
+      expect(progress.hasChildren, isFalse, reason: bad);
+      await progress.addChild('Ali', 'lion');
+      expect(progress.stars, 0);
+    }
+  });
+
+  test('stars from the version without names go to the first child only', () async {
+    SharedPreferences.setMockInitialValues({
+      'learn_progress_v1': '{"animals_1":2,"talk_1":1}',
+      'learn_level': 2,
+    });
+    final progress = await LearnProgress.load();
+    expect(progress.hasChildren, isFalse);
+    expect(progress.waitingStars, 3);
+    await progress.addChild('Ali', 'lion');
+    expect((progress.stars, progress.level), (3, 2));
+    await progress.addChild('Sara', 'cat');
+    expect((progress.stars, progress.level), (0, 1));
+    final reloaded = await LearnProgress.load();
+    expect([for (final c in reloaded.children) (c.name, c.stars)], [('Ali', 3), ('Sara', 0)]);
+    expect(reloaded.child.name, 'Sara');
+  });
+
+  test('every child has their own stars, level, plan and speaking', () async {
+    final progress = await LearnProgress.load();
+    await progress.addChild('Ali', 'lion');
+    await progress.addChild('Sara', 'cat');
+    final [ali, sara] = progress.children;
+    progress.level = 2;
+    await progress.finish(progress.next(content.talks));
+    await progress.spoke('Hello!', clear: false);
+    await progress.choose(ali);
+    expect((progress.stars, progress.level), (0, 1));
+    expect(progress.linesToPractise, isEmpty);
+    expect(progress.today(content).parts.first, content.talks.first.id);
+    await progress.choose(sara);
+    expect((progress.stars, progress.level), (1, 2));
+    expect(progress.linesToPractise, ['Hello!']);
+    expect(progress.today(content).parts.first, content.talks[1].id);
+    await progress.removeChild(sara);
+    expect(progress.child, ali);
+    await progress.removeChild(ali);
+    expect(progress.children, [ali], reason: 'the last child stays');
+  });
+
+  test('each day brings a new talk, a review and another lesson', () async {
+    var now = DateTime(2026, 12, 30, 9);
+    final progress = await LearnProgress.load(now: () => now);
+    await progress.addChild('Ali', 'lion');
+    final talks = <String>[], others = <String>[];
+    for (var day = 0; day < content.talks.length; day++) {
+      final plan = progress.today(content);
+      expect(plan.parts[1], LearnContent.reviewId);
+      talks.add(plan.parts.first);
+      others.add(plan.parts.last);
+      for (final part in plan.parts) {
+        expect(progress.today(content).next, part);
+        await progress.finish(content.lesson(part));
+      }
+      expect(progress.today(content), same(plan), reason: 'no second plan on the same day');
+      expect((await LearnProgress.load(now: () => now)).today(content).complete, isTrue);
+      expect(progress.child.days, day + 1);
+      now = now.add(const Duration(days: 1));
+    }
+    expect(talks, [for (final t in content.talks) t.id]);
+    expect(others.toSet().length, others.length);
+
+    // A day left half done starts again with a talk that is still new or least played.
+    final half = progress.today(content);
+    await progress.finish(content.lesson(half.parts.first));
+    now = now.add(const Duration(days: 3));
+    expect(progress.today(content).done, isEmpty);
+    expect(progress.today(content).parts.first, isNot(half.parts.first));
+  });
+
+  test('the review only asks what the child has met, unclear lines first', () {
+    final talk = content.talks.first;
+    for (var seed = 0; seed < 50; seed++) {
+      // First day ever: the talk just played is all there is.
+      final first = planReview(finished: [talk], todaysTalk: talk.id, random: Random(seed));
+      expect(first.whereType<AskStep>().length, 2);
+      expect(first.whereType<SpeakStep>(), isNotEmpty);
+
+      final finished = [...content.path(1).take(5), ...content.path(2).take(9)];
+      final unclear = content.talks[1].script.firstWhere((s) => s.type == ScriptType.speak).text;
+      final review = planReview(
+        finished: finished,
+        todaysTalk: talk.id,
+        practise: [unclear],
+        random: Random(seed),
+      );
+      expect(review.length, 8);
+      final spoken = review.whereType<SpeakStep>().map((s) => s.script.text).toList();
+      expect(spoken.first, unclear);
+      expect(spoken.toSet().length, 4);
+      for (final s in review.whereType<AskStep>()) {
+        expect(talk.script, isNot(contains(s.script)), reason: 'older talks, not the one from today');
+      }
+    }
   });
 
   Future<void> settle(WidgetTester tester) async {
@@ -196,13 +310,19 @@ void main() {
     }
   }
 
-  Future<(LearnProgress, SilentVoice)> start(WidgetTester tester, Size size, {FakeRecorder? recorder}) async {
+  Future<(LearnProgress, SilentVoice)> start(
+    WidgetTester tester,
+    Size size, {
+    FakeRecorder? recorder,
+    FakeEar? ear,
+  }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
     tester.platformDispatcher.textScaleFactorTestValue = 1.5;
     addTearDown(tester.view.reset);
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     final progress = await LearnProgress.load();
+    if (!progress.hasChildren) await progress.addChild('Ali', 'lion');
     final voice = SilentVoice();
     await tester.pumpWidget(
       KidsEnglishAdventureApp(
@@ -210,6 +330,7 @@ void main() {
         progress: progress,
         voice: voice,
         recorder: recorder ?? FakeRecorder(),
+        ear: ear ?? FakeEar(),
       ),
     );
     await settle(tester);
@@ -256,7 +377,9 @@ void main() {
     testWidgets('a child can play every lesson at ${size.width.toInt()}x${size.height.toInt()}', (
       tester,
     ) async {
-      final (progress, voice) = await start(tester, size);
+      // Nothing is understood, so every line takes the longest way: two tries.
+      final (progress, voice) = await start(tester, size, ear: FakeEar(always: 'mm'));
+      await tester.ensureVisible(find.byKey(const ValueKey('play')));
       await tester.tap(find.byKey(const ValueKey('play')));
       await settle(tester);
       for (var i = 0; i < content.allLessons.length; i++) {
@@ -306,10 +429,97 @@ void main() {
     expect(progress.stars, 0);
   });
 
-  Future<void> openFirstTalk(WidgetTester tester) async {
-    await tester.tap(find.byKey(const ValueKey('level_2')));
+  testWidgets('two children: names first, then one tap each time', (tester) async {
+    tester.view.physicalSize = const Size(320, 568);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    SharedPreferences.setMockInitialValues({'learn_progress_v1': '{"animals_1":2}'});
+    Future<LearnProgress> open() async {
+      final progress = await LearnProgress.load();
+      await tester.pumpWidget(
+        KidsEnglishAdventureApp(
+          key: UniqueKey(),
+          content: content,
+          progress: progress,
+          voice: SilentVoice(),
+          recorder: FakeRecorder(),
+          ear: FakeEar(),
+        ),
+      );
+      await settle(tester);
+      return progress;
+    }
+
+    Future<void> fill(String name) async {
+      await tester.enterText(find.byKey(const ValueKey('name')), name);
+      await settle(tester);
+      await tester.ensureVisible(find.byKey(const ValueKey('save_child')));
+      await settle(tester);
+      await tester.tap(find.byKey(const ValueKey('save_child')));
+      await settle(tester);
+    }
+
+    final progress = await open();
+    await fill('  ');
+    expect(progress.hasChildren, isFalse, reason: 'a name is needed');
+    await fill('Ali');
+    expect((progress.child.name, progress.stars), ('Ali', 2));
+
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey('add_child')),
+      100,
+      scrollable: find.byType(Scrollable).first,
+    );
     await settle(tester);
+    await tester.tap(find.byKey(const ValueKey('add_child')));
+    await settle(tester);
+    final sum = tester.widget<Text>(find.textContaining('×')).data!;
+    final n = RegExp(r'\d+').allMatches(sum).map((m) => int.parse(m[0]!)).toList();
+    await tester.tap(find.byKey(ValueKey('gate_${n[0] * n[1]}')));
+    await settle(tester);
+    await fill('Maximilianusss');
+    expect(progress.children.map((c) => c.picture).toSet().length, 2, reason: 'different pictures');
+
+    await tester.tap(find.byKey(const ValueKey('child_2')));
+    await settle(tester);
+    expect(find.byKey(const ValueKey('today')), findsOneWidget);
+    expect(progress.stars, 0);
+
+    // Next visit: the question comes first, and the picture leads home.
+    final later = await open();
+    expect(find.byKey(const ValueKey('today')), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('child_1')));
+    await settle(tester);
+    expect(later.stars, 2);
+    await tester.tap(find.byKey(const ValueKey('switch_child')));
+    await settle(tester);
+    expect(find.byKey(const ValueKey('child_2')), findsOneWidget);
+  });
+
+  testWidgets('the Today button leads through the whole plan', (tester) async {
+    final (progress, voice) = await start(tester, const Size(360, 760), ear: FakeEar(always: 'mm'));
+    await tester.tap(find.byKey(const ValueKey('today')));
+    await settle(tester);
+    for (var part = 1; part <= 3; part++) {
+      await playLesson(tester);
+      expect(progress.today(content).done.length, part);
+      expect(voice.said.contains(Say.dayDone), part == 3);
+      await tester.tap(find.byKey(const ValueKey('play_next')));
+      await settle(tester);
+    }
+    expect(find.text('All done today!'), findsOneWidget);
+    expect(progress.child.days, 1);
+    await tester.tap(find.byKey(const ValueKey('today')));
+    await settle(tester);
+    expect(find.byType(LessonScreen), findsNothing);
+    await tester.ensureVisible(find.byKey(const ValueKey('play')));
     await tester.tap(find.byKey(const ValueKey('play')));
+    await settle(tester);
+    expect(find.byType(LessonScreen), findsOneWidget, reason: 'more is always allowed');
+  });
+
+  Future<void> openFirstTalk(WidgetTester tester) async {
+    await tester.tap(find.byKey(const ValueKey('today')));
     await settle(tester);
     final step = tester.widget<LessonScreen>(find.byType(LessonScreen)).lesson.script.first;
     await tester.tap(find.text(step.choices.first.text));
@@ -329,6 +539,38 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('next')));
     await settle(tester);
     expect(recorder.discarded, 1);
+  });
+
+  testWidgets('a clear line turns green and the lesson goes on', (tester) async {
+    final (progress, voice) = await start(
+      tester,
+      const Size(360, 760),
+      ear: FakeEar(always: 'My name is Sara'),
+    );
+    await openFirstTalk(tester);
+    voice.said.clear();
+    await tester.tap(find.byKey(const ValueKey('mic')));
+    await settle(tester);
+    expect(voice.said, [playedBack, Say.saidIt]);
+    expect(find.byKey(const ValueKey('said_it')), findsOneWidget);
+    expect(find.byKey(const ValueKey('next')), findsOneWidget);
+    expect(progress.linesToPractise, isEmpty);
+  });
+
+  testWidgets('an unclear line gets help, a second try, and never blocks', (tester) async {
+    final (progress, voice) = await start(tester, const Size(360, 760), ear: FakeEar(always: 'banana'));
+    await openFirstTalk(tester);
+    voice.said.clear();
+    await tester.tap(find.byKey(const ValueKey('mic')));
+    await settle(tester);
+    expect(voice.said, [playedBack, Say.almost, 'My name is Pip.', Say.sayAgain]);
+    expect(find.byKey(const ValueKey('say_again')), findsOneWidget);
+    expect(find.byKey(const ValueKey('next')), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('mic')));
+    await settle(tester);
+    expect(voice.said.last, Say.goodTrying);
+    expect(find.byKey(const ValueKey('next')), findsOneWidget);
+    expect(progress.linesToPractise, ['My name is Pip.']);
   });
 
   testWidgets('a quiet child is asked again and is never stuck', (tester) async {

@@ -3,8 +3,10 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 import 'content.dart';
+import 'ear.dart';
 import 'lesson_plan.dart';
 import 'recorder.dart';
+import 'speech_check.dart';
 import 'voice.dart';
 import 'widgets.dart';
 
@@ -217,13 +219,26 @@ class _AskStepViewState extends State<AskStepView> {
 
 enum _Mic { waiting, listening, playing, done, unavailable }
 
-/// The child says a line and hears it back, followed by Pip saying it.
-/// Nothing is marked right or wrong: trying out loud is the goal.
+/// The child says a line and hears it back. Then the words that were heard
+/// clearly turn green. An unclear line gets one more try with help; after that
+/// the child can always go on, because phones mishear children too.
 class SpeakStepView extends StatefulWidget {
-  const SpeakStepView(this.step, this.voice, this.recorder, this.onDone, {super.key});
+  const SpeakStepView(
+    this.step, {
+    super.key,
+    required this.voice,
+    required this.recorder,
+    required this.ear,
+    required this.onSpoken,
+    required this.onDone,
+  });
   final SpeakStep step;
   final LearnVoice voice;
   final LearnRecorder recorder;
+  final LearnEar ear;
+
+  /// Told after every checked try whether the line was clear.
+  final void Function(String line, bool clear) onSpoken;
   final VoidCallback onDone;
 
   @override
@@ -234,6 +249,8 @@ class _SpeakStepViewState extends State<SpeakStepView> {
   _Mic _mic = _Mic.waiting;
   double _level = 0;
   int _silent = 0;
+  int _unclear = 0;
+  SpeechResult? _result;
   late bool _showLine = !_script.recall;
 
   ScriptStep get _script => widget.step.script;
@@ -259,7 +276,10 @@ class _SpeakStepViewState extends State<SpeakStepView> {
   Future<void> _tapMic() async {
     if (_mic == _Mic.listening) return widget.recorder.finish();
     if (_mic == _Mic.playing) return;
-    setState(() => _mic = _Mic.playing);
+    setState(() {
+      _mic = _Mic.playing;
+      _result = null;
+    });
     await widget.voice.stop();
     if (!await widget.recorder.ready()) {
       if (mounted) setState(() => _mic = _Mic.unavailable);
@@ -288,39 +308,89 @@ class _SpeakStepViewState extends State<SpeakStepView> {
       return;
     }
     setState(() => _mic = _Mic.playing);
+    final checking = widget.ear.hear(file); // while the child hears themselves
     await widget.voice.playBack(file);
-    if (!mounted) return;
+    final said = await checking;
+    if (mounted) await _answer(said);
+  }
+
+  /// [said] is null when this phone can not check speech.
+  Future<void> _answer(String? said) async {
+    final own = _script.tip != null; // the child says something of their own
+    final result = said == null ? null : checkSpeech(_script.text, said, ownWords: own);
+    final clear = result?.good ?? true;
     setState(() {
-      _mic = _Mic.done;
       _showLine = true;
+      _result = result;
+      if (!clear) _unclear++;
+      _mic = clear || _unclear >= 2 ? _Mic.done : _Mic.waiting;
     });
-    // With a tip the child says something of their own, so there is no model.
-    await widget.voice.say([if (_script.tip == null) _script.text, Say.goodTalking]);
+    if (result != null && !own) widget.onSpoken(_script.text, clear);
+    if (result != null) widget.voice.effect(clear ? Effect.correct : Effect.tryAgain);
+    await widget.voice.say(switch (result) {
+      null => [if (!own) _script.text, Say.goodTalking],
+      _ when clear => [Say.saidIt],
+      _ when _unclear == 1 => [Say.almost, _script.text, Say.sayAgain],
+      _ => [_script.text, Say.goodTrying],
+    });
+  }
+
+  Widget _line() {
+    const style = TextStyle(fontSize: 30, height: 1.15, fontWeight: FontWeight.w700);
+    final result = _result;
+    if (result == null) return Text(_script.text, textAlign: TextAlign.center, style: style);
+    final words = _script.text.split(' ');
+    return Text.rich(
+      key: ValueKey(result.good ? 'said_it' : 'say_again'),
+      TextSpan(
+        children: [
+          for (var i = 0; i < words.length; i++) ...[
+            if (i > 0) const TextSpan(text: ' '),
+            TextSpan(
+              text: words[i],
+              style: result.heard[i]
+                  ? const TextStyle(color: LearnColors.goDark)
+                  // Underlined too, for children who do not see the colours apart.
+                  : const TextStyle(
+                      color: Color(0xFFB85C00),
+                      decoration: TextDecoration.underline,
+                      decorationThickness: 2,
+                    ),
+            ),
+          ],
+        ],
+      ),
+      textAlign: TextAlign.center,
+      style: style,
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     final listening = _mic == _Mic.listening;
     // Always a way on: after talking, after two quiet tries, or with no microphone.
-    final canGoOn = _mic == _Mic.done || _mic == _Mic.unavailable || (_silent >= 2 && _mic == _Mic.waiting);
+    final canGoOn =
+        _mic == _Mic.done ||
+        _mic == _Mic.unavailable ||
+        (_mic == _Mic.waiting && (_silent >= 2 || _silent + _unclear >= 2));
     return Column(
       children: [
         PipSays(_script.cue ?? _script.tip ?? Say.yourTurn, who: _script.who, onTap: _prompt),
         _Scene(_script.picture!),
-        Container(
+        AnimatedContainer(
+          duration: const Duration(milliseconds: 250),
           width: double.infinity,
           constraints: const BoxConstraints(minHeight: 84),
           alignment: Alignment.center,
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-          decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(24)),
+          decoration: BoxDecoration(
+            color: _result?.good ?? false ? const Color(0xFFDDF8E3) : Colors.white,
+            borderRadius: BorderRadius.circular(24),
+          ),
           child: _showLine
               ? Column(
                   children: [
-                    Text(
-                      _script.text,
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(fontSize: 30, height: 1.15, fontWeight: FontWeight.w700),
-                    ),
+                    _line(),
                     if (_script.tip != null)
                       Text(_script.tip!, style: const TextStyle(fontSize: 20, color: LearnColors.softInk)),
                   ],

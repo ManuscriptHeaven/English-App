@@ -47,6 +47,9 @@ class SpeechWatcher {
 class DeviceRecorder implements LearnRecorder {
   static const _longest = Duration(seconds: 9);
 
+  /// Plain sound at the rate the speech check needs.
+  static const _format = RecordConfig(encoder: AudioEncoder.wav, sampleRate: 16000, numChannels: 1);
+
   final _recorder = AudioRecorder();
   Completer<void>? _done;
   String? _path;
@@ -68,8 +71,8 @@ class DeviceRecorder implements LearnRecorder {
     StreamSubscription<Amplitude>? levels;
     String? file;
     try {
-      _path ??= '${(await getTemporaryDirectory()).path}/my_voice.m4a';
-      await _recorder.start(const RecordConfig(numChannels: 1), path: _path!);
+      _path ??= '${(await getTemporaryDirectory()).path}/my_voice.wav';
+      await _recorder.start(_format, path: _path!);
       levels = _recorder.onAmplitudeChanged(const Duration(milliseconds: 100)).listen((a) {
         watcher.add(clock.elapsed, a.current);
         onLevel(((a.current + 50) / 50).clamp(0.0, 1.0));
