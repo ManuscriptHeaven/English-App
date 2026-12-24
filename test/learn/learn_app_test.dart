@@ -268,7 +268,7 @@ void main() {
       now = now.add(const Duration(days: 1));
     }
     expect(talks, [for (final t in content.talks) t.id]);
-    expect(others.toSet().length, others.length);
+    expect(others.toSet().length, min(others.length, content.extras.length));
 
     // A day left half done starts again with a talk that is still new or least played.
     final half = progress.today(content);

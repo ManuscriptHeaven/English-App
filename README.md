@@ -9,7 +9,7 @@ An offline app that teaches first English words to young children, with Pip the 
   and one more lesson such as a story. Play and the topic cards below stay open for more.
 - **Level 1, Words** (37 lessons): ABC, nice words, numbers, colors, animals, family and more.
   Look and listen, find the picture, read the word, make the sentence.
-- **Level 2, Talking** (41 lessons, for children who can read short words): 12 daily talks (home, school,
+- **Level 2, Talking** (59 lessons, for children who can read short words): 30 daily talks (home, school,
   shop, doctor...), following instructions, stories with questions, opposites, riddles and spelling.
 - **Speaking check.** The child answers out loud and hears their own voice. The words the phone recognised turn green.
   An unclear sentence gets one more try with help, and the child can always go on. Recognition runs on the device

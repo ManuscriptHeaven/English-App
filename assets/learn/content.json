@@ -3127,6 +3127,2787 @@
        "recall": true
       }
      ]
+    },
+    {
+     "title": "How Do You Feel?",
+     "steps": [
+      {
+       "type": "ask",
+       "ask": "How do you feel today?",
+       "picture": "scene_none_grinning_face_with_smiling_eyes_28_50_46_crying_face_72_50_46",
+       "choices": [
+        {
+         "text": "I am happy."
+        },
+        {
+         "text": "I am a bus."
+        },
+        {
+         "text": "It is a spoon."
+        }
+       ],
+       "then": "I am happy.",
+       "by": "friend",
+       "who": "girl"
+      },
+      {
+       "type": "speak",
+       "text": "I am happy.",
+       "picture": "scene_none_grinning_face_with_smiling_eyes_28_50_46_crying_face_72_50_46",
+       "cue": "How do you feel today?",
+       "by": "friend",
+       "who": "girl"
+      },
+      {
+       "type": "ask",
+       "ask": "I feel sad today.",
+       "picture": "scene_none_grinning_face_with_smiling_eyes_28_50_46_crying_face_72_50_46",
+       "choices": [
+        {
+         "text": "Why are you sad?"
+        },
+        {
+         "text": "What color is it?"
+        },
+        {
+         "text": "Good night, Dad."
+        }
+       ],
+       "then": "Why are you sad?",
+       "by": "friend",
+       "who": "girl"
+      },
+      {
+       "type": "speak",
+       "text": "Why are you sad?",
+       "picture": "scene_none_grinning_face_with_smiling_eyes_28_50_46_crying_face_72_50_46",
+       "cue": "I feel sad today.",
+       "by": "friend",
+       "who": "girl"
+      },
+      {
+       "type": "ask",
+       "ask": "I can not find my cat.",
+       "picture": "scene_none_grinning_face_with_smiling_eyes_28_50_46_crying_face_72_50_46",
+       "choices": [
+        {
+         "text": "I can help you look."
+        },
+        {
+         "text": "I can eat an egg."
+        },
+        {
+         "text": "It is my shoe."
+        }
+       ],
+       "then": "I can help you look.",
+       "by": "friend",
+       "who": "girl"
+      },
+      {
+       "type": "speak",
+       "text": "I can help you look.",
+       "picture": "scene_none_grinning_face_with_smiling_eyes_28_50_46_crying_face_72_50_46",
+       "cue": "I can not find my cat.",
+       "by": "friend",
+       "who": "girl"
+      },
+      {
+       "type": "ask",
+       "ask": "There she is! I am happy now.",
+       "picture": "scene_none_grinning_face_with_smiling_eyes_28_50_46_crying_face_72_50_46",
+       "choices": [
+        {
+         "text": "I am happy too!"
+        },
+        {
+         "text": "I am a tree."
+        },
+        {
+         "text": "It is raining."
+        }
+       ],
+       "then": "I am happy too!",
+       "by": "friend",
+       "who": "girl"
+      },
+      {
+       "type": "speak",
+       "text": "I am happy too!",
+       "picture": "scene_none_grinning_face_with_smiling_eyes_28_50_46_crying_face_72_50_46",
+       "cue": "There she is! I am happy now.",
+       "by": "friend",
+       "who": "girl"
+      },
+      {
+       "type": "page",
+       "text": "Now let's talk! You answer.",
+       "picture": "scene_none_grinning_face_with_smiling_eyes_28_50_46_crying_face_72_50_46"
+      },
+      {
+       "type": "speak",
+       "text": "I am happy.",
+       "picture": "scene_none_grinning_face_with_smiling_eyes_28_50_46_crying_face_72_50_46",
+       "cue": "How do you feel today?",
+       "by": "friend",
+       "who": "girl",
+       "recall": true,
+       "tip": "Say how you feel."
+      },
+      {
+       "type": "speak",
+       "text": "Why are you sad?",
+       "picture": "scene_none_grinning_face_with_smiling_eyes_28_50_46_crying_face_72_50_46",
+       "cue": "I feel sad today.",
+       "by": "friend",
+       "who": "girl",
+       "recall": true
+      },
+      {
+       "type": "speak",
+       "text": "I can help you look.",
+       "picture": "scene_none_grinning_face_with_smiling_eyes_28_50_46_crying_face_72_50_46",
+       "cue": "I can not find my cat.",
+       "by": "friend",
+       "who": "girl",
+       "recall": true
+      },
+      {
+       "type": "speak",
+       "text": "I am happy too!",
+       "picture": "scene_none_grinning_face_with_smiling_eyes_28_50_46_crying_face_72_50_46",
+       "cue": "There she is! I am happy now.",
+       "by": "friend",
+       "who": "girl",
+       "recall": true
+      }
+     ]
+    },
+    {
+     "title": "Food I Like",
+     "steps": [
+      {
+       "type": "ask",
+       "ask": "What food do you like?",
+       "picture": "scene_none_mango_28_36_42_cheese_wedge_72_36_42_cooked_rice_50_72_46",
+       "choices": [
+        {
+         "text": "I like mangoes."
+        },
+        {
+         "text": "I like shoes."
+        },
+        {
+         "text": "I am at school."
+        }
+       ],
+       "then": "I like mangoes.",
+       "by": "friend",
+       "who": "boy"
+      },
+      {
+       "type": "speak",
+       "text": "I like mangoes.",
+       "picture": "scene_none_mango_28_36_42_cheese_wedge_72_36_42_cooked_rice_50_72_46",
+       "cue": "What food do you like?",
+       "by": "friend",
+       "who": "boy"
+      },
+      {
+       "type": "ask",
+       "ask": "Do you like to eat carrots?",
+       "picture": "scene_none_mango_28_36_42_cheese_wedge_72_36_42_cooked_rice_50_72_46",
+       "choices": [
+        {
+         "text": "No, I do not like carrots."
+        },
+        {
+         "text": "No, I am not a carrot."
+        },
+        {
+         "text": "Yes, it is Monday."
+        }
+       ],
+       "then": "No, I do not like carrots.",
+       "by": "friend",
+       "who": "boy"
+      },
+      {
+       "type": "speak",
+       "text": "No, I do not like carrots.",
+       "picture": "scene_none_mango_28_36_42_cheese_wedge_72_36_42_cooked_rice_50_72_46",
+       "cue": "Do you like to eat carrots?",
+       "by": "friend",
+       "who": "boy"
+      },
+      {
+       "type": "ask",
+       "ask": "I like cheese. Do you?",
+       "picture": "scene_none_mango_28_36_42_cheese_wedge_72_36_42_cooked_rice_50_72_46",
+       "choices": [
+        {
+         "text": "Yes, I like cheese too."
+        },
+        {
+         "text": "Yes, I am in bed."
+        },
+        {
+         "text": "It is on the chair."
+        }
+       ],
+       "then": "Yes, I like cheese too.",
+       "by": "friend",
+       "who": "boy"
+      },
+      {
+       "type": "speak",
+       "text": "Yes, I like cheese too.",
+       "picture": "scene_none_mango_28_36_42_cheese_wedge_72_36_42_cooked_rice_50_72_46",
+       "cue": "I like cheese. Do you?",
+       "by": "friend",
+       "who": "boy"
+      },
+      {
+       "type": "ask",
+       "ask": "Do you want to share my lunch?",
+       "picture": "scene_none_mango_28_36_42_cheese_wedge_72_36_42_cooked_rice_50_72_46",
+       "choices": [
+        {
+         "text": "Yes, please. That is kind."
+        },
+        {
+         "text": "Good night, teacher."
+        },
+        {
+         "text": "It is a blue car."
+        }
+       ],
+       "then": "Yes, please. That is kind.",
+       "by": "friend",
+       "who": "boy"
+      },
+      {
+       "type": "speak",
+       "text": "Yes, please. That is kind.",
+       "picture": "scene_none_mango_28_36_42_cheese_wedge_72_36_42_cooked_rice_50_72_46",
+       "cue": "Do you want to share my lunch?",
+       "by": "friend",
+       "who": "boy"
+      },
+      {
+       "type": "page",
+       "text": "Now let's talk! You answer.",
+       "picture": "scene_none_mango_28_36_42_cheese_wedge_72_36_42_cooked_rice_50_72_46"
+      },
+      {
+       "type": "speak",
+       "text": "I like mangoes.",
+       "picture": "scene_none_mango_28_36_42_cheese_wedge_72_36_42_cooked_rice_50_72_46",
+       "cue": "What food do you like?",
+       "by": "friend",
+       "who": "boy",
+       "recall": true,
+       "tip": "Say the food you like."
+      },
+      {
+       "type": "speak",
+       "text": "No, I do not like carrots.",
+       "picture": "scene_none_mango_28_36_42_cheese_wedge_72_36_42_cooked_rice_50_72_46",
+       "cue": "Do you like to eat carrots?",
+       "by": "friend",
+       "who": "boy",
+       "recall": true
+      },
+      {
+       "type": "speak",
+       "text": "Yes, I like cheese too.",
+       "picture": "scene_none_mango_28_36_42_cheese_wedge_72_36_42_cooked_rice_50_72_46",
+       "cue": "I like cheese. Do you?",
+       "by": "friend",
+       "who": "boy",
+       "recall": true
+      },
+      {
+       "type": "speak",
+       "text": "Yes, please. That is kind.",
+       "picture": "scene_none_mango_28_36_42_cheese_wedge_72_36_42_cooked_rice_50_72_46",
+       "cue": "Do you want to share my lunch?",
+       "by": "friend",
+       "who": "boy",
+       "recall": true
+      }
+     ]
+    },
+    {
+     "title": "At the Park",
+     "steps": [
+      {
+       "type": "ask",
+       "ask": "We are at the park!",
+       "picture": "scene_grass_deciduous_tree_74_42_60_man_30_62_46",
+       "choices": [
+        {
+         "text": "Can I go on the swing?"
+        },
+        {
+         "text": "Can I go to bed?"
+        },
+        {
+         "text": "This is my tooth."
+        }
+       ],
+       "then": "Can I go on the swing?",
+       "by": "man",
+       "who": "man"
+      },
+      {
+       "type": "speak",
+       "text": "Can I go on the swing?",
+       "picture": "scene_grass_deciduous_tree_74_42_60_man_30_62_46",
+       "cue": "We are at the park!",
+       "by": "man",
+       "who": "man"
+      },
+      {
+       "type": "ask",
+       "ask": "Yes. Hold on tight!",
+       "picture": "scene_grass_deciduous_tree_74_42_60_man_30_62_46",
+       "choices": [
+        {
+         "text": "Push me, please!"
+        },
+        {
+         "text": "Eat me, please!"
+        },
+        {
+         "text": "It is a book."
+        }
+       ],
+       "then": "Push me, please!",
+       "by": "man",
+       "who": "man"
+      },
+      {
+       "type": "speak",
+       "text": "Push me, please!",
+       "picture": "scene_grass_deciduous_tree_74_42_60_man_30_62_46",
+       "cue": "Yes. Hold on tight!",
+       "by": "man",
+       "who": "man"
+      },
+      {
+       "type": "ask",
+       "ask": "Do you want to go higher?",
+       "picture": "scene_grass_deciduous_tree_74_42_60_man_30_62_46",
+       "choices": [
+        {
+         "text": "No, that is too high."
+        },
+        {
+         "text": "No, that is my rice."
+        },
+        {
+         "text": "I am a kite."
+        }
+       ],
+       "then": "No, that is too high.",
+       "by": "man",
+       "who": "man"
+      },
+      {
+       "type": "speak",
+       "text": "No, that is too high.",
+       "picture": "scene_grass_deciduous_tree_74_42_60_man_30_62_46",
+       "cue": "Do you want to go higher?",
+       "by": "man",
+       "who": "man"
+      },
+      {
+       "type": "ask",
+       "ask": "It is time to go home.",
+       "picture": "scene_grass_deciduous_tree_74_42_60_man_30_62_46",
+       "choices": [
+        {
+         "text": "Can we stay a little longer?"
+        },
+        {
+         "text": "Can we eat the tree?"
+        },
+        {
+         "text": "Good morning, teacher."
+        }
+       ],
+       "then": "Can we stay a little longer?",
+       "by": "man",
+       "who": "man"
+      },
+      {
+       "type": "speak",
+       "text": "Can we stay a little longer?",
+       "picture": "scene_grass_deciduous_tree_74_42_60_man_30_62_46",
+       "cue": "It is time to go home.",
+       "by": "man",
+       "who": "man"
+      },
+      {
+       "type": "page",
+       "text": "Now let's talk! You answer.",
+       "picture": "scene_grass_deciduous_tree_74_42_60_man_30_62_46"
+      },
+      {
+       "type": "speak",
+       "text": "Can I go on the swing?",
+       "picture": "scene_grass_deciduous_tree_74_42_60_man_30_62_46",
+       "cue": "We are at the park!",
+       "by": "man",
+       "who": "man",
+       "recall": true
+      },
+      {
+       "type": "speak",
+       "text": "Push me, please!",
+       "picture": "scene_grass_deciduous_tree_74_42_60_man_30_62_46",
+       "cue": "Yes. Hold on tight!",
+       "by": "man",
+       "who": "man",
+       "recall": true
+      },
+      {
+       "type": "speak",
+       "text": "No, that is too high.",
+       "picture": "scene_grass_deciduous_tree_74_42_60_man_30_62_46",
+       "cue": "Do you want to go higher?",
+       "by": "man",
+       "who": "man",
+       "recall": true
+      },
+      {
+       "type": "speak",
+       "text": "Can we stay a little longer?",
+       "picture": "scene_grass_deciduous_tree_74_42_60_man_30_62_46",
+       "cue": "It is time to go home.",
+       "by": "man",
+       "who": "man",
+       "recall": true
+      }
+     ]
+    },
+    {
+     "title": "On the Bus",
+     "steps": [
+      {
+       "type": "ask",
+       "ask": "Here comes our bus!",
+       "picture": "scene_grass_bus_50_56_66",
+       "choices": [
+        {
+         "text": "Where are we going?"
+        },
+        {
+         "text": "What is my name?"
+        },
+        {
+         "text": "I am a wheel."
+        }
+       ],
+       "then": "Where are we going?",
+       "by": "woman",
+       "who": "woman"
+      },
+      {
+       "type": "speak",
+       "text": "Where are we going?",
+       "picture": "scene_grass_bus_50_56_66",
+       "cue": "Here comes our bus!",
+       "by": "woman",
+       "who": "woman"
+      },
+      {
+       "type": "ask",
+       "ask": "We are going to the zoo.",
+       "picture": "scene_grass_bus_50_56_66",
+       "choices": [
+        {
+         "text": "Is it far?"
+        },
+        {
+         "text": "Is it a sock?"
+        },
+        {
+         "text": "I am sorry."
+        }
+       ],
+       "then": "Is it far?",
+       "by": "woman",
+       "who": "woman"
+      },
+      {
+       "type": "speak",
+       "text": "Is it far?",
+       "picture": "scene_grass_bus_50_56_66",
+       "cue": "We are going to the zoo.",
+       "by": "woman",
+       "who": "woman"
+      },
+      {
+       "type": "ask",
+       "ask": "It is not far. Sit down, please.",
+       "picture": "scene_grass_bus_50_56_66",
+       "choices": [
+        {
+         "text": "Can I sit by the window?"
+        },
+        {
+         "text": "Can I sit on the moon?"
+        },
+        {
+         "text": "It is my turn."
+        }
+       ],
+       "then": "Can I sit by the window?",
+       "by": "woman",
+       "who": "woman"
+      },
+      {
+       "type": "speak",
+       "text": "Can I sit by the window?",
+       "picture": "scene_grass_bus_50_56_66",
+       "cue": "It is not far. Sit down, please.",
+       "by": "woman",
+       "who": "woman"
+      },
+      {
+       "type": "ask",
+       "ask": "What can you see?",
+       "picture": "scene_grass_bus_50_56_66",
+       "choices": [
+        {
+         "text": "I can see a big red car."
+        },
+        {
+         "text": "I can see with my foot."
+        },
+        {
+         "text": "I am eight."
+        }
+       ],
+       "then": "I can see a big red car.",
+       "by": "woman",
+       "who": "woman"
+      },
+      {
+       "type": "speak",
+       "text": "I can see a big red car.",
+       "picture": "scene_grass_bus_50_56_66",
+       "cue": "What can you see?",
+       "by": "woman",
+       "who": "woman"
+      },
+      {
+       "type": "page",
+       "text": "Now let's talk! You answer.",
+       "picture": "scene_grass_bus_50_56_66"
+      },
+      {
+       "type": "speak",
+       "text": "Where are we going?",
+       "picture": "scene_grass_bus_50_56_66",
+       "cue": "Here comes our bus!",
+       "by": "woman",
+       "who": "woman",
+       "recall": true
+      },
+      {
+       "type": "speak",
+       "text": "Is it far?",
+       "picture": "scene_grass_bus_50_56_66",
+       "cue": "We are going to the zoo.",
+       "by": "woman",
+       "who": "woman",
+       "recall": true
+      },
+      {
+       "type": "speak",
+       "text": "Can I sit by the window?",
+       "picture": "scene_grass_bus_50_56_66",
+       "cue": "It is not far. Sit down, please.",
+       "by": "woman",
+       "who": "woman",
+       "recall": true
+      },
+      {
+       "type": "speak",
+       "text": "I can see a big red car.",
+       "picture": "scene_grass_bus_50_56_66",
+       "cue": "What can you see?",
+       "by": "woman",
+       "who": "woman",
+       "recall": true,
+       "tip": "Say what you can see."
+      }
+     ]
+    },
+    {
+     "title": "I Need Help",
+     "steps": [
+      {
+       "type": "ask",
+       "ask": "Hello. Do you need some help?",
+       "picture": "scene_room_woman_teacher_30_52_54_glass_of_milk_74_68_38",
+       "choices": [
+        {
+         "text": "Yes, please. I need help."
+        },
+        {
+         "text": "Yes, I am a door."
+        },
+        {
+         "text": "It is Friday."
+        }
+       ],
+       "then": "Yes, please. I need help.",
+       "by": "woman",
+       "who": "woman_teacher"
+      },
+      {
+       "type": "speak",
+       "text": "Yes, please. I need help.",
+       "picture": "scene_room_woman_teacher_30_52_54_glass_of_milk_74_68_38",
+       "cue": "Hello. Do you need some help?",
+       "by": "woman",
+       "who": "woman_teacher"
+      },
+      {
+       "type": "ask",
+       "ask": "What do you need?",
+       "picture": "scene_room_woman_teacher_30_52_54_glass_of_milk_74_68_38",
+       "choices": [
+        {
+         "text": "I can not open my milk."
+        },
+        {
+         "text": "I can not open the sky."
+        },
+        {
+         "text": "She is my mom."
+        }
+       ],
+       "then": "I can not open my milk.",
+       "by": "woman",
+       "who": "woman_teacher"
+      },
+      {
+       "type": "speak",
+       "text": "I can not open my milk.",
+       "picture": "scene_room_woman_teacher_30_52_54_glass_of_milk_74_68_38",
+       "cue": "What do you need?",
+       "by": "woman",
+       "who": "woman_teacher"
+      },
+      {
+       "type": "ask",
+       "ask": "Let me do it for you.",
+       "picture": "scene_room_woman_teacher_30_52_54_glass_of_milk_74_68_38",
+       "choices": [
+        {
+         "text": "Thank you for helping me."
+        },
+        {
+         "text": "I am sorry I am late."
+        },
+        {
+         "text": "It is a rabbit."
+        }
+       ],
+       "then": "Thank you for helping me.",
+       "by": "woman",
+       "who": "woman_teacher"
+      },
+      {
+       "type": "speak",
+       "text": "Thank you for helping me.",
+       "picture": "scene_room_woman_teacher_30_52_54_glass_of_milk_74_68_38",
+       "cue": "Let me do it for you.",
+       "by": "woman",
+       "who": "woman_teacher"
+      },
+      {
+       "type": "ask",
+       "ask": "Do you need anything else?",
+       "picture": "scene_room_woman_teacher_30_52_54_glass_of_milk_74_68_38",
+       "choices": [
+        {
+         "text": "Where is the bathroom, please?"
+        },
+        {
+         "text": "Where is my nose, please?"
+        },
+        {
+         "text": "I like Monday."
+        }
+       ],
+       "then": "Where is the bathroom, please?",
+       "by": "woman",
+       "who": "woman_teacher"
+      },
+      {
+       "type": "speak",
+       "text": "Where is the bathroom, please?",
+       "picture": "scene_room_woman_teacher_30_52_54_glass_of_milk_74_68_38",
+       "cue": "Do you need anything else?",
+       "by": "woman",
+       "who": "woman_teacher"
+      },
+      {
+       "type": "page",
+       "text": "Now let's talk! You answer.",
+       "picture": "scene_room_woman_teacher_30_52_54_glass_of_milk_74_68_38"
+      },
+      {
+       "type": "speak",
+       "text": "Yes, please. I need help.",
+       "picture": "scene_room_woman_teacher_30_52_54_glass_of_milk_74_68_38",
+       "cue": "Hello. Do you need some help?",
+       "by": "woman",
+       "who": "woman_teacher",
+       "recall": true
+      },
+      {
+       "type": "speak",
+       "text": "I can not open my milk.",
+       "picture": "scene_room_woman_teacher_30_52_54_glass_of_milk_74_68_38",
+       "cue": "What do you need?",
+       "by": "woman",
+       "who": "woman_teacher",
+       "recall": true
+      },
+      {
+       "type": "speak",
+       "text": "Thank you for helping me.",
+       "picture": "scene_room_woman_teacher_30_52_54_glass_of_milk_74_68_38",
+       "cue": "Let me do it for you.",
+       "by": "woman",
+       "who": "woman_teacher",
+       "recall": true
+      },
+      {
+       "type": "speak",
+       "text": "Where is the bathroom, please?",
+       "picture": "scene_room_woman_teacher_30_52_54_glass_of_milk_74_68_38",
+       "cue": "Do you need anything else?",
+       "by": "woman",
+       "who": "woman_teacher",
+       "recall": true
+      }
+     ]
+    },
+    {
+     "title": "My Family",
+     "steps": [
+      {
+       "type": "ask",
+       "ask": "Who is this in the picture?",
+       "picture": "man_woman_boy_girl",
+       "choices": [
+        {
+         "text": "This is my family."
+        },
+        {
+         "text": "This is my pencil."
+        },
+        {
+         "text": "It is very hot."
+        }
+       ],
+       "then": "This is my family.",
+       "by": "friend",
+       "who": "girl"
+      },
+      {
+       "type": "speak",
+       "text": "This is my family.",
+       "picture": "man_woman_boy_girl",
+       "cue": "Who is this in the picture?",
+       "by": "friend",
+       "who": "girl"
+      },
+      {
+       "type": "ask",
+       "ask": "Do you have a brother?",
+       "picture": "man_woman_boy_girl",
+       "choices": [
+        {
+         "text": "Yes, I have one brother."
+        },
+        {
+         "text": "Yes, I have one tail."
+        },
+        {
+         "text": "No, it is a cake."
+        }
+       ],
+       "then": "Yes, I have one brother.",
+       "by": "friend",
+       "who": "girl"
+      },
+      {
+       "type": "speak",
+       "text": "Yes, I have one brother.",
+       "picture": "man_woman_boy_girl",
+       "cue": "Do you have a brother?",
+       "by": "friend",
+       "who": "girl"
+      },
+      {
+       "type": "ask",
+       "ask": "Who cooks at your home?",
+       "picture": "man_woman_boy_girl",
+       "choices": [
+        {
+         "text": "My mom and dad cook."
+        },
+        {
+         "text": "My shoes and socks cook."
+        },
+        {
+         "text": "The cat is under the bed."
+        }
+       ],
+       "then": "My mom and dad cook.",
+       "by": "friend",
+       "who": "girl"
+      },
+      {
+       "type": "speak",
+       "text": "My mom and dad cook.",
+       "picture": "man_woman_boy_girl",
+       "cue": "Who cooks at your home?",
+       "by": "friend",
+       "who": "girl"
+      },
+      {
+       "type": "ask",
+       "ask": "Your family looks so nice!",
+       "picture": "man_woman_boy_girl",
+       "choices": [
+        {
+         "text": "Thank you. I love them."
+        },
+        {
+         "text": "Thank you. I ate them."
+        },
+        {
+         "text": "Good night."
+        }
+       ],
+       "then": "Thank you. I love them.",
+       "by": "friend",
+       "who": "girl"
+      },
+      {
+       "type": "speak",
+       "text": "Thank you. I love them.",
+       "picture": "man_woman_boy_girl",
+       "cue": "Your family looks so nice!",
+       "by": "friend",
+       "who": "girl"
+      },
+      {
+       "type": "page",
+       "text": "Now let's talk! You answer.",
+       "picture": "man_woman_boy_girl"
+      },
+      {
+       "type": "speak",
+       "text": "This is my family.",
+       "picture": "man_woman_boy_girl",
+       "cue": "Who is this in the picture?",
+       "by": "friend",
+       "who": "girl",
+       "recall": true
+      },
+      {
+       "type": "speak",
+       "text": "Yes, I have one brother.",
+       "picture": "man_woman_boy_girl",
+       "cue": "Do you have a brother?",
+       "by": "friend",
+       "who": "girl",
+       "recall": true
+      },
+      {
+       "type": "speak",
+       "text": "My mom and dad cook.",
+       "picture": "man_woman_boy_girl",
+       "cue": "Who cooks at your home?",
+       "by": "friend",
+       "who": "girl",
+       "recall": true
+      },
+      {
+       "type": "speak",
+       "text": "Thank you. I love them.",
+       "picture": "man_woman_boy_girl",
+       "cue": "Your family looks so nice!",
+       "by": "friend",
+       "who": "girl",
+       "recall": true
+      }
+     ]
+    },
+    {
+     "title": "Happy Birthday!",
+     "steps": [
+      {
+       "type": "ask",
+       "ask": "Today is my birthday!",
+       "picture": "scene_room_birthday_cake_36_60_54_balloon_76_38_42",
+       "choices": [
+        {
+         "text": "Happy birthday to you!"
+        },
+        {
+         "text": "Good night to you!"
+        },
+        {
+         "text": "It is my foot."
+        }
+       ],
+       "then": "Happy birthday to you!",
+       "by": "friend",
+       "who": "boy"
+      },
+      {
+       "type": "speak",
+       "text": "Happy birthday to you!",
+       "picture": "scene_room_birthday_cake_36_60_54_balloon_76_38_42",
+       "cue": "Today is my birthday!",
+       "by": "friend",
+       "who": "boy"
+      },
+      {
+       "type": "ask",
+       "ask": "I am seven now. Come in!",
+       "picture": "scene_room_birthday_cake_36_60_54_balloon_76_38_42",
+       "choices": [
+        {
+         "text": "This gift is for you."
+        },
+        {
+         "text": "This nose is for you."
+        },
+        {
+         "text": "I am in the car."
+        }
+       ],
+       "then": "This gift is for you.",
+       "by": "friend",
+       "who": "boy"
+      },
+      {
+       "type": "speak",
+       "text": "This gift is for you.",
+       "picture": "scene_room_birthday_cake_36_60_54_balloon_76_38_42",
+       "cue": "I am seven now. Come in!",
+       "by": "friend",
+       "who": "boy"
+      },
+      {
+       "type": "ask",
+       "ask": "Oh, thank you! What is it?",
+       "picture": "scene_room_birthday_cake_36_60_54_balloon_76_38_42",
+       "choices": [
+        {
+         "text": "Open it and see!"
+        },
+        {
+         "text": "Close your bed!"
+        },
+        {
+         "text": "It is raining."
+        }
+       ],
+       "then": "Open it and see!",
+       "by": "friend",
+       "who": "boy"
+      },
+      {
+       "type": "speak",
+       "text": "Open it and see!",
+       "picture": "scene_room_birthday_cake_36_60_54_balloon_76_38_42",
+       "cue": "Oh, thank you! What is it?",
+       "by": "friend",
+       "who": "boy"
+      },
+      {
+       "type": "ask",
+       "ask": "It is a kite! I love it!",
+       "picture": "scene_room_birthday_cake_36_60_54_balloon_76_38_42",
+       "choices": [
+        {
+         "text": "Let's fly it together!"
+        },
+        {
+         "text": "Let's eat it together!"
+        },
+        {
+         "text": "I am sleepy."
+        }
+       ],
+       "then": "Let's fly it together!",
+       "by": "friend",
+       "who": "boy"
+      },
+      {
+       "type": "speak",
+       "text": "Let's fly it together!",
+       "picture": "scene_room_birthday_cake_36_60_54_balloon_76_38_42",
+       "cue": "It is a kite! I love it!",
+       "by": "friend",
+       "who": "boy"
+      },
+      {
+       "type": "page",
+       "text": "Now let's talk! You answer.",
+       "picture": "scene_room_birthday_cake_36_60_54_balloon_76_38_42"
+      },
+      {
+       "type": "speak",
+       "text": "Happy birthday to you!",
+       "picture": "scene_room_birthday_cake_36_60_54_balloon_76_38_42",
+       "cue": "Today is my birthday!",
+       "by": "friend",
+       "who": "boy",
+       "recall": true
+      },
+      {
+       "type": "speak",
+       "text": "This gift is for you.",
+       "picture": "scene_room_birthday_cake_36_60_54_balloon_76_38_42",
+       "cue": "I am seven now. Come in!",
+       "by": "friend",
+       "who": "boy",
+       "recall": true
+      },
+      {
+       "type": "speak",
+       "text": "Open it and see!",
+       "picture": "scene_room_birthday_cake_36_60_54_balloon_76_38_42",
+       "cue": "Oh, thank you! What is it?",
+       "by": "friend",
+       "who": "boy",
+       "recall": true
+      },
+      {
+       "type": "speak",
+       "text": "Let's fly it together!",
+       "picture": "scene_room_birthday_cake_36_60_54_balloon_76_38_42",
+       "cue": "It is a kite! I love it!",
+       "by": "friend",
+       "who": "boy",
+       "recall": true
+      }
+     ]
+    },
+    {
+     "title": "Hot and Cold Days",
+     "steps": [
+      {
+       "type": "ask",
+       "ask": "It is very hot today.",
+       "picture": "scene_grass_sun_72_28_40_ice_30_66_42",
+       "choices": [
+        {
+         "text": "Can I have some cold water?"
+        },
+        {
+         "text": "Can I have a hot coat?"
+        },
+        {
+         "text": "It is my sister."
+        }
+       ],
+       "then": "Can I have some cold water?",
+       "by": "woman",
+       "who": "woman"
+      },
+      {
+       "type": "speak",
+       "text": "Can I have some cold water?",
+       "picture": "scene_grass_sun_72_28_40_ice_30_66_42",
+       "cue": "It is very hot today.",
+       "by": "woman",
+       "who": "woman"
+      },
+      {
+       "type": "ask",
+       "ask": "Here is your water. Drink slowly.",
+       "picture": "scene_grass_sun_72_28_40_ice_30_66_42",
+       "choices": [
+        {
+         "text": "That is better. Thank you."
+        },
+        {
+         "text": "That is a horse. Thank you."
+        },
+        {
+         "text": "I am a teacher."
+        }
+       ],
+       "then": "That is better. Thank you.",
+       "by": "woman",
+       "who": "woman"
+      },
+      {
+       "type": "speak",
+       "text": "That is better. Thank you.",
+       "picture": "scene_grass_sun_72_28_40_ice_30_66_42",
+       "cue": "Here is your water. Drink slowly.",
+       "by": "woman",
+       "who": "woman"
+      },
+      {
+       "type": "ask",
+       "ask": "What do you want to wear?",
+       "picture": "scene_grass_sun_72_28_40_ice_30_66_42",
+       "choices": [
+        {
+         "text": "I want to wear my hat."
+        },
+        {
+         "text": "I want to wear my soup."
+        },
+        {
+         "text": "It is on Monday."
+        }
+       ],
+       "then": "I want to wear my hat.",
+       "by": "woman",
+       "who": "woman"
+      },
+      {
+       "type": "speak",
+       "text": "I want to wear my hat.",
+       "picture": "scene_grass_sun_72_28_40_ice_30_66_42",
+       "cue": "What do you want to wear?",
+       "by": "woman",
+       "who": "woman"
+      },
+      {
+       "type": "ask",
+       "ask": "Look! Now it is raining.",
+       "picture": "scene_grass_sun_72_28_40_ice_30_66_42",
+       "choices": [
+        {
+         "text": "Let's go inside!"
+        },
+        {
+         "text": "Let's eat the rain!"
+        },
+        {
+         "text": "Happy birthday!"
+        }
+       ],
+       "then": "Let's go inside!",
+       "by": "woman",
+       "who": "woman"
+      },
+      {
+       "type": "speak",
+       "text": "Let's go inside!",
+       "picture": "scene_grass_sun_72_28_40_ice_30_66_42",
+       "cue": "Look! Now it is raining.",
+       "by": "woman",
+       "who": "woman"
+      },
+      {
+       "type": "page",
+       "text": "Now let's talk! You answer.",
+       "picture": "scene_grass_sun_72_28_40_ice_30_66_42"
+      },
+      {
+       "type": "speak",
+       "text": "Can I have some cold water?",
+       "picture": "scene_grass_sun_72_28_40_ice_30_66_42",
+       "cue": "It is very hot today.",
+       "by": "woman",
+       "who": "woman",
+       "recall": true
+      },
+      {
+       "type": "speak",
+       "text": "That is better. Thank you.",
+       "picture": "scene_grass_sun_72_28_40_ice_30_66_42",
+       "cue": "Here is your water. Drink slowly.",
+       "by": "woman",
+       "who": "woman",
+       "recall": true
+      },
+      {
+       "type": "speak",
+       "text": "I want to wear my hat.",
+       "picture": "scene_grass_sun_72_28_40_ice_30_66_42",
+       "cue": "What do you want to wear?",
+       "by": "woman",
+       "who": "woman",
+       "recall": true,
+       "tip": "Say what you want to wear."
+      },
+      {
+       "type": "speak",
+       "text": "Let's go inside!",
+       "picture": "scene_grass_sun_72_28_40_ice_30_66_42",
+       "cue": "Look! Now it is raining.",
+       "by": "woman",
+       "who": "woman",
+       "recall": true
+      }
+     ]
+    },
+    {
+     "title": "At the Zoo",
+     "steps": [
+      {
+       "type": "ask",
+       "ask": "Look over there! What is that?",
+       "picture": "scene_grass_lion_30_58_46_monkey_72_60_44",
+       "choices": [
+        {
+         "text": "It is a big lion."
+        },
+        {
+         "text": "It is a big spoon."
+        },
+        {
+         "text": "I am fine, thank you."
+        }
+       ],
+       "then": "It is a big lion.",
+       "by": "man",
+       "who": "man"
+      },
+      {
+       "type": "speak",
+       "text": "It is a big lion.",
+       "picture": "scene_grass_lion_30_58_46_monkey_72_60_44",
+       "cue": "Look over there! What is that?",
+       "by": "man",
+       "who": "man"
+      },
+      {
+       "type": "ask",
+       "ask": "What is the monkey doing?",
+       "picture": "scene_grass_lion_30_58_46_monkey_72_60_44",
+       "choices": [
+        {
+         "text": "It is eating a banana."
+        },
+        {
+         "text": "It is reading a bus."
+        },
+        {
+         "text": "She is my teacher."
+        }
+       ],
+       "then": "It is eating a banana.",
+       "by": "man",
+       "who": "man"
+      },
+      {
+       "type": "speak",
+       "text": "It is eating a banana.",
+       "picture": "scene_grass_lion_30_58_46_monkey_72_60_44",
+       "cue": "What is the monkey doing?",
+       "by": "man",
+       "who": "man"
+      },
+      {
+       "type": "ask",
+       "ask": "Which animal do you like best?",
+       "picture": "scene_grass_lion_30_58_46_monkey_72_60_44",
+       "choices": [
+        {
+         "text": "I like the elephant best."
+        },
+        {
+         "text": "I like the window best."
+        },
+        {
+         "text": "It is time for bed."
+        }
+       ],
+       "then": "I like the elephant best.",
+       "by": "man",
+       "who": "man"
+      },
+      {
+       "type": "speak",
+       "text": "I like the elephant best.",
+       "picture": "scene_grass_lion_30_58_46_monkey_72_60_44",
+       "cue": "Which animal do you like best?",
+       "by": "man",
+       "who": "man"
+      },
+      {
+       "type": "ask",
+       "ask": "Can we feed the animals?",
+       "picture": "scene_grass_lion_30_58_46_monkey_72_60_44",
+       "choices": [
+        {
+         "text": "No, we can only look."
+        },
+        {
+         "text": "No, we can only fly."
+        },
+        {
+         "text": "Yes, I am a boy."
+        }
+       ],
+       "then": "No, we can only look.",
+       "by": "man",
+       "who": "man"
+      },
+      {
+       "type": "speak",
+       "text": "No, we can only look.",
+       "picture": "scene_grass_lion_30_58_46_monkey_72_60_44",
+       "cue": "Can we feed the animals?",
+       "by": "man",
+       "who": "man"
+      },
+      {
+       "type": "page",
+       "text": "Now let's talk! You answer.",
+       "picture": "scene_grass_lion_30_58_46_monkey_72_60_44"
+      },
+      {
+       "type": "speak",
+       "text": "It is a big lion.",
+       "picture": "scene_grass_lion_30_58_46_monkey_72_60_44",
+       "cue": "Look over there! What is that?",
+       "by": "man",
+       "who": "man",
+       "recall": true
+      },
+      {
+       "type": "speak",
+       "text": "It is eating a banana.",
+       "picture": "scene_grass_lion_30_58_46_monkey_72_60_44",
+       "cue": "What is the monkey doing?",
+       "by": "man",
+       "who": "man",
+       "recall": true
+      },
+      {
+       "type": "speak",
+       "text": "I like the elephant best.",
+       "picture": "scene_grass_lion_30_58_46_monkey_72_60_44",
+       "cue": "Which animal do you like best?",
+       "by": "man",
+       "who": "man",
+       "recall": true,
+       "tip": "Say the animal you like."
+      },
+      {
+       "type": "speak",
+       "text": "No, we can only look.",
+       "picture": "scene_grass_lion_30_58_46_monkey_72_60_44",
+       "cue": "Can we feed the animals?",
+       "by": "man",
+       "who": "man",
+       "recall": true
+      }
+     ]
+    },
+    {
+     "title": "Getting Dressed",
+     "steps": [
+      {
+       "type": "ask",
+       "ask": "Do you want the green shirt or the blue shirt?",
+       "picture": "scene_room_t_shirt_30_46_42_jeans_70_46_42_socks_50_78_32",
+       "choices": [
+        {
+         "text": "The green one, please."
+        },
+        {
+         "text": "The big moon, please."
+        },
+        {
+         "text": "I am six years old."
+        }
+       ],
+       "then": "The green one, please.",
+       "by": "man",
+       "who": "man"
+      },
+      {
+       "type": "speak",
+       "text": "The green one, please.",
+       "picture": "scene_room_t_shirt_30_46_42_jeans_70_46_42_socks_50_78_32",
+       "cue": "Do you want the green shirt or the blue shirt?",
+       "by": "man",
+       "who": "man"
+      },
+      {
+       "type": "ask",
+       "ask": "Where are your socks?",
+       "picture": "scene_room_t_shirt_30_46_42_jeans_70_46_42_socks_50_78_32",
+       "choices": [
+        {
+         "text": "I can not find them."
+        },
+        {
+         "text": "I can not eat them."
+        },
+        {
+         "text": "It is a good story."
+        }
+       ],
+       "then": "I can not find them.",
+       "by": "man",
+       "who": "man"
+      },
+      {
+       "type": "speak",
+       "text": "I can not find them.",
+       "picture": "scene_room_t_shirt_30_46_42_jeans_70_46_42_socks_50_78_32",
+       "cue": "Where are your socks?",
+       "by": "man",
+       "who": "man"
+      },
+      {
+       "type": "ask",
+       "ask": "Look under your bed.",
+       "picture": "scene_room_t_shirt_30_46_42_jeans_70_46_42_socks_50_78_32",
+       "choices": [
+        {
+         "text": "Here they are!"
+        },
+        {
+         "text": "Here is the bus!"
+        },
+        {
+         "text": "Good night, Dad."
+        }
+       ],
+       "then": "Here they are!",
+       "by": "man",
+       "who": "man"
+      },
+      {
+       "type": "speak",
+       "text": "Here they are!",
+       "picture": "scene_room_t_shirt_30_46_42_jeans_70_46_42_socks_50_78_32",
+       "cue": "Look under your bed.",
+       "by": "man",
+       "who": "man"
+      },
+      {
+       "type": "ask",
+       "ask": "You look very nice today.",
+       "picture": "scene_room_t_shirt_30_46_42_jeans_70_46_42_socks_50_78_32",
+       "choices": [
+        {
+         "text": "Thank you, Dad. I am ready."
+        },
+        {
+         "text": "Sorry, Dad. I am a shoe."
+        },
+        {
+         "text": "It is a fish."
+        }
+       ],
+       "then": "Thank you, Dad. I am ready.",
+       "by": "man",
+       "who": "man"
+      },
+      {
+       "type": "speak",
+       "text": "Thank you, Dad. I am ready.",
+       "picture": "scene_room_t_shirt_30_46_42_jeans_70_46_42_socks_50_78_32",
+       "cue": "You look very nice today.",
+       "by": "man",
+       "who": "man"
+      },
+      {
+       "type": "page",
+       "text": "Now let's talk! You answer.",
+       "picture": "scene_room_t_shirt_30_46_42_jeans_70_46_42_socks_50_78_32"
+      },
+      {
+       "type": "speak",
+       "text": "The green one, please.",
+       "picture": "scene_room_t_shirt_30_46_42_jeans_70_46_42_socks_50_78_32",
+       "cue": "Do you want the green shirt or the blue shirt?",
+       "by": "man",
+       "who": "man",
+       "recall": true
+      },
+      {
+       "type": "speak",
+       "text": "I can not find them.",
+       "picture": "scene_room_t_shirt_30_46_42_jeans_70_46_42_socks_50_78_32",
+       "cue": "Where are your socks?",
+       "by": "man",
+       "who": "man",
+       "recall": true
+      },
+      {
+       "type": "speak",
+       "text": "Here they are!",
+       "picture": "scene_room_t_shirt_30_46_42_jeans_70_46_42_socks_50_78_32",
+       "cue": "Look under your bed.",
+       "by": "man",
+       "who": "man",
+       "recall": true
+      },
+      {
+       "type": "speak",
+       "text": "Thank you, Dad. I am ready.",
+       "picture": "scene_room_t_shirt_30_46_42_jeans_70_46_42_socks_50_78_32",
+       "cue": "You look very nice today.",
+       "by": "man",
+       "who": "man",
+       "recall": true
+      }
+     ]
+    },
+    {
+     "title": "In the Kitchen",
+     "steps": [
+      {
+       "type": "ask",
+       "ask": "I am making lunch.",
+       "picture": "scene_room_woman_28_52_48_egg_64_72_26_bread_82_68_32",
+       "choices": [
+        {
+         "text": "Can I help you, Mom?"
+        },
+        {
+         "text": "Can I hide you, Mom?"
+        },
+        {
+         "text": "It is a train."
+        }
+       ],
+       "then": "Can I help you, Mom?",
+       "by": "woman",
+       "who": "woman"
+      },
+      {
+       "type": "speak",
+       "text": "Can I help you, Mom?",
+       "picture": "scene_room_woman_28_52_48_egg_64_72_26_bread_82_68_32",
+       "cue": "I am making lunch.",
+       "by": "woman",
+       "who": "woman"
+      },
+      {
+       "type": "ask",
+       "ask": "Yes! First, wash your hands.",
+       "picture": "scene_room_woman_28_52_48_egg_64_72_26_bread_82_68_32",
+       "choices": [
+        {
+         "text": "My hands are clean now."
+        },
+        {
+         "text": "My hands are asleep now."
+        },
+        {
+         "text": "I am in the garden."
+        }
+       ],
+       "then": "My hands are clean now.",
+       "by": "woman",
+       "who": "woman"
+      },
+      {
+       "type": "speak",
+       "text": "My hands are clean now.",
+       "picture": "scene_room_woman_28_52_48_egg_64_72_26_bread_82_68_32",
+       "cue": "Yes! First, wash your hands.",
+       "by": "woman",
+       "who": "woman"
+      },
+      {
+       "type": "ask",
+       "ask": "Be careful. The pot is hot.",
+       "picture": "scene_room_woman_28_52_48_egg_64_72_26_bread_82_68_32",
+       "choices": [
+        {
+         "text": "I will not touch it."
+        },
+        {
+         "text": "I will wear it."
+        },
+        {
+         "text": "It is my birthday."
+        }
+       ],
+       "then": "I will not touch it.",
+       "by": "woman",
+       "who": "woman"
+      },
+      {
+       "type": "speak",
+       "text": "I will not touch it.",
+       "picture": "scene_room_woman_28_52_48_egg_64_72_26_bread_82_68_32",
+       "cue": "Be careful. The pot is hot.",
+       "by": "woman",
+       "who": "woman"
+      },
+      {
+       "type": "ask",
+       "ask": "Can you put the spoons on the table?",
+       "picture": "scene_room_woman_28_52_48_egg_64_72_26_bread_82_68_32",
+       "choices": [
+        {
+         "text": "Yes. How many do we need?"
+        },
+        {
+         "text": "Yes. How old is the spoon?"
+        },
+        {
+         "text": "No, I am a table."
+        }
+       ],
+       "then": "Yes. How many do we need?",
+       "by": "woman",
+       "who": "woman"
+      },
+      {
+       "type": "speak",
+       "text": "Yes. How many do we need?",
+       "picture": "scene_room_woman_28_52_48_egg_64_72_26_bread_82_68_32",
+       "cue": "Can you put the spoons on the table?",
+       "by": "woman",
+       "who": "woman"
+      },
+      {
+       "type": "page",
+       "text": "Now let's talk! You answer.",
+       "picture": "scene_room_woman_28_52_48_egg_64_72_26_bread_82_68_32"
+      },
+      {
+       "type": "speak",
+       "text": "Can I help you, Mom?",
+       "picture": "scene_room_woman_28_52_48_egg_64_72_26_bread_82_68_32",
+       "cue": "I am making lunch.",
+       "by": "woman",
+       "who": "woman",
+       "recall": true
+      },
+      {
+       "type": "speak",
+       "text": "My hands are clean now.",
+       "picture": "scene_room_woman_28_52_48_egg_64_72_26_bread_82_68_32",
+       "cue": "Yes! First, wash your hands.",
+       "by": "woman",
+       "who": "woman",
+       "recall": true
+      },
+      {
+       "type": "speak",
+       "text": "I will not touch it.",
+       "picture": "scene_room_woman_28_52_48_egg_64_72_26_bread_82_68_32",
+       "cue": "Be careful. The pot is hot.",
+       "by": "woman",
+       "who": "woman",
+       "recall": true
+      },
+      {
+       "type": "speak",
+       "text": "Yes. How many do we need?",
+       "picture": "scene_room_woman_28_52_48_egg_64_72_26_bread_82_68_32",
+       "cue": "Can you put the spoons on the table?",
+       "by": "woman",
+       "who": "woman",
+       "recall": true
+      }
+     ]
+    },
+    {
+     "title": "My Little Cat",
+     "steps": [
+      {
+       "type": "ask",
+       "ask": "Is this your cat?",
+       "picture": "scene_room_cat_52_58_60",
+       "choices": [
+        {
+         "text": "Yes, her name is Mimi."
+        },
+        {
+         "text": "Yes, her name is Table."
+        },
+        {
+         "text": "No, it is raining."
+        }
+       ],
+       "then": "Yes, her name is Mimi.",
+       "by": "friend",
+       "who": "girl"
+      },
+      {
+       "type": "speak",
+       "text": "Yes, her name is Mimi.",
+       "picture": "scene_room_cat_52_58_60",
+       "cue": "Is this your cat?",
+       "by": "friend",
+       "who": "girl"
+      },
+      {
+       "type": "ask",
+       "ask": "Can I touch her?",
+       "picture": "scene_room_cat_52_58_60",
+       "choices": [
+        {
+         "text": "Yes, but be gentle."
+        },
+        {
+         "text": "Yes, but be a car."
+        },
+        {
+         "text": "I am in the kitchen."
+        }
+       ],
+       "then": "Yes, but be gentle.",
+       "by": "friend",
+       "who": "girl"
+      },
+      {
+       "type": "speak",
+       "text": "Yes, but be gentle.",
+       "picture": "scene_room_cat_52_58_60",
+       "cue": "Can I touch her?",
+       "by": "friend",
+       "who": "girl"
+      },
+      {
+       "type": "ask",
+       "ask": "What does she like to eat?",
+       "picture": "scene_room_cat_52_58_60",
+       "choices": [
+        {
+         "text": "She likes to eat fish."
+        },
+        {
+         "text": "She likes to eat books."
+        },
+        {
+         "text": "He is at school."
+        }
+       ],
+       "then": "She likes to eat fish.",
+       "by": "friend",
+       "who": "girl"
+      },
+      {
+       "type": "speak",
+       "text": "She likes to eat fish.",
+       "picture": "scene_room_cat_52_58_60",
+       "cue": "What does she like to eat?",
+       "by": "friend",
+       "who": "girl"
+      },
+      {
+       "type": "ask",
+       "ask": "She is sleeping now.",
+       "picture": "scene_room_cat_52_58_60",
+       "choices": [
+        {
+         "text": "Let's be very quiet."
+        },
+        {
+         "text": "Let's be very loud."
+        },
+        {
+         "text": "It is my pencil."
+        }
+       ],
+       "then": "Let's be very quiet.",
+       "by": "friend",
+       "who": "girl"
+      },
+      {
+       "type": "speak",
+       "text": "Let's be very quiet.",
+       "picture": "scene_room_cat_52_58_60",
+       "cue": "She is sleeping now.",
+       "by": "friend",
+       "who": "girl"
+      },
+      {
+       "type": "page",
+       "text": "Now let's talk! You answer.",
+       "picture": "scene_room_cat_52_58_60"
+      },
+      {
+       "type": "speak",
+       "text": "Yes, her name is Mimi.",
+       "picture": "scene_room_cat_52_58_60",
+       "cue": "Is this your cat?",
+       "by": "friend",
+       "who": "girl",
+       "recall": true
+      },
+      {
+       "type": "speak",
+       "text": "Yes, but be gentle.",
+       "picture": "scene_room_cat_52_58_60",
+       "cue": "Can I touch her?",
+       "by": "friend",
+       "who": "girl",
+       "recall": true
+      },
+      {
+       "type": "speak",
+       "text": "She likes to eat fish.",
+       "picture": "scene_room_cat_52_58_60",
+       "cue": "What does she like to eat?",
+       "by": "friend",
+       "who": "girl",
+       "recall": true
+      },
+      {
+       "type": "speak",
+       "text": "Let's be very quiet.",
+       "picture": "scene_room_cat_52_58_60",
+       "cue": "She is sleeping now.",
+       "by": "friend",
+       "who": "girl",
+       "recall": true
+      }
+     ]
+    },
+    {
+     "title": "Let's Draw",
+     "steps": [
+      {
+       "type": "ask",
+       "ask": "What are you drawing?",
+       "picture": "scene_room_artist_palette_36_56_50_pencil_74_62_40",
+       "choices": [
+        {
+         "text": "I am drawing a house."
+        },
+        {
+         "text": "I am eating a house."
+        },
+        {
+         "text": "It is Monday."
+        }
+       ],
+       "then": "I am drawing a house.",
+       "by": "friend",
+       "who": "boy"
+      },
+      {
+       "type": "speak",
+       "text": "I am drawing a house.",
+       "picture": "scene_room_artist_palette_36_56_50_pencil_74_62_40",
+       "cue": "What are you drawing?",
+       "by": "friend",
+       "who": "boy"
+      },
+      {
+       "type": "ask",
+       "ask": "What color is the door?",
+       "picture": "scene_room_artist_palette_36_56_50_pencil_74_62_40",
+       "choices": [
+        {
+         "text": "The door is green."
+        },
+        {
+         "text": "The door is hungry."
+        },
+        {
+         "text": "I am very tired."
+        }
+       ],
+       "then": "The door is green.",
+       "by": "friend",
+       "who": "boy"
+      },
+      {
+       "type": "speak",
+       "text": "The door is green.",
+       "picture": "scene_room_artist_palette_36_56_50_pencil_74_62_40",
+       "cue": "What color is the door?",
+       "by": "friend",
+       "who": "boy"
+      },
+      {
+       "type": "ask",
+       "ask": "Can I use the red crayon?",
+       "picture": "scene_room_artist_palette_36_56_50_pencil_74_62_40",
+       "choices": [
+        {
+         "text": "Wait a minute, please."
+        },
+        {
+         "text": "Good night, please."
+        },
+        {
+         "text": "She is my aunt."
+        }
+       ],
+       "then": "Wait a minute, please.",
+       "by": "friend",
+       "who": "boy"
+      },
+      {
+       "type": "speak",
+       "text": "Wait a minute, please.",
+       "picture": "scene_room_artist_palette_36_56_50_pencil_74_62_40",
+       "cue": "Can I use the red crayon?",
+       "by": "friend",
+       "who": "boy"
+      },
+      {
+       "type": "ask",
+       "ask": "Do you like my picture?",
+       "picture": "scene_room_artist_palette_36_56_50_pencil_74_62_40",
+       "choices": [
+        {
+         "text": "Yes, it is beautiful!"
+        },
+        {
+         "text": "Yes, it is sleepy!"
+        },
+        {
+         "text": "I am under the bed."
+        }
+       ],
+       "then": "Yes, it is beautiful!",
+       "by": "friend",
+       "who": "boy"
+      },
+      {
+       "type": "speak",
+       "text": "Yes, it is beautiful!",
+       "picture": "scene_room_artist_palette_36_56_50_pencil_74_62_40",
+       "cue": "Do you like my picture?",
+       "by": "friend",
+       "who": "boy"
+      },
+      {
+       "type": "page",
+       "text": "Now let's talk! You answer.",
+       "picture": "scene_room_artist_palette_36_56_50_pencil_74_62_40"
+      },
+      {
+       "type": "speak",
+       "text": "I am drawing a house.",
+       "picture": "scene_room_artist_palette_36_56_50_pencil_74_62_40",
+       "cue": "What are you drawing?",
+       "by": "friend",
+       "who": "boy",
+       "recall": true,
+       "tip": "Say what you like to draw."
+      },
+      {
+       "type": "speak",
+       "text": "The door is green.",
+       "picture": "scene_room_artist_palette_36_56_50_pencil_74_62_40",
+       "cue": "What color is the door?",
+       "by": "friend",
+       "who": "boy",
+       "recall": true
+      },
+      {
+       "type": "speak",
+       "text": "Wait a minute, please.",
+       "picture": "scene_room_artist_palette_36_56_50_pencil_74_62_40",
+       "cue": "Can I use the red crayon?",
+       "by": "friend",
+       "who": "boy",
+       "recall": true
+      },
+      {
+       "type": "speak",
+       "text": "Yes, it is beautiful!",
+       "picture": "scene_room_artist_palette_36_56_50_pencil_74_62_40",
+       "cue": "Do you like my picture?",
+       "by": "friend",
+       "who": "boy",
+       "recall": true
+      }
+     ]
+    },
+    {
+     "title": "Lost at the Shop",
+     "steps": [
+      {
+       "type": "ask",
+       "ask": "Are you okay? Why are you crying?",
+       "picture": "scene_room_woman_32_54_50_crying_face_74_64_36",
+       "choices": [
+        {
+         "text": "I can not find my mom."
+        },
+        {
+         "text": "I can not find my nose."
+        },
+        {
+         "text": "I am a red bag."
+        }
+       ],
+       "then": "I can not find my mom.",
+       "by": "woman",
+       "who": "woman"
+      },
+      {
+       "type": "speak",
+       "text": "I can not find my mom.",
+       "picture": "scene_room_woman_32_54_50_crying_face_74_64_36",
+       "cue": "Are you okay? Why are you crying?",
+       "by": "woman",
+       "who": "woman"
+      },
+      {
+       "type": "ask",
+       "ask": "Do not worry. I work here. What is your name?",
+       "picture": "scene_room_woman_32_54_50_crying_face_74_64_36",
+       "choices": [
+        {
+         "text": "My name is Pip."
+        },
+        {
+         "text": "My shoe is old."
+        },
+        {
+         "text": "It is an apple."
+        }
+       ],
+       "then": "My name is Pip.",
+       "by": "woman",
+       "who": "woman"
+      },
+      {
+       "type": "speak",
+       "text": "My name is Pip.",
+       "picture": "scene_room_woman_32_54_50_crying_face_74_64_36",
+       "cue": "Do not worry. I work here. What is your name?",
+       "by": "woman",
+       "who": "woman"
+      },
+      {
+       "type": "ask",
+       "ask": "What is your mom wearing?",
+       "picture": "scene_room_woman_32_54_50_crying_face_74_64_36",
+       "choices": [
+        {
+         "text": "She is wearing a blue dress."
+        },
+        {
+         "text": "She is wearing a blue bus."
+        },
+        {
+         "text": "It is my dinner."
+        }
+       ],
+       "then": "She is wearing a blue dress.",
+       "by": "woman",
+       "who": "woman"
+      },
+      {
+       "type": "speak",
+       "text": "She is wearing a blue dress.",
+       "picture": "scene_room_woman_32_54_50_crying_face_74_64_36",
+       "cue": "What is your mom wearing?",
+       "by": "woman",
+       "who": "woman"
+      },
+      {
+       "type": "ask",
+       "ask": "Look! Is that your mom?",
+       "picture": "scene_room_woman_32_54_50_crying_face_74_64_36",
+       "choices": [
+        {
+         "text": "Yes! Thank you so much!"
+        },
+        {
+         "text": "Yes! It is a kite!"
+        },
+        {
+         "text": "No, I am full."
+        }
+       ],
+       "then": "Yes! Thank you so much!",
+       "by": "woman",
+       "who": "woman"
+      },
+      {
+       "type": "speak",
+       "text": "Yes! Thank you so much!",
+       "picture": "scene_room_woman_32_54_50_crying_face_74_64_36",
+       "cue": "Look! Is that your mom?",
+       "by": "woman",
+       "who": "woman"
+      },
+      {
+       "type": "page",
+       "text": "Now let's talk! You answer.",
+       "picture": "scene_room_woman_32_54_50_crying_face_74_64_36"
+      },
+      {
+       "type": "speak",
+       "text": "I can not find my mom.",
+       "picture": "scene_room_woman_32_54_50_crying_face_74_64_36",
+       "cue": "Are you okay? Why are you crying?",
+       "by": "woman",
+       "who": "woman",
+       "recall": true
+      },
+      {
+       "type": "speak",
+       "text": "My name is Pip.",
+       "picture": "scene_room_woman_32_54_50_crying_face_74_64_36",
+       "cue": "Do not worry. I work here. What is your name?",
+       "by": "woman",
+       "who": "woman",
+       "recall": true,
+       "tip": "Say your own name."
+      },
+      {
+       "type": "speak",
+       "text": "She is wearing a blue dress.",
+       "picture": "scene_room_woman_32_54_50_crying_face_74_64_36",
+       "cue": "What is your mom wearing?",
+       "by": "woman",
+       "who": "woman",
+       "recall": true
+      },
+      {
+       "type": "speak",
+       "text": "Yes! Thank you so much!",
+       "picture": "scene_room_woman_32_54_50_crying_face_74_64_36",
+       "cue": "Look! Is that your mom?",
+       "by": "woman",
+       "who": "woman",
+       "recall": true
+      }
+     ]
+    },
+    {
+     "title": "Crossing the Road",
+     "steps": [
+      {
+       "type": "ask",
+       "ask": "We have to stop at the road.",
+       "picture": "scene_grass_man_28_58_46_automobile_70_64_46",
+       "choices": [
+        {
+         "text": "I will hold your hand."
+        },
+        {
+         "text": "I will hold the moon."
+        },
+        {
+         "text": "I like cheese."
+        }
+       ],
+       "then": "I will hold your hand.",
+       "by": "man",
+       "who": "man"
+      },
+      {
+       "type": "speak",
+       "text": "I will hold your hand.",
+       "picture": "scene_grass_man_28_58_46_automobile_70_64_46",
+       "cue": "We have to stop at the road.",
+       "by": "man",
+       "who": "man"
+      },
+      {
+       "type": "ask",
+       "ask": "Look left and look right.",
+       "picture": "scene_grass_man_28_58_46_automobile_70_64_46",
+       "choices": [
+        {
+         "text": "I can see a car coming."
+        },
+        {
+         "text": "I can see a cake sleeping."
+        },
+        {
+         "text": "It is my book."
+        }
+       ],
+       "then": "I can see a car coming.",
+       "by": "man",
+       "who": "man"
+      },
+      {
+       "type": "speak",
+       "text": "I can see a car coming.",
+       "picture": "scene_grass_man_28_58_46_automobile_70_64_46",
+       "cue": "Look left and look right.",
+       "by": "man",
+       "who": "man"
+      },
+      {
+       "type": "ask",
+       "ask": "Can we cross now?",
+       "picture": "scene_grass_man_28_58_46_automobile_70_64_46",
+       "choices": [
+        {
+         "text": "No, we have to wait."
+        },
+        {
+         "text": "No, we have to swim."
+        },
+        {
+         "text": "Yes, it is a pen."
+        }
+       ],
+       "then": "No, we have to wait.",
+       "by": "man",
+       "who": "man"
+      },
+      {
+       "type": "speak",
+       "text": "No, we have to wait.",
+       "picture": "scene_grass_man_28_58_46_automobile_70_64_46",
+       "cue": "Can we cross now?",
+       "by": "man",
+       "who": "man"
+      },
+      {
+       "type": "ask",
+       "ask": "The road is clear now.",
+       "picture": "scene_grass_man_28_58_46_automobile_70_64_46",
+       "choices": [
+        {
+         "text": "Okay, let's walk together."
+        },
+        {
+         "text": "Okay, let's sleep here."
+        },
+        {
+         "text": "Good morning, Grandma."
+        }
+       ],
+       "then": "Okay, let's walk together.",
+       "by": "man",
+       "who": "man"
+      },
+      {
+       "type": "speak",
+       "text": "Okay, let's walk together.",
+       "picture": "scene_grass_man_28_58_46_automobile_70_64_46",
+       "cue": "The road is clear now.",
+       "by": "man",
+       "who": "man"
+      },
+      {
+       "type": "page",
+       "text": "Now let's talk! You answer.",
+       "picture": "scene_grass_man_28_58_46_automobile_70_64_46"
+      },
+      {
+       "type": "speak",
+       "text": "I will hold your hand.",
+       "picture": "scene_grass_man_28_58_46_automobile_70_64_46",
+       "cue": "We have to stop at the road.",
+       "by": "man",
+       "who": "man",
+       "recall": true
+      },
+      {
+       "type": "speak",
+       "text": "I can see a car coming.",
+       "picture": "scene_grass_man_28_58_46_automobile_70_64_46",
+       "cue": "Look left and look right.",
+       "by": "man",
+       "who": "man",
+       "recall": true
+      },
+      {
+       "type": "speak",
+       "text": "No, we have to wait.",
+       "picture": "scene_grass_man_28_58_46_automobile_70_64_46",
+       "cue": "Can we cross now?",
+       "by": "man",
+       "who": "man",
+       "recall": true
+      },
+      {
+       "type": "speak",
+       "text": "Okay, let's walk together.",
+       "picture": "scene_grass_man_28_58_46_automobile_70_64_46",
+       "cue": "The road is clear now.",
+       "by": "man",
+       "who": "man",
+       "recall": true
+      }
+     ]
+    },
+    {
+     "title": "Eating Out",
+     "steps": [
+      {
+       "type": "ask",
+       "ask": "What would you like to eat today?",
+       "picture": "scene_room_man_cook_30_50_52_cooked_rice_74_66_40",
+       "choices": [
+        {
+         "text": "I would like rice, please."
+        },
+        {
+         "text": "I would like shoes, please."
+        },
+        {
+         "text": "I am a chair."
+        }
+       ],
+       "then": "I would like rice, please.",
+       "by": "man",
+       "who": "man_cook"
+      },
+      {
+       "type": "speak",
+       "text": "I would like rice, please.",
+       "picture": "scene_room_man_cook_30_50_52_cooked_rice_74_66_40",
+       "cue": "What would you like to eat today?",
+       "by": "man",
+       "who": "man_cook"
+      },
+      {
+       "type": "ask",
+       "ask": "And what would you like to drink?",
+       "picture": "scene_room_man_cook_30_50_52_cooked_rice_74_66_40",
+       "choices": [
+        {
+         "text": "Orange juice, please."
+        },
+        {
+         "text": "Orange socks, please."
+        },
+        {
+         "text": "It is very far."
+        }
+       ],
+       "then": "Orange juice, please.",
+       "by": "man",
+       "who": "man_cook"
+      },
+      {
+       "type": "speak",
+       "text": "Orange juice, please.",
+       "picture": "scene_room_man_cook_30_50_52_cooked_rice_74_66_40",
+       "cue": "And what would you like to drink?",
+       "by": "man",
+       "who": "man_cook"
+      },
+      {
+       "type": "ask",
+       "ask": "The food is very hot.",
+       "picture": "scene_room_man_cook_30_50_52_cooked_rice_74_66_40",
+       "choices": [
+        {
+         "text": "Okay, I will wait."
+        },
+        {
+         "text": "Okay, I will fly."
+        },
+        {
+         "text": "It is my brother."
+        }
+       ],
+       "then": "Okay, I will wait.",
+       "by": "man",
+       "who": "man_cook"
+      },
+      {
+       "type": "speak",
+       "text": "Okay, I will wait.",
+       "picture": "scene_room_man_cook_30_50_52_cooked_rice_74_66_40",
+       "cue": "The food is very hot.",
+       "by": "man",
+       "who": "man_cook"
+      },
+      {
+       "type": "ask",
+       "ask": "Was the food good?",
+       "picture": "scene_room_man_cook_30_50_52_cooked_rice_74_66_40",
+       "choices": [
+        {
+         "text": "Yes, I liked it very much."
+        },
+        {
+         "text": "Yes, I wore it very much."
+        },
+        {
+         "text": "No, it is Sunday."
+        }
+       ],
+       "then": "Yes, I liked it very much.",
+       "by": "man",
+       "who": "man_cook"
+      },
+      {
+       "type": "speak",
+       "text": "Yes, I liked it very much.",
+       "picture": "scene_room_man_cook_30_50_52_cooked_rice_74_66_40",
+       "cue": "Was the food good?",
+       "by": "man",
+       "who": "man_cook"
+      },
+      {
+       "type": "page",
+       "text": "Now let's talk! You answer.",
+       "picture": "scene_room_man_cook_30_50_52_cooked_rice_74_66_40"
+      },
+      {
+       "type": "speak",
+       "text": "I would like rice, please.",
+       "picture": "scene_room_man_cook_30_50_52_cooked_rice_74_66_40",
+       "cue": "What would you like to eat today?",
+       "by": "man",
+       "who": "man_cook",
+       "recall": true,
+       "tip": "Say the food you want."
+      },
+      {
+       "type": "speak",
+       "text": "Orange juice, please.",
+       "picture": "scene_room_man_cook_30_50_52_cooked_rice_74_66_40",
+       "cue": "And what would you like to drink?",
+       "by": "man",
+       "who": "man_cook",
+       "recall": true
+      },
+      {
+       "type": "speak",
+       "text": "Okay, I will wait.",
+       "picture": "scene_room_man_cook_30_50_52_cooked_rice_74_66_40",
+       "cue": "The food is very hot.",
+       "by": "man",
+       "who": "man_cook",
+       "recall": true
+      },
+      {
+       "type": "speak",
+       "text": "Yes, I liked it very much.",
+       "picture": "scene_room_man_cook_30_50_52_cooked_rice_74_66_40",
+       "cue": "Was the food good?",
+       "by": "man",
+       "who": "man_cook",
+       "recall": true
+      }
+     ]
+    },
+    {
+     "title": "My Cousins Are Here",
+     "steps": [
+      {
+       "type": "ask",
+       "ask": "We came to see you!",
+       "picture": "scene_grass_house_with_garden_50_38_54_girl_26_74_34_boy_74_74_34",
+       "choices": [
+        {
+         "text": "Hello! Please come in."
+        },
+        {
+         "text": "Goodbye! Please go out."
+        },
+        {
+         "text": "It is a tooth."
+        }
+       ],
+       "then": "Hello! Please come in.",
+       "by": "friend",
+       "who": "boy"
+      },
+      {
+       "type": "speak",
+       "text": "Hello! Please come in.",
+       "picture": "scene_grass_house_with_garden_50_38_54_girl_26_74_34_boy_74_74_34",
+       "cue": "We came to see you!",
+       "by": "friend",
+       "who": "boy"
+      },
+      {
+       "type": "ask",
+       "ask": "What do you want to play?",
+       "picture": "scene_grass_house_with_garden_50_38_54_girl_26_74_34_boy_74_74_34",
+       "choices": [
+        {
+         "text": "Let's play hide and seek."
+        },
+        {
+         "text": "Let's play good night."
+        },
+        {
+         "text": "I want to be soup."
+        }
+       ],
+       "then": "Let's play hide and seek.",
+       "by": "friend",
+       "who": "boy"
+      },
+      {
+       "type": "speak",
+       "text": "Let's play hide and seek.",
+       "picture": "scene_grass_house_with_garden_50_38_54_girl_26_74_34_boy_74_74_34",
+       "cue": "What do you want to play?",
+       "by": "friend",
+       "who": "boy"
+      },
+      {
+       "type": "ask",
+       "ask": "Okay! You count first.",
+       "picture": "scene_grass_house_with_garden_50_38_54_girl_26_74_34_boy_74_74_34",
+       "choices": [
+        {
+         "text": "One, two, three, four, five!"
+        },
+        {
+         "text": "Red, blue, table, chair!"
+        },
+        {
+         "text": "I am not hungry."
+        }
+       ],
+       "then": "One, two, three, four, five!",
+       "by": "friend",
+       "who": "boy"
+      },
+      {
+       "type": "speak",
+       "text": "One, two, three, four, five!",
+       "picture": "scene_grass_house_with_garden_50_38_54_girl_26_74_34_boy_74_74_34",
+       "cue": "Okay! You count first.",
+       "by": "friend",
+       "who": "boy"
+      },
+      {
+       "type": "ask",
+       "ask": "That was fun! We have to go.",
+       "picture": "scene_grass_house_with_garden_50_38_54_girl_26_74_34_boy_74_74_34",
+       "choices": [
+        {
+         "text": "Please come again soon!"
+        },
+        {
+         "text": "Please go to the moon!"
+        },
+        {
+         "text": "It is my sock."
+        }
+       ],
+       "then": "Please come again soon!",
+       "by": "friend",
+       "who": "boy"
+      },
+      {
+       "type": "speak",
+       "text": "Please come again soon!",
+       "picture": "scene_grass_house_with_garden_50_38_54_girl_26_74_34_boy_74_74_34",
+       "cue": "That was fun! We have to go.",
+       "by": "friend",
+       "who": "boy"
+      },
+      {
+       "type": "page",
+       "text": "Now let's talk! You answer.",
+       "picture": "scene_grass_house_with_garden_50_38_54_girl_26_74_34_boy_74_74_34"
+      },
+      {
+       "type": "speak",
+       "text": "Hello! Please come in.",
+       "picture": "scene_grass_house_with_garden_50_38_54_girl_26_74_34_boy_74_74_34",
+       "cue": "We came to see you!",
+       "by": "friend",
+       "who": "boy",
+       "recall": true
+      },
+      {
+       "type": "speak",
+       "text": "Let's play hide and seek.",
+       "picture": "scene_grass_house_with_garden_50_38_54_girl_26_74_34_boy_74_74_34",
+       "cue": "What do you want to play?",
+       "by": "friend",
+       "who": "boy",
+       "recall": true
+      },
+      {
+       "type": "speak",
+       "text": "One, two, three, four, five!",
+       "picture": "scene_grass_house_with_garden_50_38_54_girl_26_74_34_boy_74_74_34",
+       "cue": "Okay! You count first.",
+       "by": "friend",
+       "who": "boy",
+       "recall": true
+      },
+      {
+       "type": "speak",
+       "text": "Please come again soon!",
+       "picture": "scene_grass_house_with_garden_50_38_54_girl_26_74_34_boy_74_74_34",
+       "cue": "That was fun! We have to go.",
+       "by": "friend",
+       "who": "boy",
+       "recall": true
+      }
+     ]
+    },
+    {
+     "title": "Going on a Trip",
+     "steps": [
+      {
+       "type": "ask",
+       "ask": "We are going on a trip tomorrow!",
+       "picture": "scene_grass_airplane_50_36_56_backpack_50_78_32",
+       "choices": [
+        {
+         "text": "How will we go there?"
+        },
+        {
+         "text": "How old is the trip?"
+        },
+        {
+         "text": "It is my elbow."
+        }
+       ],
+       "then": "How will we go there?",
+       "by": "woman",
+       "who": "woman"
+      },
+      {
+       "type": "speak",
+       "text": "How will we go there?",
+       "picture": "scene_grass_airplane_50_36_56_backpack_50_78_32",
+       "cue": "We are going on a trip tomorrow!",
+       "by": "woman",
+       "who": "woman"
+      },
+      {
+       "type": "ask",
+       "ask": "We will go by plane.",
+       "picture": "scene_grass_airplane_50_36_56_backpack_50_78_32",
+       "choices": [
+        {
+         "text": "Wow! I like planes."
+        },
+        {
+         "text": "Wow! I eat planes."
+        },
+        {
+         "text": "I am a pencil."
+        }
+       ],
+       "then": "Wow! I like planes.",
+       "by": "woman",
+       "who": "woman"
+      },
+      {
+       "type": "speak",
+       "text": "Wow! I like planes.",
+       "picture": "scene_grass_airplane_50_36_56_backpack_50_78_32",
+       "cue": "We will go by plane.",
+       "by": "woman",
+       "who": "woman"
+      },
+      {
+       "type": "ask",
+       "ask": "What will you put in your bag?",
+       "picture": "scene_grass_airplane_50_36_56_backpack_50_78_32",
+       "choices": [
+        {
+         "text": "I will take my book."
+        },
+        {
+         "text": "I will take my house."
+        },
+        {
+         "text": "It is hot soup."
+        }
+       ],
+       "then": "I will take my book.",
+       "by": "woman",
+       "who": "woman"
+      },
+      {
+       "type": "speak",
+       "text": "I will take my book.",
+       "picture": "scene_grass_airplane_50_36_56_backpack_50_78_32",
+       "cue": "What will you put in your bag?",
+       "by": "woman",
+       "who": "woman"
+      },
+      {
+       "type": "ask",
+       "ask": "Go to sleep early tonight.",
+       "picture": "scene_grass_airplane_50_36_56_backpack_50_78_32",
+       "choices": [
+        {
+         "text": "Okay. I can not wait!"
+        },
+        {
+         "text": "Okay. I am a plane!"
+        },
+        {
+         "text": "Good morning, class."
+        }
+       ],
+       "then": "Okay. I can not wait!",
+       "by": "woman",
+       "who": "woman"
+      },
+      {
+       "type": "speak",
+       "text": "Okay. I can not wait!",
+       "picture": "scene_grass_airplane_50_36_56_backpack_50_78_32",
+       "cue": "Go to sleep early tonight.",
+       "by": "woman",
+       "who": "woman"
+      },
+      {
+       "type": "page",
+       "text": "Now let's talk! You answer.",
+       "picture": "scene_grass_airplane_50_36_56_backpack_50_78_32"
+      },
+      {
+       "type": "speak",
+       "text": "How will we go there?",
+       "picture": "scene_grass_airplane_50_36_56_backpack_50_78_32",
+       "cue": "We are going on a trip tomorrow!",
+       "by": "woman",
+       "who": "woman",
+       "recall": true
+      },
+      {
+       "type": "speak",
+       "text": "Wow! I like planes.",
+       "picture": "scene_grass_airplane_50_36_56_backpack_50_78_32",
+       "cue": "We will go by plane.",
+       "by": "woman",
+       "who": "woman",
+       "recall": true
+      },
+      {
+       "type": "speak",
+       "text": "I will take my book.",
+       "picture": "scene_grass_airplane_50_36_56_backpack_50_78_32",
+       "cue": "What will you put in your bag?",
+       "by": "woman",
+       "who": "woman",
+       "recall": true,
+       "tip": "Say what you want to take."
+      },
+      {
+       "type": "speak",
+       "text": "Okay. I can not wait!",
+       "picture": "scene_grass_airplane_50_36_56_backpack_50_78_32",
+       "cue": "Go to sleep early tonight.",
+       "by": "woman",
+       "who": "woman",
+       "recall": true
+      }
+     ]
     }
    ]
   },

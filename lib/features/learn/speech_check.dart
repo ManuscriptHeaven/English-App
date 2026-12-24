@@ -34,14 +34,14 @@ class SpeechResult {
 /// Compares [said], what the phone understood, with [line].
 ///
 /// With [ownWords] the child puts in something of their own, as in "My name is
-/// Pip." Only the words before that count: "My name is" or "I am".
+/// Pip." Only how it starts counts: "My name is", "I am" or "I like".
 SpeechResult checkSpeech(String line, String said, {bool ownWords = false}) {
   final words = line.split(' ');
   final sounds = [for (final w in words) _sounds(w)];
   final got = _alignedShare(sounds, _sounds(said));
   final heard = [for (var i = 0; i < words.length; i++) sounds[i].isEmpty || got[i] >= _enoughSounds];
   if (!ownWords) return SpeechResult._of(sounds, heard);
-  final start = line.startsWith('I am') ? 2 : 3;
+  final start = line.startsWith('I ') ? 2 : 3;
   final opening = SpeechResult._of(sounds.take(start).toList(), heard.take(start).toList());
   return opening.good
       ? SpeechResult(List.filled(words.length, true), good: true)
