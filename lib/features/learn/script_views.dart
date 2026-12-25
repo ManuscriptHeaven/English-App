@@ -231,6 +231,9 @@ class SpeakStepView extends StatefulWidget {
     required this.ear,
     required this.onSpoken,
     required this.onDone,
+    this.header,
+    this.conversation = false,
+    this.sayFirst = true,
   });
   final SpeakStep step;
   final LearnVoice voice;
@@ -240,6 +243,16 @@ class SpeakStepView extends StatefulWidget {
   /// Told after every checked try whether the line was clear.
   final void Function(String line, bool clear) onSpoken;
   final VoidCallback onDone;
+
+  /// Shown on top instead of Pip. Gets what to do when it is tapped.
+  final Widget Function(VoidCallback sayLine)? header;
+
+  /// Two people talk to each other: no playing back, and a clear line goes
+  /// straight on to the other person.
+  final bool conversation;
+
+  /// In a conversation: whether Pip says the line before the child does.
+  final bool sayFirst;
 
   @override
   State<SpeakStepView> createState() => _SpeakStepViewState();
@@ -258,7 +271,7 @@ class _SpeakStepViewState extends State<SpeakStepView> {
   @override
   void initState() {
     super.initState();
-    _prompt();
+    if (widget.sayFirst) _prompt();
   }
 
   @override
@@ -270,7 +283,7 @@ class _SpeakStepViewState extends State<SpeakStepView> {
   Future<void> _prompt() => widget.voice.say([
     if (_script.cue != null) _script.voiced(_script.cue!),
     if (_showLine) _script.text,
-    _script.tip ?? Say.yourTurn,
+    if (!widget.conversation) _script.tip ?? Say.yourTurn,
   ]);
 
   Future<void> _tapMic() async {
@@ -309,7 +322,7 @@ class _SpeakStepViewState extends State<SpeakStepView> {
     }
     setState(() => _mic = _Mic.playing);
     final checking = widget.ear.hear(file); // while the child hears themselves
-    await widget.voice.playBack(file);
+    if (!widget.conversation) await widget.voice.playBack(file);
     final said = await checking;
     if (mounted) await _answer(said);
   }
@@ -327,6 +340,12 @@ class _SpeakStepViewState extends State<SpeakStepView> {
     });
     if (result != null && !own) widget.onSpoken(_script.text, clear);
     if (result != null) widget.voice.effect(clear ? Effect.correct : Effect.tryAgain);
+    if (widget.conversation && clear) {
+      // Long enough to see the green words.
+      await Future<void>.delayed(const Duration(milliseconds: 900));
+      if (mounted && _mic == _Mic.done) widget.onDone();
+      return;
+    }
     await widget.voice.say(switch (result) {
       null => [if (!own) _script.text, Say.goodTalking],
       _ when clear => [Say.saidIt],
@@ -375,7 +394,8 @@ class _SpeakStepViewState extends State<SpeakStepView> {
         (_mic == _Mic.waiting && (_silent >= 2 || _silent + _unclear >= 2));
     return Column(
       children: [
-        PipSays(_script.cue ?? _script.tip ?? Say.yourTurn, who: _script.who, onTap: _prompt),
+        widget.header?.call(_prompt) ??
+            PipSays(_script.cue ?? _script.tip ?? Say.yourTurn, who: _script.who, onTap: _prompt),
         _Scene(_script.picture!),
         AnimatedContainer(
           duration: const Duration(milliseconds: 250),

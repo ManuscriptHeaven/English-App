@@ -8,7 +8,7 @@ import 'package:kids_english_adventure/features/learn/device_ear.dart';
 import 'package:kids_english_adventure/features/learn/speech_check.dart';
 
 void main() {
-  bool good(String line, String said, {bool own = false}) => checkSpeech(line, said, ownWords: own).good;
+  bool good(String line, String said, {bool own = false}) => checkSpeech(line, said, ownWords: own)!.good;
 
   test('a good try counts, also with an accent or when the phone mishears a little', () {
     // What the speech model really understood from test voices.
@@ -41,7 +41,7 @@ void main() {
   });
 
   test('a missed word is pointed out', () {
-    expect(checkSpeech('I want an egg, please.', 'I want please').heard, [true, true, false, false, true]);
+    expect(checkSpeech('I want an egg, please.', 'I want please')!.heard, [true, true, false, false, true]);
   });
 
   test('children use their own name and age', () {
@@ -56,11 +56,33 @@ void main() {
     final content = LearnContent.fromJson(
       jsonDecode(File('assets/learn/content.json').readAsStringSync()) as Map<String, dynamic>,
     );
-    for (final s in content.path(2).expand((l) => l.script).where((s) => s.type == ScriptType.speak)) {
-      final result = checkSpeech(s.text, s.text, ownWords: s.tip != null);
-      expect(result.heard, everyElement(isTrue), reason: s.text);
-      expect(result.heard.length, s.text.split(' ').length);
+    final lines = [
+      for (final l in content.path(2))
+        for (final s in l.script)
+          if (s.type == ScriptType.speak) (s.text, s.tip != null),
+      for (final d in content.together)
+        for (final line in d.lines) (line, false),
+    ];
+    for (final (line, own) in lines) {
+      final result = checkSpeech(line, line, ownWords: own);
+      if (result == null) continue; // only Arabic words
+      expect(result.heard, everyElement(isTrue), reason: line);
+      expect(result.good, isTrue, reason: line);
+      expect(result.heard.length, line.split(' ').length);
     }
+  });
+
+  test('Arabic words are never marked as wrong', () {
+    expect(checkSpeech('Assalamu alaikum!', 'a salad'), isNull);
+    expect(checkSpeech('Eid Mubarak, my friend!', 'eat a barrack my friend')!.heard, everyElement(isTrue));
+    expect(good('I say Bismillah before I eat.', 'I say this mail before I eat'), isTrue);
+    expect(good('I say Bismillah before I eat.', 'banana'), isFalse);
+    // Every Arabic word the voice knows is known here too.
+    final builder = File('tool/build_learning_assets.py').readAsStringSync();
+    final list = builder.substring(builder.indexOf('ARABIC = dict('), builder.indexOf('def sounds'));
+    final words = RegExp(r'(\w+)="').allMatches(list).map((m) => m[1]!).toList();
+    expect(words.length, greaterThan(10));
+    expect(words.where((w) => checkSpeech(w, '') != null), isEmpty);
   });
 
   test('the bundled speech model understands child-like voices', () async {

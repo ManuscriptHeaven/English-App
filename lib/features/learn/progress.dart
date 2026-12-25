@@ -14,7 +14,14 @@ class Child {
         .._level = json['level'] == 2 ? 2 : 1
         .._days = json['days'] as int? ?? 0
         .._plays.addAll(Map<String, int>.from(json['plays'] as Map? ?? {}))
-        .._spoken.addAll(Map<String, bool>.from(json['spoken'] as Map? ?? {}))
+        .._spoken.addAll({
+          for (final MapEntry(:key, :value) in (json['spoken'] as Map? ?? {}).entries)
+            key as String: SpokenLine.fromJson(value as Object),
+        })
+        .._log.addAll({
+          for (final MapEntry(:key, :value) in (json['log'] as Map? ?? {}).entries)
+            key as String: DayLog.fromJson(value as Map<String, dynamic>),
+        })
         .._plan = switch (json['plan']) {
           final Map<String, dynamic> plan => DayPlan.fromJson(plan),
           _ => null,
@@ -27,7 +34,8 @@ class Child {
     'level': _level,
     'days': _days,
     'plays': _plays,
-    'spoken': _spoken,
+    'spoken': {for (final e in _spoken.entries) e.key: e.value.toJson()},
+    'log': {for (final e in _log.entries) e.key: e.value.toJson()},
     'plan': ?_plan?.toJson(),
   };
 
@@ -40,8 +48,11 @@ class Child {
 
   final _plays = <String, int>{};
 
-  /// Lines the child was asked to say, and whether they were clear last time.
-  final _spoken = <String, bool>{};
+  /// Lines the child was asked to say.
+  final _spoken = <String, SpokenLine>{};
+
+  /// What the child did on each of the last days, by date.
+  final _log = <String, DayLog>{};
   int _level = 1;
   int _days = 0;
   DayPlan? _plan;
@@ -51,7 +62,71 @@ class Child {
 
   /// How many daily plans were finished.
   int get days => _days;
+
+  bool hasDone(String id) => (_plays[id] ?? 0) > 0;
+
+  /// The days this child played, newest first.
+  List<(String, DayLog)> get log => [
+    for (final day in _log.keys.toList()..sort((a, b) => b.compareTo(a))) (day, _log[day]!),
+  ];
+  DayLog? on(DateTime day) => _log[dayKey(day)];
+
+  int get clearLines => _spoken.values.where((s) => s.clearNow).length;
+
+  /// Lines that were not clear last time, the hardest first.
+  List<(String, SpokenLine)> get hardLines => [
+    for (final e in _spoken.entries)
+      if (!e.value.clearNow) (e.key, e.value),
+  ]..sort((a, b) => b.$2.missed.compareTo(a.$2.missed));
+
+  /// Lines that were hard once and are clear now, the latest first.
+  List<String> get learnedLines => [
+    for (final e in _spoken.entries.toList().reversed)
+      if (e.value.clearNow && e.value.missed > 0) e.key,
+  ];
 }
+
+/// How well one line went so far.
+class SpokenLine {
+  SpokenLine({this.tries = 0, this.clear = 0, this.clearNow = false});
+
+  /// Version 2.2 and 2.3 only kept whether the last try was clear.
+  factory SpokenLine.fromJson(Object json) => switch (json) {
+    [final int tries, final int clear, final bool now] => SpokenLine(
+      tries: tries,
+      clear: clear,
+      clearNow: now,
+    ),
+    _ => SpokenLine(tries: 1, clear: json == true ? 1 : 0, clearNow: json == true),
+  };
+  Object toJson() => [tries, clear, clearNow];
+
+  int tries;
+  int clear;
+
+  /// Whether the last try was clear.
+  bool clearNow;
+  int get missed => tries - clear;
+}
+
+/// What a child did on one day.
+class DayLog {
+  DayLog();
+  factory DayLog.fromJson(Map<String, dynamic> json) => DayLog()
+    ..finished.addAll(List<String>.from(json['finished'] as List))
+    ..said = json['said'] as int
+    ..clear = json['clear'] as int;
+  Map<String, dynamic> toJson() => {'finished': finished, 'said': said, 'clear': clear};
+
+  /// Ids of finished lessons and talks for two, in order.
+  final finished = <String>[];
+
+  /// Checked sentences, and how many of them were clear.
+  int said = 0;
+  int clear = 0;
+}
+
+String dayKey(DateTime d) => '${d.year}-${'${d.month}'.padLeft(2, '0')}-${'${d.day}'.padLeft(2, '0')}';
 
 /// What one child does on one day: a new talk, a review, and something for fun.
 class DayPlan {
@@ -190,7 +265,7 @@ class LearnProgress extends ChangeNotifier {
 
   Future<void> finish(LearnLesson lesson) {
     final id = lesson.id;
-    child._plays[id] = (child._plays[id] ?? 0) + 1;
+    _count(child, id);
     final plan = child._plan;
     // A planned lesson counts for the day, however it was opened.
     if (plan != null && plan.day == _today && plan.parts.contains(id) && plan.done.add(id) && plan.complete) {
@@ -199,35 +274,63 @@ class LearnProgress extends ChangeNotifier {
     return _save();
   }
 
-  Future<void> reset() {
+  /// Both children get a star. A grown-up who joined in is not kept.
+  Future<void> finishTogether(LearnDuo talk, Iterable<Child> players) {
+    for (final p in players) {
+      _count(p, talk.id);
+    }
+    return _save();
+  }
+
+  void _count(Child child, String id) {
+    child._plays[id] = (child._plays[id] ?? 0) + 1;
+    _todayOf(child).finished.add(id);
+  }
+
+  static const _daysKept = 60;
+
+  DayLog _todayOf(Child child) {
+    final log = child._log.putIfAbsent(_today, DayLog.new);
+    if (child._log.length > _daysKept) {
+      final days = child._log.keys.toList()..sort();
+      days.take(days.length - _daysKept).forEach(child._log.remove);
+    }
+    return log;
+  }
+
+  Future<void> reset(Child child) {
     child
       .._plays.clear()
       .._spoken.clear()
+      .._log.clear()
       .._plan = null
       .._days = 0;
     return _save();
   }
 
-  // ------------------------------------------------ speaking, for this child
+  // ---------------------------------------------------------------- speaking
 
   /// Remembers whether [line] was clear, so unclear ones come back in reviews.
-  Future<void> spoke(String line, {required bool clear}) {
-    child._spoken[line] = clear;
+  /// [by] is the child who said it, if not the one who is playing.
+  Future<void> spoke(String line, {required bool clear, Child? by}) {
+    final who = by ?? child;
+    // Taken out and put back, so the latest line is last.
+    who._spoken[line] = (who._spoken.remove(line) ?? SpokenLine())
+      ..tries += 1
+      ..clear += clear ? 1 : 0
+      ..clearNow = clear;
+    _todayOf(who)
+      ..said += 1
+      ..clear += clear ? 1 : 0;
     return _save();
   }
 
-  int get clearLines => child._spoken.values.where((clear) => clear).length;
-  List<String> get linesToPractise => [
-    for (final e in child._spoken.entries)
-      if (!e.value) e.key,
-  ];
+  List<String> get linesToPractise => [for (final (line, _) in child.hardLines) line];
 
   // --------------------------------------------------- today, for this child
 
-  String get _today {
-    final d = _now();
-    return '${d.year}-${'${d.month}'.padLeft(2, '0')}-${'${d.day}'.padLeft(2, '0')}';
-  }
+  DateTime get now => _now();
+  String get _today => dayKey(now);
 
   /// Today's plan: one talk, a review of older ones, and one other lesson.
   /// Made on the first look of the day and then left as it is.

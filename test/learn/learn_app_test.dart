@@ -11,6 +11,9 @@ import 'package:kids_english_adventure/features/learn/lesson_plan.dart';
 import 'package:kids_english_adventure/features/learn/lesson_screen.dart';
 import 'package:kids_english_adventure/features/learn/progress.dart';
 import 'package:kids_english_adventure/features/learn/recorder.dart';
+import 'package:kids_english_adventure/features/learn/report_screen.dart';
+import 'package:kids_english_adventure/features/learn/script_views.dart';
+import 'package:kids_english_adventure/features/learn/together_screens.dart';
 import 'package:kids_english_adventure/features/learn/voice.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -99,6 +102,13 @@ void main() {
         missing.addAll(s.lines.where((l) => !hasClip(l)));
       }
     }
+    for (final d in content.together) {
+      expect(d.parts.length, 2);
+      expect(d.lines.length.isEven, isTrue, reason: 'both say the same number of lines');
+      if (!File(pictureAsset(d.picture)).existsSync()) missing.add(d.picture);
+      missing.addAll(d.lines.where((l) => !hasClip(l)));
+    }
+    if (!File(pictureAsset(TalkPlayer.grownUp.picture)).existsSync()) missing.add('grown-up');
     expect(missing, isEmpty);
     expect(words.map((w) => w.id).toSet().length, words.length);
     expect(words.where((w) => w.isLetter).map((w) => w.word).join(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ');
@@ -195,7 +205,7 @@ void main() {
     final reloaded = await LearnProgress.load();
     expect(reloaded.stars, content.path(1).length);
     expect(reloaded.level, 2);
-    await reloaded.reset();
+    await reloaded.reset(reloaded.child);
     expect((await LearnProgress.load()).stars, 0);
   });
 
@@ -246,6 +256,56 @@ void main() {
     expect(progress.child, ali);
     await progress.removeChild(ali);
     expect(progress.children, [ali], reason: 'the last child stays');
+  });
+
+  test('the report counts days and tries, and old saves still work', () async {
+    SharedPreferences.setMockInitialValues({
+      'learn_children_v1':
+          '{"current":1,"children":[{"id":1,"name":"Ali","picture":"lion","level":2,"days":1,'
+          '"plays":{"talk_1":1},"spoken":{"Hello!":false,"Yes, please.":true}}]}',
+    });
+    var now = DateTime(2026, 12, 25, 9);
+    final progress = await LearnProgress.load(now: () => now);
+    final ali = progress.child;
+    expect((ali.stars, ali.clearLines), (1, 1));
+    expect(progress.linesToPractise, ['Hello!']);
+    expect(ali.log, isEmpty);
+
+    await progress.spoke('Good night.', clear: false);
+    await progress.spoke('Good night.', clear: false);
+    expect(progress.linesToPractise, ['Good night.', 'Hello!'], reason: 'hardest first');
+    await progress.spoke('Hello!', clear: true);
+    await progress.finish(content.talks[1]);
+    now = DateTime(2026, 12, 26, 9);
+    await progress.finish(content.talks[1]);
+
+    final saved = (await LearnProgress.load(now: () => now)).child;
+    expect(saved.learnedLines, ['Hello!']);
+    expect([for (final (line, s) in saved.hardLines) (line, s.tries, s.clear)], [('Good night.', 2, 0)]);
+    expect([for (final (day, _) in saved.log) day], ['2026-12-26', '2026-12-25']);
+    final first = saved.on(DateTime(2026, 12, 25))!;
+    expect(first.finished, ['talk_2']);
+    expect((first.said, first.clear), (3, 1));
+
+    // Old days are dropped, so the save never grows without end.
+    for (var i = 0; i < 100; i++) {
+      now = now.add(const Duration(days: 1));
+      await progress.finish(content.talks.first);
+    }
+    expect(ali.log.length, 60);
+    expect(ali.log.first.$1, dayKey(now));
+  });
+
+  test('hard lines from talks for two come back in the review', () {
+    final line = content.together[1].lines[2];
+    final review = planReview(
+      finished: content.path(2).take(5).toList(),
+      todaysTalk: null,
+      practise: [line],
+      together: content.together,
+      random: Random(1),
+    );
+    expect(review.whereType<SpeakStep>().first.script.text, line);
   });
 
   test('each day brings a new talk, a review and another lesson', () async {
@@ -415,7 +475,9 @@ void main() {
     final n = RegExp(r'\d+').allMatches(sum).map((m) => int.parse(m[0]!)).toList();
     await tester.tap(find.byKey(ValueKey('gate_${n[0] * n[1]}')));
     await settle(tester);
-    expect(find.textContaining('1 of ${content.allLessons.length} lessons done'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('parent_child_1')));
+    await settle(tester);
+    expect(find.byType(ReportScreen), findsOneWidget);
     await tester.scrollUntilVisible(
       find.text('Start again from the beginning'),
       200,
@@ -516,6 +578,106 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('play')));
     await settle(tester);
     expect(find.byType(LessonScreen), findsOneWidget, reason: 'more is always allowed');
+  });
+
+  for (final size in const [Size(320, 568), Size(360, 760), Size(800, 1280)]) {
+    testWidgets('two children play every talk for two at ${size.width.toInt()}x${size.height.toInt()}', (
+      tester,
+    ) async {
+      final before = await LearnProgress.load();
+      await before.addChild('Maximilianusss', 'lion');
+      await before.addChild('Sara', 'cat');
+      // Every talk mixes lines that are not understood with lines that are.
+      final ear = FakeEar(always: 'mm');
+      final (progress, voice) = await start(tester, size, ear: ear);
+      final [ali, sara] = progress.children;
+      await tester.tap(find.byKey(const ValueKey('child_1')));
+      await settle(tester);
+      await tester.ensureVisible(find.byKey(const ValueKey('together')));
+      await tester.pump();
+      await tester.tap(find.byKey(const ValueKey('together')));
+      await settle(tester);
+      for (final (i, talk) in content.together.indexed) {
+        await tester.scrollUntilVisible(
+          find.byKey(ValueKey(talk.id)),
+          200,
+          scrollable: find.byType(Scrollable).last,
+        );
+        await settle(tester);
+        await tester.tap(find.byKey(ValueKey(talk.id)));
+        await settle(tester);
+        for (var guard = 0; guard < 80 && find.byKey(const ValueKey('done')).evaluate().isEmpty; guard++) {
+          final next = find.byKey(const ValueKey('next'));
+          if (next.evaluate().isNotEmpty) {
+            await tester.tap(next);
+          } else {
+            final step = tester.widget<SpeakStepView>(find.byType(SpeakStepView)).step;
+            if (guard.isOdd) ear.hears.add(step.script.text);
+            await tester.tap(find.byKey(const ValueKey('mic')));
+            await settle(tester); // the green words, then the next screen
+          }
+          await settle(tester);
+        }
+        expect(find.byKey(const ValueKey('done')), findsOneWidget, reason: talk.title);
+        expect((ali.stars, sara.stars), (i + 1, i + 1));
+        await tester.tap(find.byKey(const ValueKey('finish')));
+        await settle(tester);
+      }
+      expect(voice.said, contains(Say.changeParts));
+      expect(voice.said, isNot(contains(playedBack)));
+      expect(voice.said.where((l) => !hasClip(l)), isEmpty);
+      // Both said every line once in each talk, so both have a full record.
+      expect(ali.on(DateTime.now())!.said, greaterThan(70));
+      expect(sara.on(DateTime.now())!.said, greaterThan(70));
+      expect(progress.child, ali, reason: 'the child who is playing stays the same');
+
+      // The report shows it all without running off the screen.
+      await tester.tap(find.byKey(const ValueKey('home')));
+      await settle(tester);
+      tester.state<NavigatorState>(find.byType(Navigator)).push(
+        MaterialPageRoute<void>(
+          builder: (_) => ReportScreen(content: content, progress: progress, voice: voice, child: sara),
+        ),
+      );
+      await settle(tester);
+      expect(find.text('Hard sentences'), findsOneWidget);
+      await tester.scrollUntilVisible(find.text('Start again from the beginning'), 300);
+      await settle(tester);
+    });
+  }
+
+  testWidgets('a clear line goes straight to the other person, and grown-ups are not kept', (tester) async {
+    final (progress, voice) = await start(tester, const Size(360, 760), ear: FakeEar());
+    await tester.ensureVisible(find.byKey(const ValueKey('together')));
+    await tester.pump();
+    await tester.tap(find.byKey(const ValueKey('together')));
+    await settle(tester);
+    final talk = content.together.first;
+    await tester.tap(find.byKey(ValueKey(talk.id)));
+    await settle(tester);
+    expect(voice.said.last, talk.lines.first, reason: 'Pip says the line first');
+    expect(find.text('Ali'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('mic')));
+    await settle(tester);
+    await settle(tester);
+    expect(find.text('Grown-up'), findsOneWidget);
+    for (var i = 1; i < talk.lines.length; i++) {
+      await tester.tap(find.byKey(const ValueKey('mic')));
+      await settle(tester);
+      await settle(tester);
+    }
+    voice.said.clear();
+    await tester.tap(find.byKey(const ValueKey('next')));
+    await settle(tester);
+    expect(find.text('Grown-up'), findsOneWidget, reason: 'the parts have changed');
+    expect(voice.said, isEmpty, reason: 'the second time they manage without Pip');
+    for (var i = 0; i < talk.lines.length; i++) {
+      await tester.tap(find.byKey(const ValueKey('mic')));
+      await settle(tester);
+      await settle(tester);
+    }
+    expect(find.byKey(const ValueKey('done')), findsOneWidget);
+    expect(progress.stars, 1);
   });
 
   Future<void> openFirstTalk(WidgetTester tester) async {

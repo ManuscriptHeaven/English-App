@@ -35,9 +35,13 @@ class SpeechResult {
 ///
 /// With [ownWords] the child puts in something of their own, as in "My name is
 /// Pip." Only how it starts counts: "My name is", "I am" or "I like".
-SpeechResult checkSpeech(String line, String said, {bool ownWords = false}) {
+///
+/// Null when there is nothing to compare: the phone only understands English,
+/// so "Assalamu alaikum" on its own can not be checked.
+SpeechResult? checkSpeech(String line, String said, {bool ownWords = false}) {
   final words = line.split(' ');
-  final sounds = [for (final w in words) _sounds(w)];
+  final sounds = [for (final w in words) _notEnglish.contains(_letters(w)) ? '' : _sounds(w)];
+  if (sounds.join().length < 3) return null;
   final got = _alignedShare(sounds, _sounds(said));
   final heard = [for (var i = 0; i < words.length; i++) sounds[i].isEmpty || got[i] >= _enoughSounds];
   if (!ownWords) return SpeechResult._of(sounds, heard);
@@ -47,6 +51,28 @@ SpeechResult checkSpeech(String line, String said, {bool ownWords = false}) {
       ? SpeechResult(List.filled(words.length, true), good: true)
       : SpeechResult(heard, good: false);
 }
+
+/// Words the voice says in Arabic. Always taken as said well.
+/// The same list as ARABIC in tool/build_learning_assets.py.
+const _notEnglish = {
+  'assalamu',
+  'alaikum',
+  'wa',
+  'assalam',
+  'salam',
+  'bismillah',
+  'alhamdulillah',
+  'allah',
+  'mashaallah',
+  'inshaallah',
+  'jazakallah',
+  'khair',
+  'eid',
+  'mubarak',
+  'ramadan',
+};
+
+String _letters(String word) => word.toLowerCase().replaceAll(RegExp('[^a-z]'), '');
 
 const _numbers = {
   '1': 'one',

@@ -62,6 +62,7 @@ class _LessonScreenState extends State<LessonScreen> {
       finished: finished,
       todaysTalk: progress.today(widget.content).parts.first,
       practise: progress.linesToPractise,
+      together: widget.content.together,
       random: widget.random,
     );
   }

@@ -108,11 +108,13 @@ List<LessonStep> planLesson(LearnLesson lesson, {List<LearnLesson> finished = co
 }
 
 /// The daily review: a few old words to find, then questions and lines from
-/// talks the child knows. Lines in [practise], unclear last time, come first.
+/// talks the child knows. Lines in [practise], unclear last time, come first,
+/// also when they are from a talk for two.
 List<LessonStep> planReview({
   required List<LearnLesson> finished,
   required String? todaysTalk,
   List<String> practise = const [],
+  List<LearnDuo> together = const [],
   Random? random,
 }) {
   final rng = random ?? Random();
@@ -126,14 +128,20 @@ List<LessonStep> planReview({
       : finished.where((l) => l.script.isNotEmpty).toList();
   final all = shuffled([for (final l in scripts) ...l.script]);
   // Several lessons share a line such as "Yes, please."; once is enough.
-  final speak = {for (final s in all.where((s) => s.type == ScriptType.speak)) s.text: s}.values;
+  final speak = {
+    for (final d in together)
+      for (final s in d.steps)
+        if (practise.contains(s.text)) s.text: s,
+    for (final s in all.where((s) => s.type == ScriptType.speak)) s.text: s,
+  }.values;
   return [
     for (final l in words)
       if (l.words[rng.nextInt(l.words.length)] case final w)
         ListenStep(w, shuffled([w, ...shuffled(l.words.where((o) => o != w)).take(2)])),
     for (final s in all.where(_isTalkQuestion).take(2)) _scripted(s, rng),
     for (final s in [
-      ...speak.where((s) => practise.contains(s.text)),
+      // Four different hard lines each time, not always the same ones.
+      ...shuffled(speak.where((s) => practise.contains(s.text))),
       ...speak.where((s) => !practise.contains(s.text)),
     ].take(4))
       _scripted(s, rng),

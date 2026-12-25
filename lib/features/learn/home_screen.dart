@@ -6,6 +6,7 @@ import 'lesson_screen.dart';
 import 'parent_screen.dart';
 import 'child_screens.dart';
 import 'progress.dart';
+import 'together_screens.dart';
 import 'recorder.dart';
 import 'voice.dart';
 import 'widgets.dart';
@@ -65,6 +66,21 @@ class _LearnHomeScreenState extends State<LearnHomeScreen> {
     } else {
       _open(widget.content.lesson(next), daily: true);
     }
+  }
+
+  void _talkTogether() {
+    widget.voice.stop();
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => TogetherScreen(
+          content: widget.content,
+          progress: widget.progress,
+          voice: widget.voice,
+          recorder: widget.recorder,
+          ear: widget.ear,
+        ),
+      ),
+    );
   }
 
   void _showLevel(int level) {
@@ -183,6 +199,34 @@ class _LearnHomeScreenState extends State<LearnHomeScreen> {
                           Picture(next.topic.pictureAsset, size: 60),
                         ],
                       ),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  BigButton(
+                    key: const ValueKey('together'),
+                    semanticLabel: Say.together,
+                    onTap: _talkTogether,
+                    color: const Color(0xFFFF8A3D),
+                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                    child: const Row(
+                      children: [
+                        Icon(Icons.forum_rounded, color: Colors.white, size: 52),
+                        SizedBox(width: 14),
+                        Expanded(
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            alignment: Alignment.centerLeft,
+                            child: Text(
+                              Say.together,
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 30,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                   const SizedBox(height: 22),

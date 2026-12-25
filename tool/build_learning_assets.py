@@ -14,7 +14,7 @@ import argparse, json, math, re, subprocess, tempfile, zlib
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
-import level2
+import level2, together
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets" / "learn"
@@ -120,11 +120,30 @@ PHRASES = [
     "Who is playing today?", "What is your name?", "I heard you! You said it!",
     "So close! Listen to me.", "Now you say it again.", "Good trying!",
     "You finished today! See you tomorrow!",
+    "Talk together", "Who will talk with you?", "Now change parts!", "You did it together!",
 ]
 # Letters are spelled the way they sound so the voice never reads "A" as "uh".
 LETTER_SOUND = dict(zip("ABCDEFGHIJKLMNOPQRSTUVWXYZ", (
     "Eh,Bee,See,Dee,E,Eff,Gee,Aitch,Eye,Jay,Kay,Ell,Em,En,Oh,Pee,Cue,Are,Ess,Tee,You,Vee,"
     "Double you,Ex,Why,Zee").split(",")))
+
+
+# How Arabic words sound, in the voice's own sound alphabet. Read as English
+# they come out badly wrong. notEnglish in speech_check.dart lists the same words.
+ARABIC = dict(
+    assalamu="ɐsːɐlˈɑːmuː", alaikum="ɐlˈeɪkʊm", wa="wɐ", assalam="ɐsːɐlˈɑːm", salam="sɐlˈɑːm",
+    bismillah="bɪsmɪlˈɑː", alhamdulillah="ɐlhˌʌmdʊlɪlˈɑː", allah="ɐlˈɑː", mashaallah="mɑːʃˌɑːɐlˈɑː",
+    inshaallah="ɪnʃˌɑːɐlˈɑː", jazakallah="dʒɐzˌɑːkɐlˈɑː", khair="kˈeɪɹ", eid="ˈiːd", mubarak="mʊbˈɑːɹɐk",
+    ramadan="ɹˌʌmɐdˈɑːn")
+
+
+def sounds(text):
+    """The line in sounds when it has Arabic words, else None."""
+    parts = re.split(r"\b(" + "|".join(ARABIC) + r")\b", text, flags=re.I)
+    if len(parts) == 1:
+        return None
+    say = lambda t: re.sub(r"\S.*\S|\S", lambda m: _k.tokenizer.phonemize(m[0], "en-us") if re.search(r"\w", m[0]) else m[0], t)
+    return "".join(ARABIC[p.lower()] if i % 2 else say(p) for i, p in enumerate(parts))
 
 
 def slug(text):
@@ -190,11 +209,16 @@ def build_content():
                 done.append(st)
             out.append(dict(title=name or title, steps=done))
         topics.append(dict(id=tid, title=title, picture=slug(cover), color=color, level=2, lessons=out))
+    duos = []
+    for title, picture, first, second, lines in together.TOGETHER:
+        assert len(lines) % 2 == 0, title
+        duos.append(dict(title=title, picture=slug(picture), parts=[first, second], lines=lines))
+        clips.update((line, line) for line in lines)
     by_file = {}
     for text, say in clips.items():
         by_file.setdefault(slug(text), say)
     by_file["i"], by_file["a"] = "Eye.", "Eh."
-    return dict(topics=topics), by_file
+    return dict(topics=topics, together=duos), by_file
 
 
 # ---------------------------------------------------------------- pictures
@@ -250,7 +274,7 @@ def build_pictures(root):
         old.unlink()
     font = lambda size: ImageFont.truetype(str(ROOT / "google_fonts/Fredoka-Bold.ttf"), size)
     emoji = lambda n: Image.open(io.BytesIO(emoji_file(root, n))).convert("RGBA").resize((256, 256))
-    names = {"Parrot", "Star", "Trophy"}
+    names = {"Parrot", "Star", "Trophy", "Man", *(t[1] for t in together.TOGETHER)}
     for t in TOPICS:
         names.add(t[2])
         names |= {w[1] for lesson in t[6] for w in lesson}
@@ -344,7 +368,9 @@ def _record(item):
     # "ball" into "a ball". So it says "Listen." first and that part is cut off.
     # Not every lead-in leaves a clear pause before every word, so try a few.
     for lead_in in ("Listen.", "Okay.", "Ready?", "Hello.", "Good.", "Yes.", "Look.", "Stop.", "Hello!", "Next.", "Now, listen.", "Good boy.", "One."):
-        samples, rate = _k.create(f"{lead_in} {say[0].upper()}{say[1:]}", voice=voice, speed=speed, lang="en-us")
+        line = f"{lead_in} {say[0].upper()}{say[1:]}"
+        as_sounds = sounds(line)
+        samples, rate = _k.create(as_sounds or line, voice=voice, speed=speed, lang="en-us", is_phonemes=bool(as_sounds))
         cut = _end_of_first_pause(samples, rate)
         if cut:
             break

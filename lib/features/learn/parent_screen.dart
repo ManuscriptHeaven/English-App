@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'child_screens.dart';
 import 'content.dart';
 import 'progress.dart';
+import 'report_screen.dart';
 import 'voice.dart';
 import 'widgets.dart';
 
@@ -63,45 +64,33 @@ class _ParentGateState extends State<ParentGate> {
   );
 }
 
+Future<bool> confirm(
+  BuildContext context, {
+  required String title,
+  required String text,
+  required String yes,
+}) async =>
+    await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(title),
+        content: Text(text),
+        actions: [
+          TextButton(onPressed: () => Navigator.of(context).pop(false), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.of(context).pop(true), child: Text(yes)),
+        ],
+      ),
+    ) ??
+    false;
+
 class ParentScreen extends StatelessWidget {
   const ParentScreen({super.key, required this.content, required this.progress, required this.voice});
   final LearnContent content;
   final LearnProgress progress;
   final LearnVoice voice;
 
-  Future<bool> _confirm(
-    BuildContext context, {
-    required String title,
-    required String text,
-    required String yes,
-  }) async =>
-      await showDialog<bool>(
-        context: context,
-        builder: (context) => AlertDialog(
-          title: Text(title),
-          content: Text(text),
-          actions: [
-            TextButton(onPressed: () => Navigator.of(context).pop(false), child: const Text('Cancel')),
-            TextButton(onPressed: () => Navigator.of(context).pop(true), child: Text(yes)),
-          ],
-        ),
-      ) ??
-      false;
-
-  Future<void> _confirmReset(BuildContext context) async {
-    final name = progress.child.name;
-    if (await _confirm(
-      context,
-      title: 'Start again from the beginning?',
-      text: 'This removes all stars and finished lessons of $name.',
-      yes: 'Start again',
-    )) {
-      await progress.reset();
-    }
-  }
-
   Future<void> _confirmRemove(BuildContext context, Child child) async {
-    if (await _confirm(
+    if (await confirm(
       context,
       title: 'Remove ${child.name}?',
       text: 'This also removes the stars and progress of ${child.name}.',
@@ -116,14 +105,19 @@ class ParentScreen extends StatelessWidget {
   Widget _childTile(BuildContext context, Child child) => ListTile(
     key: ValueKey('parent_child_${child.id}'),
     contentPadding: const EdgeInsets.symmetric(horizontal: 8),
-    selected: child == progress.child,
-    selectedColor: LearnColors.ink,
-    selectedTileColor: Colors.white,
+    tileColor: Colors.white,
     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
     leading: Picture(pictureAsset(child.picture), size: 40),
     title: Text(child.name, style: _heading),
-    subtitle: Text('${child.stars} stars, ${child.days} daily plans finished'),
-    onTap: () => progress.choose(child),
+    subtitle: const Text('See the report'),
+    onTap: () {
+      voice.stop();
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => ReportScreen(content: content, progress: progress, voice: voice, child: child),
+        ),
+      );
+    },
     trailing: Row(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -148,16 +142,14 @@ class ParentScreen extends StatelessWidget {
     body: ListenableBuilder(
       listenable: progress,
       builder: (context, _) {
-        final done = progress.finished(content);
-        final child = progress.child;
-        final practise = progress.linesToPractise;
         return Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 620),
             child: ListView(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
               children: [
-                for (final c in progress.children) _childTile(context, c),
+                for (final c in progress.children)
+                  Padding(padding: const EdgeInsets.only(bottom: 8), child: _childTile(context, c)),
                 if (progress.children.length < LearnProgress.maxChildren)
                   ListTile(
                     contentPadding: const EdgeInsets.symmetric(horizontal: 8),
@@ -166,11 +158,6 @@ class ParentScreen extends StatelessWidget {
                     onTap: () => editChild(context, progress, voice),
                   ),
                 const Divider(height: 32),
-                Text(
-                  '${child.name}: ${done.length} of ${content.allLessons.length} lessons done',
-                  style: _heading,
-                ),
-                const SizedBox(height: 8),
                 const Text(
                   'The Today button gives about 10 minutes a day: a talk, a review of older lessons, and '
                   'one more lesson such as a story. The rest of the app stays open for more.\n\n'
@@ -178,45 +165,10 @@ class ParentScreen extends StatelessWidget {
                   style: TextStyle(fontSize: 17, height: 1.4),
                 ),
                 const SizedBox(height: 16),
-                const Text('Speaking', style: _heading),
-                const SizedBox(height: 4),
-                Text(
-                  'Sentences said clearly: ${progress.clearLines}.'
-                  '${practise.isEmpty ? '' : ' To practise together:'}',
-                  style: const TextStyle(fontSize: 17, height: 1.4),
-                ),
-                for (final line in practise.take(8))
-                  Text('•  $line', style: const TextStyle(fontSize: 17, height: 1.5)),
-                const SizedBox(height: 6),
                 const Text(
-                  'The phone does the checking and can mishear young voices, so take it as a hint, not a mark.',
-                  style: TextStyle(fontSize: 15, height: 1.4, color: LearnColors.softInk),
+                  'With Talk together, two children say a talk to each other. A grown-up can also take a part.',
+                  style: TextStyle(fontSize: 17, height: 1.4),
                 ),
-                const SizedBox(height: 8),
-                for (final level in LearnContent.levels) ...[
-                  Padding(
-                    padding: const EdgeInsets.only(top: 10, bottom: 4),
-                    child: Text(
-                      'Level $level: ${Say.levelNames[level - 1]}',
-                      style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
-                    ),
-                  ),
-                  for (final t in content.topicsIn(level))
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 5),
-                      child: Row(
-                        children: [
-                          Picture(t.pictureAsset, size: 34),
-                          const SizedBox(width: 10),
-                          Expanded(child: Text(t.title, style: const TextStyle(fontSize: 18))),
-                          Text(
-                            '${progress.doneIn(t)} of ${t.lessons.length}',
-                            style: const TextStyle(fontSize: 18),
-                          ),
-                        ],
-                      ),
-                    ),
-                ],
                 const Divider(height: 32),
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
@@ -227,16 +179,10 @@ class ParentScreen extends StatelessWidget {
                 ),
                 ListTile(
                   contentPadding: EdgeInsets.zero,
-                  title: const Text('Start again from the beginning', style: TextStyle(fontSize: 18)),
-                  trailing: const Icon(Icons.restart_alt_rounded),
-                  onTap: () => _confirmReset(context),
-                ),
-                ListTile(
-                  contentPadding: EdgeInsets.zero,
                   title: const Text('Privacy and credits', style: TextStyle(fontSize: 18)),
                   subtitle: const Text(
                     'The app works offline and collects nothing. The microphone is only used when your child '
-                    'taps it. The recording is checked on this device, played back and then deleted. It never '
+                    'taps it. The recording is checked on this device and then deleted. It never '
                     'leaves this device. Pictures: Microsoft Fluent Emoji (MIT). Voice: Kokoro (Apache 2.0). '
                     'Speech check: Moonshine (MIT) with sherpa-onnx (Apache 2.0).',
                   ),

@@ -6741,6 +6741,887 @@
    ]
   },
   {
+   "id": "manners",
+   "title": "Islamic Manners",
+   "picture": "mosque",
+   "color": "2A9D8F",
+   "level": 2,
+   "lessons": [
+    {
+     "title": "Say Salam",
+     "steps": [
+      {
+       "type": "page",
+       "text": "When we meet, we say Assalamu alaikum.",
+       "picture": "scene_grass_girl_30_60_46_boy_70_60_46"
+      },
+      {
+       "type": "page",
+       "text": "It means: peace be upon you.",
+       "picture": "dove"
+      },
+      {
+       "type": "page",
+       "text": "Then our friend says Wa alaikum assalam.",
+       "picture": "scene_grass_boy_50_58_54"
+      },
+      {
+       "type": "ask",
+       "ask": "What do we say when we meet?",
+       "picture": "waving_hand",
+       "choices": [
+        {
+         "text": "Assalamu alaikum."
+        },
+        {
+         "text": "Good night."
+        },
+        {
+         "text": "I am sorry."
+        }
+       ],
+       "then": "When we meet, we say Assalamu alaikum."
+      },
+      {
+       "type": "ask",
+       "ask": "Your friend says salam to you. What do you say?",
+       "picture": "boy",
+       "choices": [
+        {
+         "text": "Wa alaikum assalam."
+        },
+        {
+         "text": "Happy birthday!"
+        },
+        {
+         "text": "It is a cat."
+        }
+       ],
+       "then": "Wa alaikum assalam."
+      },
+      {
+       "type": "speak",
+       "text": "Assalamu alaikum, Grandma!",
+       "picture": "old_woman"
+      },
+      {
+       "type": "speak",
+       "text": "I say salam to my friends.",
+       "picture": "scene_grass_girl_30_60_46_boy_70_60_46"
+      },
+      {
+       "type": "build",
+       "sentence": "We say salam to our friends.",
+       "picture": "waving_hand"
+      }
+     ]
+    },
+    {
+     "title": "Time to Eat",
+     "steps": [
+      {
+       "type": "page",
+       "text": "First, Zara washes her hands.",
+       "picture": "soap"
+      },
+      {
+       "type": "page",
+       "text": "She says Bismillah before she eats.",
+       "picture": "pot_of_food"
+      },
+      {
+       "type": "page",
+       "text": "She eats with her right hand.",
+       "picture": "cooked_rice"
+      },
+      {
+       "type": "page",
+       "text": "At the end, she says Alhamdulillah.",
+       "picture": "palms_up_together"
+      },
+      {
+       "type": "ask",
+       "ask": "What does Zara do first?",
+       "picture": "soap",
+       "choices": [
+        {
+         "text": "She washes her hands."
+        },
+        {
+         "text": "She goes to bed."
+        },
+        {
+         "text": "She rides a bike."
+        }
+       ],
+       "then": "First, Zara washes her hands."
+      },
+      {
+       "type": "ask",
+       "ask": "What do we say before we eat?",
+       "picture": "pot_of_food",
+       "choices": [
+        {
+         "text": "Bismillah."
+        },
+        {
+         "text": "Good night."
+        },
+        {
+         "text": "See you soon."
+        }
+       ],
+       "then": "We say Bismillah before we eat."
+      },
+      {
+       "type": "ask",
+       "ask": "What do we say after we eat?",
+       "picture": "palms_up_together",
+       "choices": [
+        {
+         "text": "Alhamdulillah."
+        },
+        {
+         "text": "Good morning."
+        },
+        {
+         "text": "I am sorry."
+        }
+       ],
+       "then": "We say Alhamdulillah after we eat."
+      },
+      {
+       "type": "speak",
+       "text": "I say Bismillah before I eat.",
+       "picture": "pot_of_food"
+      },
+      {
+       "type": "speak",
+       "text": "I eat with my right hand.",
+       "picture": "cooked_rice"
+      },
+      {
+       "type": "build",
+       "sentence": "I eat with my right hand.",
+       "picture": "cooked_rice"
+      }
+     ]
+    },
+    {
+     "title": "Thank You, Allah",
+     "steps": [
+      {
+       "type": "page",
+       "text": "Look at the sun and the trees.",
+       "picture": "scene_grass_sun_74_24_34_deciduous_tree_34_54_60"
+      },
+      {
+       "type": "page",
+       "text": "Allah made the sun, the trees and us.",
+       "picture": "scene_grass_man_30_58_46_girl_68_64_42"
+      },
+      {
+       "type": "page",
+       "text": "We say Alhamdulillah. It means: all praise is for Allah.",
+       "picture": "palms_up_together"
+      },
+      {
+       "type": "ask",
+       "ask": "Who made the sun and the trees?",
+       "picture": "sun",
+       "choices": [
+        {
+         "text": "Allah"
+        },
+        {
+         "text": "my teacher"
+        },
+        {
+         "text": "the cat"
+        }
+       ],
+       "then": "Allah made the sun and the trees."
+      },
+      {
+       "type": "ask",
+       "ask": "How do we thank Allah?",
+       "picture": "palms_up_together",
+       "choices": [
+        {
+         "text": "We say Alhamdulillah."
+        },
+        {
+         "text": "We say good night."
+        },
+        {
+         "text": "We close the door."
+        }
+       ],
+       "then": "We say Alhamdulillah."
+      },
+      {
+       "type": "speak",
+       "text": "Alhamdulillah for my family.",
+       "picture": "man_woman_boy_girl"
+      },
+      {
+       "type": "speak",
+       "text": "Thank you, Allah, for my home.",
+       "picture": "house_with_garden"
+      },
+      {
+       "type": "build",
+       "sentence": "Allah made the sun.",
+       "picture": "sun"
+      }
+     ]
+    },
+    {
+     "title": "Kind Words",
+     "steps": [
+      {
+       "type": "page",
+       "text": "Ali gives Hana a flower.",
+       "picture": "scene_grass_boy_28_58_44_tulip_52_62_32_girl_76_58_44"
+      },
+      {
+       "type": "page",
+       "text": "Hana says JazakAllah khair.",
+       "picture": "scene_grass_girl_50_58_54"
+      },
+      {
+       "type": "page",
+       "text": "It means: may Allah give you good.",
+       "picture": "red_heart"
+      },
+      {
+       "type": "page",
+       "text": "A smile is a good thing too!",
+       "picture": "smiling_face_with_smiling_eyes"
+      },
+      {
+       "type": "ask",
+       "ask": "What does Hana say?",
+       "picture": "tulip",
+       "choices": [
+        {
+         "text": "JazakAllah khair."
+        },
+        {
+         "text": "Go away!"
+        },
+        {
+         "text": "I am hungry."
+        }
+       ],
+       "then": "Hana says JazakAllah khair."
+      },
+      {
+       "type": "ask",
+       "ask": "What can we give to everyone?",
+       "picture": "scene_grass_girl_30_60_46_boy_70_60_46",
+       "choices": [
+        {
+         "text": "a smile"
+        },
+        {
+         "text": "a bus"
+        },
+        {
+         "text": "an elephant"
+        }
+       ],
+       "then": "We can give a smile to everyone."
+      },
+      {
+       "type": "speak",
+       "text": "JazakAllah khair for your help.",
+       "picture": "tulip"
+      },
+      {
+       "type": "speak",
+       "text": "I like to say kind words.",
+       "picture": "red_heart"
+      },
+      {
+       "type": "build",
+       "sentence": "I say kind words.",
+       "picture": "red_heart"
+      }
+     ]
+    },
+    {
+     "title": "Helping Mom and Dad",
+     "steps": [
+      {
+       "type": "page",
+       "text": "Mom is tired today.",
+       "picture": "scene_room_woman_34_54_50_broom_74_52_52"
+      },
+      {
+       "type": "page",
+       "text": "Omar helps her clean the room.",
+       "picture": "scene_room_boy_34_58_48_broom_74_52_52"
+      },
+      {
+       "type": "page",
+       "text": "He speaks softly to Mom and Dad.",
+       "picture": "scene_room_woman_24_54_40_boy_50_64_36_man_76_54_40"
+      },
+      {
+       "type": "page",
+       "text": "Allah loves it when we are good to our parents.",
+       "picture": "red_heart"
+      },
+      {
+       "type": "ask",
+       "ask": "Who is tired?",
+       "picture": "broom",
+       "choices": [
+        {
+         "text": "Mom"
+        },
+        {
+         "text": "Omar"
+        },
+        {
+         "text": "the cat"
+        }
+       ],
+       "then": "Mom is tired today."
+      },
+      {
+       "type": "ask",
+       "ask": "How does Omar help?",
+       "picture": "boy",
+       "choices": [
+        {
+         "text": "He cleans the room."
+        },
+        {
+         "text": "He goes to sleep."
+        },
+        {
+         "text": "He eats a cake."
+        }
+       ],
+       "then": "Omar helps her clean the room."
+      },
+      {
+       "type": "ask",
+       "ask": "Dad calls you. What do you say?",
+       "picture": "man",
+       "choices": [
+        {
+         "text": "Yes, Dad. I am coming!"
+        },
+        {
+         "text": "No, I will not come!"
+        },
+        {
+         "text": "It is a ball."
+        }
+       ],
+       "then": "Yes, Dad. I am coming!"
+      },
+      {
+       "type": "speak",
+       "text": "Can I help you, Mom?",
+       "picture": "woman"
+      },
+      {
+       "type": "speak",
+       "text": "I love my mom and dad.",
+       "picture": "man_woman_boy_girl"
+      },
+      {
+       "type": "build",
+       "sentence": "I help my mom and dad.",
+       "picture": "broom"
+      }
+     ]
+    },
+    {
+     "title": "Sharing",
+     "steps": [
+      {
+       "type": "page",
+       "text": "Sara has two apples. Her friend has no food.",
+       "picture": "scene_grass_red_apple_30_66_36_red_apple_70_66_36"
+      },
+      {
+       "type": "page",
+       "text": "Sara gives one apple to her friend.",
+       "picture": "scene_grass_girl_28_58_44_red_apple_52_68_26_girl_76_58_44"
+      },
+      {
+       "type": "page",
+       "text": "Now they are both happy.",
+       "picture": "scene_grass_girl_30_60_46_girl_70_60_46"
+      },
+      {
+       "type": "page",
+       "text": "We share with our neighbors too.",
+       "picture": "house_with_garden"
+      },
+      {
+       "type": "ask",
+       "ask": "How many apples does Sara have?",
+       "picture": "scene_grass_red_apple_30_66_36_red_apple_70_66_36",
+       "choices": [
+        {
+         "text": "two"
+        },
+        {
+         "text": "ten"
+        },
+        {
+         "text": "six"
+        }
+       ],
+       "then": "Sara has two apples."
+      },
+      {
+       "type": "ask",
+       "ask": "What does Sara do?",
+       "picture": "red_apple",
+       "choices": [
+        {
+         "text": "She shares."
+        },
+        {
+         "text": "She hides."
+        },
+        {
+         "text": "She sleeps."
+        }
+       ],
+       "then": "Sara gives one apple to her friend."
+      },
+      {
+       "type": "speak",
+       "text": "Do you want some of my food?",
+       "picture": "red_apple"
+      },
+      {
+       "type": "speak",
+       "text": "I like to share my toys.",
+       "picture": "teddy_bear"
+      },
+      {
+       "type": "build",
+       "sentence": "We share with our friends.",
+       "picture": "red_apple"
+      }
+     ]
+    },
+    {
+     "title": "Telling the Truth",
+     "steps": [
+      {
+       "type": "page",
+       "text": "Adam plays ball in the house. Crash!",
+       "picture": "scene_room_boy_28_56_46_soccer_ball_56_78_26_collision_78_56_34"
+      },
+      {
+       "type": "page",
+       "text": "A cup falls down. It breaks.",
+       "picture": "scene_room_teacup_without_handle_44_64_40_collision_72_68_34"
+      },
+      {
+       "type": "page",
+       "text": "Adam tells Mom the truth. I did it. I am sorry.",
+       "picture": "scene_room_woman_30_54_48_boy_70_62_42"
+      },
+      {
+       "type": "page",
+       "text": "Mom is not angry. She is proud of him.",
+       "picture": "scene_room_woman_32_54_48_boy_68_62_42_red_heart_50_24_22"
+      },
+      {
+       "type": "ask",
+       "ask": "What breaks?",
+       "picture": "collision",
+       "choices": [
+        {
+         "text": "a cup"
+        },
+        {
+         "text": "a bed"
+        },
+        {
+         "text": "a car"
+        }
+       ],
+       "then": "A cup falls down. It breaks."
+      },
+      {
+       "type": "ask",
+       "ask": "What does Adam say?",
+       "picture": "boy",
+       "choices": [
+        {
+         "text": "I did it. I am sorry."
+        },
+        {
+         "text": "The cat did it!"
+        },
+        {
+         "text": "It is raining."
+        }
+       ],
+       "then": "Adam tells Mom the truth."
+      },
+      {
+       "type": "ask",
+       "ask": "Is it good to tell the truth?",
+       "picture": "thumbs_up",
+       "choices": [
+        {
+         "text": "yes"
+        },
+        {
+         "text": "no"
+        },
+        {
+         "text": "never"
+        }
+       ],
+       "then": "It is good to tell the truth."
+      },
+      {
+       "type": "speak",
+       "text": "I am sorry. It was me.",
+       "picture": "boy"
+      },
+      {
+       "type": "speak",
+       "text": "I always tell the truth.",
+       "picture": "thumbs_up"
+      },
+      {
+       "type": "build",
+       "sentence": "I tell the truth.",
+       "picture": "thumbs_up"
+      }
+     ]
+    },
+    {
+     "title": "Clean and Tidy",
+     "steps": [
+      {
+       "type": "page",
+       "text": "Muslims like to be clean.",
+       "picture": "bubbles"
+      },
+      {
+       "type": "page",
+       "text": "We wash before we pray.",
+       "picture": "droplet"
+      },
+      {
+       "type": "page",
+       "text": "We brush our teeth and wear clean clothes.",
+       "picture": "scene_room_toothbrush_32_52_44_t_shirt_70_52_46"
+      },
+      {
+       "type": "page",
+       "text": "We put our toys away.",
+       "picture": "scene_room_teddy_bear_34_58_46_soccer_ball_72_66_38"
+      },
+      {
+       "type": "ask",
+       "ask": "What do we do before we pray?",
+       "picture": "droplet",
+       "choices": [
+        {
+         "text": "We wash."
+        },
+        {
+         "text": "We eat cake."
+        },
+        {
+         "text": "We play ball."
+        }
+       ],
+       "then": "We wash before we pray."
+      },
+      {
+       "type": "ask",
+       "ask": "Where do we put our toys?",
+       "picture": "teddy_bear",
+       "choices": [
+        {
+         "text": "in the box"
+        },
+        {
+         "text": "in the soup"
+        },
+        {
+         "text": "on the road"
+        }
+       ],
+       "then": "We put our toys away."
+      },
+      {
+       "type": "speak",
+       "text": "My hands and face are clean.",
+       "picture": "soap"
+      },
+      {
+       "type": "speak",
+       "text": "I put my toys away.",
+       "picture": "teddy_bear"
+      },
+      {
+       "type": "build",
+       "sentence": "We wash before we pray.",
+       "picture": "droplet"
+      }
+     ]
+    },
+    {
+     "title": "MashaAllah, InshaAllah",
+     "steps": [
+      {
+       "type": "page",
+       "text": "Hana draws a beautiful picture.",
+       "picture": "scene_room_girl_32_56_48_artist_palette_74_60_42"
+      },
+      {
+       "type": "page",
+       "text": "Dad says MashaAllah! It is lovely.",
+       "picture": "scene_room_man_34_54_50_red_heart_72_46_30"
+      },
+      {
+       "type": "page",
+       "text": "Can we go to the park tomorrow?",
+       "picture": "scene_grass_girl_30_64_44_deciduous_tree_72_46_60"
+      },
+      {
+       "type": "page",
+       "text": "Dad says InshaAllah. It means: if Allah wills.",
+       "picture": "scene_grass_man_50_58_54"
+      },
+      {
+       "type": "ask",
+       "ask": "We see something beautiful. What do we say?",
+       "picture": "rose",
+       "choices": [
+        {
+         "text": "MashaAllah!"
+        },
+        {
+         "text": "Go away!"
+        },
+        {
+         "text": "Good night."
+        }
+       ],
+       "then": "MashaAllah!"
+      },
+      {
+       "type": "ask",
+       "ask": "We talk about tomorrow. What do we say?",
+       "picture": "sunrise",
+       "choices": [
+        {
+         "text": "InshaAllah."
+        },
+        {
+         "text": "It is a sock."
+        },
+        {
+         "text": "I am full."
+        }
+       ],
+       "then": "InshaAllah."
+      },
+      {
+       "type": "speak",
+       "text": "InshaAllah, I will see you tomorrow.",
+       "picture": "waving_hand"
+      },
+      {
+       "type": "speak",
+       "text": "MashaAllah, your picture is beautiful!",
+       "picture": "artist_palette"
+      },
+      {
+       "type": "build",
+       "sentence": "Your picture is beautiful.",
+       "picture": "artist_palette"
+      }
+     ]
+    },
+    {
+     "title": "Kind to Animals",
+     "steps": [
+      {
+       "type": "page",
+       "text": "A little cat is thirsty.",
+       "picture": "scene_grass_cat_50_60_52"
+      },
+      {
+       "type": "page",
+       "text": "Omar gives the cat some water.",
+       "picture": "scene_grass_boy_28_56_44_cat_72_62_40_droplet_50_72_22"
+      },
+      {
+       "type": "page",
+       "text": "The cat drinks and drinks. She is happy.",
+       "picture": "scene_grass_cat_50_58_52_red_heart_74_26_22"
+      },
+      {
+       "type": "page",
+       "text": "Allah loves people who are kind.",
+       "picture": "red_heart"
+      },
+      {
+       "type": "ask",
+       "ask": "What does the cat want?",
+       "picture": "cat",
+       "choices": [
+        {
+         "text": "water"
+        },
+        {
+         "text": "a book"
+        },
+        {
+         "text": "a hat"
+        }
+       ],
+       "then": "A little cat is thirsty."
+      },
+      {
+       "type": "ask",
+       "ask": "How do we touch a cat?",
+       "picture": "cat",
+       "choices": [
+        {
+         "text": "softly"
+        },
+        {
+         "text": "with a shoe"
+        },
+        {
+         "text": "with a car"
+        }
+       ],
+       "then": "We touch a cat softly."
+      },
+      {
+       "type": "speak",
+       "text": "I am kind to animals.",
+       "picture": "cat"
+      },
+      {
+       "type": "speak",
+       "text": "The bird needs some water.",
+       "picture": "bird"
+      },
+      {
+       "type": "build",
+       "sentence": "We are kind to animals.",
+       "picture": "rabbit"
+      }
+     ]
+    },
+    {
+     "title": "Ramadan and Eid",
+     "steps": [
+      {
+       "type": "page",
+       "text": "It is Ramadan. Mom and Dad do not eat in the day.",
+       "picture": "scene_grass_mosque_50_48_66"
+      },
+      {
+       "type": "page",
+       "text": "The sun goes down. We eat dates together.",
+       "picture": "scene_night_crescent_moon_72_26_32_house_36_68_46"
+      },
+      {
+       "type": "page",
+       "text": "After Ramadan, it is Eid!",
+       "picture": "scene_night_crescent_moon_50_36_44_star_24_30_18_star_78_60_18"
+      },
+      {
+       "type": "page",
+       "text": "We wear new clothes and say Eid Mubarak!",
+       "picture": "scene_room_dress_32_54_48_t_shirt_72_54_46"
+      },
+      {
+       "type": "ask",
+       "ask": "When do we eat dates?",
+       "picture": "crescent_moon",
+       "choices": [
+        {
+         "text": "when the sun goes down"
+        },
+        {
+         "text": "in the middle of a race"
+        },
+        {
+         "text": "under the bed"
+        }
+       ],
+       "then": "The sun goes down. We eat dates together."
+      },
+      {
+       "type": "ask",
+       "ask": "What comes after Ramadan?",
+       "picture": "mosque",
+       "choices": [
+        {
+         "text": "Eid"
+        },
+        {
+         "text": "Monday"
+        },
+        {
+         "text": "school"
+        }
+       ],
+       "then": "After Ramadan, it is Eid!"
+      },
+      {
+       "type": "ask",
+       "ask": "What do we say on Eid?",
+       "picture": "wrapped_gift",
+       "choices": [
+        {
+         "text": "Eid Mubarak!"
+        },
+        {
+         "text": "Good night!"
+        },
+        {
+         "text": "Stop!"
+        }
+       ],
+       "then": "We say Eid Mubarak!"
+      },
+      {
+       "type": "speak",
+       "text": "Eid Mubarak, my friend!",
+       "picture": "wrapped_gift"
+      },
+      {
+       "type": "speak",
+       "text": "I have new clothes for Eid.",
+       "picture": "t_shirt"
+      },
+      {
+       "type": "build",
+       "sentence": "We eat dates together.",
+       "picture": "house"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "follow",
    "title": "Listen and Do",
    "picture": "ear",
@@ -8941,6 +9822,188 @@
       }
      ]
     }
+   ]
+  }
+ ],
+ "together": [
+  {
+   "title": "Hello, Friend",
+   "picture": "scene_grass_girl_30_60_46_boy_70_60_46",
+   "parts": [
+    "Friend",
+    "New friend"
+   ],
+   "lines": [
+    "Hello, my friend! What is your name?",
+    "My name is Pip, and what is your name?",
+    "I am Zara. How are you?",
+    "I am fine, thank you.",
+    "Do you want to play?",
+    "Yes! What can we play?",
+    "Let's play with my ball.",
+    "Great! Let's go!"
+   ]
+  },
+  {
+   "title": "The Fruit Shop",
+   "picture": "scene_room_red_apple_28_40_34_banana_70_40_36_mango_50_72_36",
+   "parts": [
+    "Shopkeeper",
+    "Customer"
+   ],
+   "lines": [
+    "Welcome to my shop!",
+    "Hello! Do you have bananas?",
+    "Yes. How many do you want?",
+    "I want five, please.",
+    "Here you are.",
+    "How much is it?",
+    "It is ten rupees.",
+    "Here is the money. Thank you!"
+   ]
+  },
+  {
+   "title": "Doctor, Doctor",
+   "picture": "scene_room_face_with_thermometer_36_54_48_teddy_bear_72_64_40",
+   "parts": [
+    "Doctor",
+    "Sick child"
+   ],
+   "lines": [
+    "Hello. What is the matter?",
+    "My head hurts, doctor.",
+    "Do you feel hot?",
+    "Yes, and I am very tired.",
+    "Open your mouth, please.",
+    "Is it bad, doctor?",
+    "No. Drink water and rest.",
+    "Thank you. I feel better!"
+   ]
+  },
+  {
+   "title": "Eating Out",
+   "picture": "scene_room_man_cook_30_50_52_cooked_rice_74_66_40",
+   "parts": [
+    "Cook",
+    "Customer"
+   ],
+   "lines": [
+    "What do you want to eat?",
+    "Rice and chicken, please.",
+    "Do you want some juice?",
+    "Yes, orange juice, please.",
+    "Here is your food.",
+    "It smells so good!",
+    "Do you like it?",
+    "It is very yummy!"
+   ]
+  },
+  {
+   "title": "On the Phone",
+   "picture": "mobile_phone",
+   "parts": [
+    "Caller",
+    "Friend"
+   ],
+   "lines": [
+    "Hello! Can you hear me?",
+    "Yes, I can hear you.",
+    "What are you doing?",
+    "I am drawing a picture.",
+    "Can you come to my house?",
+    "I have to ask my mom.",
+    "Okay, I will wait.",
+    "She said yes! I am coming!"
+   ]
+  },
+  {
+   "title": "Our School",
+   "picture": "scene_room_woman_teacher_36_50_60_books_78_72_36",
+   "parts": [
+    "Teacher",
+    "Student"
+   ],
+   "lines": [
+    "Good morning! Please sit down.",
+    "Good morning, teacher.",
+    "What day is it today?",
+    "Today is Monday.",
+    "Can you read this word?",
+    "I need some help, please.",
+    "Let's read it together.",
+    "Now I can read it!"
+   ]
+  },
+  {
+   "title": "On the Bus",
+   "picture": "scene_grass_bus_50_56_66",
+   "parts": [
+    "Bus driver",
+    "Passenger"
+   ],
+   "lines": [
+    "Come in! Where are you going?",
+    "I am going to the park.",
+    "Please sit down.",
+    "Is the park far from here?",
+    "No, it is very near.",
+    "I can see the trees!",
+    "This is your stop.",
+    "Thank you! Have a nice day!"
+   ]
+  },
+  {
+   "title": "Where Is My Teddy?",
+   "picture": "teddy_bear",
+   "parts": [
+    "Child",
+    "Helper"
+   ],
+   "lines": [
+    "I can not find my teddy.",
+    "Where did you play with it?",
+    "I played in my room.",
+    "Did you look under the bed?",
+    "It is not under the bed.",
+    "Look! What is behind the door?",
+    "It is my teddy!",
+    "I am so happy for you!"
+   ]
+  },
+  {
+   "title": "I Am Sorry",
+   "picture": "scene_room_boy_30_56_48_crayon_72_66_40",
+   "parts": [
+    "Artist",
+    "Friend"
+   ],
+   "lines": [
+    "Who broke my crayon?",
+    "I did. I am very sorry.",
+    "It is okay. Did you fall?",
+    "Yes, I fell on it.",
+    "Are you hurt?",
+    "No, I am okay now.",
+    "Do you want to draw with me?",
+    "Yes! You are a good friend."
+   ]
+  },
+  {
+   "title": "Guests Are Here",
+   "picture": "scene_grass_house_with_garden_50_42_60",
+   "parts": [
+    "Guest",
+    "Host"
+   ],
+   "lines": [
+    "Assalamu alaikum!",
+    "Wa alaikum assalam! Please come in.",
+    "Your home is very nice.",
+    "Thank you. Please sit here.",
+    "Can I have some water?",
+    "Yes. Do you want dates too?",
+    "Yes, please. You are so kind.",
+    "Please come again soon!"
    ]
   }
  ]

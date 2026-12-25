@@ -452,11 +452,120 @@ STORIES = [
         build("He brushes his teeth.", "Toothbrush")]),
 ]
 
+# --------------------------------------------------------- Islamic manners
+# Everyday manners that Muslim families share, in simple English. Arabic
+# phrases are spelled one way only, because the voice looks them up by word
+# (ARABIC in build_learning_assets.py) and the speech check skips them.
+MANNERS = [
+    ("Say Salam", [
+        page("When we meet, we say Assalamu alaikum.", "scene:grass|Girl@30,60,46|Boy@70,60,46"),
+        page("It means: peace be upon you.", "Dove"),
+        page("Then our friend says Wa alaikum assalam.", "scene:grass|Boy@50,58,54"),
+        ask("What do we say when we meet?", "Assalamu alaikum.", "Good night.", "I am sorry.", pic="Waving hand", then="When we meet, we say Assalamu alaikum."),
+        ask("Your friend says salam to you. What do you say?", "Wa alaikum assalam.", "Happy birthday!", "It is a cat.", pic="Boy", then="Wa alaikum assalam."),
+        speak("Assalamu alaikum, Grandma!", "Old woman"), speak("I say salam to my friends.", "scene:grass|Girl@30,60,46|Boy@70,60,46"),
+        build("We say salam to our friends.", "Waving hand")]),
+    ("Time to Eat", [
+        page("First, Zara washes her hands.", "Soap"),
+        page("She says Bismillah before she eats.", "Pot of food"),
+        page("She eats with her right hand.", "Cooked rice"),
+        page("At the end, she says Alhamdulillah.", "Palms up together"),
+        ask("What does Zara do first?", "She washes her hands.", "She goes to bed.", "She rides a bike.", pic="Soap", then="First, Zara washes her hands."),
+        ask("What do we say before we eat?", "Bismillah.", "Good night.", "See you soon.", pic="Pot of food", then="We say Bismillah before we eat."),
+        ask("What do we say after we eat?", "Alhamdulillah.", "Good morning.", "I am sorry.", pic="Palms up together", then="We say Alhamdulillah after we eat."),
+        speak("I say Bismillah before I eat.", "Pot of food"), speak("I eat with my right hand.", "Cooked rice"),
+        build("I eat with my right hand.", "Cooked rice")]),
+    ("Thank You, Allah", [
+        page("Look at the sun and the trees.", "scene:grass|Sun@74,24,34|Deciduous tree@34,54,60"),
+        page("Allah made the sun, the trees and us.", "scene:grass|Man@30,58,46|Girl@68,64,42"),
+        page("We say Alhamdulillah. It means: all praise is for Allah.", "Palms up together"),
+        ask("Who made the sun and the trees?", "Allah", "my teacher", "the cat", pic="Sun", then="Allah made the sun and the trees."),
+        ask("How do we thank Allah?", "We say Alhamdulillah.", "We say good night.", "We close the door.", pic="Palms up together", then="We say Alhamdulillah."),
+        speak("Alhamdulillah for my family.", "Man:Woman:Boy:Girl"), speak("Thank you, Allah, for my home.", "House with garden"),
+        build("Allah made the sun.", "Sun")]),
+    ("Kind Words", [
+        page("Ali gives Hana a flower.", "scene:grass|Boy@28,58,44|Tulip@52,62,32|Girl@76,58,44"),
+        page("Hana says JazakAllah khair.", "scene:grass|Girl@50,58,54"),
+        page("It means: may Allah give you good.", "Red heart"),
+        page("A smile is a good thing too!", "Smiling face with smiling eyes"),
+        ask("What does Hana say?", "JazakAllah khair.", "Go away!", "I am hungry.", pic="Tulip", then="Hana says JazakAllah khair."),
+        ask("What can we give to everyone?", "a smile", "a bus", "an elephant", pic="scene:grass|Girl@30,60,46|Boy@70,60,46", then="We can give a smile to everyone."),
+        speak("JazakAllah khair for your help.", "Tulip"), speak("I like to say kind words.", "Red heart"),
+        build("I say kind words.", "Red heart")]),
+    ("Helping Mom and Dad", [
+        page("Mom is tired today.", "scene:room|Woman@34,54,50|Broom@74,52,52"),
+        page("Omar helps her clean the room.", "scene:room|Boy@34,58,48|Broom@74,52,52"),
+        page("He speaks softly to Mom and Dad.", "scene:room|Woman@24,54,40|Boy@50,64,36|Man@76,54,40"),
+        page("Allah loves it when we are good to our parents.", "Red heart"),
+        ask("Who is tired?", "Mom", "Omar", "the cat", pic="Broom", then="Mom is tired today."),
+        ask("How does Omar help?", "He cleans the room.", "He goes to sleep.", "He eats a cake.", pic="Boy", then="Omar helps her clean the room."),
+        ask("Dad calls you. What do you say?", "Yes, Dad. I am coming!", "No, I will not come!", "It is a ball.", pic="Man", then="Yes, Dad. I am coming!"),
+        speak("Can I help you, Mom?", "Woman"), speak("I love my mom and dad.", "Man:Woman:Boy:Girl"),
+        build("I help my mom and dad.", "Broom")]),
+    ("Sharing", [
+        page("Sara has two apples. Her friend has no food.", "scene:grass|Red apple@30,66,36|Red apple@70,66,36"),
+        page("Sara gives one apple to her friend.", "scene:grass|Girl@28,58,44|Red apple@52,68,26|Girl@76,58,44"),
+        page("Now they are both happy.", "scene:grass|Girl@30,60,46|Girl@70,60,46"),
+        page("We share with our neighbors too.", "House with garden"),
+        ask("How many apples does Sara have?", "two", "ten", "six", pic="scene:grass|Red apple@30,66,36|Red apple@70,66,36", then="Sara has two apples."),
+        ask("What does Sara do?", "She shares.", "She hides.", "She sleeps.", pic="Red apple", then="Sara gives one apple to her friend."),
+        speak("Do you want some of my food?", "Red apple"), speak("I like to share my toys.", "Teddy bear"),
+        build("We share with our friends.", "Red apple")]),
+    ("Telling the Truth", [
+        page("Adam plays ball in the house. Crash!", "scene:room|Boy@28,56,46|Soccer ball@56,78,26|Collision@78,56,34"),
+        page("A cup falls down. It breaks.", "scene:room|Teacup without handle@44,64,40|Collision@72,68,34"),
+        page("Adam tells Mom the truth. I did it. I am sorry.", "scene:room|Woman@30,54,48|Boy@70,62,42"),
+        page("Mom is not angry. She is proud of him.", "scene:room|Woman@32,54,48|Boy@68,62,42|Red heart@50,24,22"),
+        ask("What breaks?", "a cup", "a bed", "a car", pic="Collision", then="A cup falls down. It breaks."),
+        ask("What does Adam say?", "I did it. I am sorry.", "The cat did it!", "It is raining.", pic="Boy", then="Adam tells Mom the truth."),
+        ask("Is it good to tell the truth?", "yes", "no", "never", pic="Thumbs up", then="It is good to tell the truth."),
+        speak("I am sorry. It was me.", "Boy"), speak("I always tell the truth.", "Thumbs up"),
+        build("I tell the truth.", "Thumbs up")]),
+    ("Clean and Tidy", [
+        page("Muslims like to be clean.", "Bubbles"),
+        page("We wash before we pray.", "Droplet"),
+        page("We brush our teeth and wear clean clothes.", "scene:room|Toothbrush@32,52,44|T-shirt@70,52,46"),
+        page("We put our toys away.", "scene:room|Teddy bear@34,58,46|Soccer ball@72,66,38"),
+        ask("What do we do before we pray?", "We wash.", "We eat cake.", "We play ball.", pic="Droplet", then="We wash before we pray."),
+        ask("Where do we put our toys?", "in the box", "in the soup", "on the road", pic="Teddy bear", then="We put our toys away."),
+        speak("My hands and face are clean.", "Soap"), speak("I put my toys away.", "Teddy bear"),
+        build("We wash before we pray.", "Droplet")]),
+    ("MashaAllah, InshaAllah", [
+        page("Hana draws a beautiful picture.", "scene:room|Girl@32,56,48|Artist palette@74,60,42"),
+        page("Dad says MashaAllah! It is lovely.", "scene:room|Man@34,54,50|Red heart@72,46,30"),
+        page("Can we go to the park tomorrow?", "scene:grass|Girl@30,64,44|Deciduous tree@72,46,60"),
+        page("Dad says InshaAllah. It means: if Allah wills.", "scene:grass|Man@50,58,54"),
+        ask("We see something beautiful. What do we say?", "MashaAllah!", "Go away!", "Good night.", pic="Rose", then="MashaAllah!"),
+        ask("We talk about tomorrow. What do we say?", "InshaAllah.", "It is a sock.", "I am full.", pic="Sunrise", then="InshaAllah."),
+        speak("InshaAllah, I will see you tomorrow.", "Waving hand"), speak("MashaAllah, your picture is beautiful!", "Artist palette"),
+        build("Your picture is beautiful.", "Artist palette")]),
+    ("Kind to Animals", [
+        page("A little cat is thirsty.", "scene:grass|Cat@50,60,52"),
+        page("Omar gives the cat some water.", "scene:grass|Boy@28,56,44|Cat@72,62,40|Droplet@50,72,22"),
+        page("The cat drinks and drinks. She is happy.", "scene:grass|Cat@50,58,52|Red heart@74,26,22"),
+        page("Allah loves people who are kind.", "Red heart"),
+        ask("What does the cat want?", "water", "a book", "a hat", pic="Cat", then="A little cat is thirsty."),
+        ask("How do we touch a cat?", "softly", "with a shoe", "with a car", pic="Cat", then="We touch a cat softly."),
+        speak("I am kind to animals.", "Cat"), speak("The bird needs some water.", "Bird"),
+        build("We are kind to animals.", "Rabbit")]),
+    ("Ramadan and Eid", [
+        page("It is Ramadan. Mom and Dad do not eat in the day.", "scene:grass|Mosque@50,48,66"),
+        page("The sun goes down. We eat dates together.", "scene:night|Crescent moon@72,26,32|House@36,68,46"),
+        page("After Ramadan, it is Eid!", "scene:night|Crescent moon@50,36,44|Star@24,30,18|Star@78,60,18"),
+        page("We wear new clothes and say Eid Mubarak!", "scene:room|Dress@32,54,48|T-shirt@72,54,46"),
+        ask("When do we eat dates?", "when the sun goes down", "in the middle of a race", "under the bed", pic="Crescent moon", then="The sun goes down. We eat dates together."),
+        ask("What comes after Ramadan?", "Eid", "Monday", "school", pic="Mosque", then="After Ramadan, it is Eid!"),
+        ask("What do we say on Eid?", "Eid Mubarak!", "Good night!", "Stop!", pic="Wrapped gift", then="We say Eid Mubarak!"),
+        speak("Eid Mubarak, my friend!", "Wrapped gift"), speak("I have new clothes for Eid.", "T-shirt"),
+        build("We eat dates together.", "House")]),
+]
+
 # The first topic is the main one: the Play button gives a conversation, then
 # something else, then the next conversation.
 TOPICS = [
     ("talk", "Let's Talk", "scene:none|Girl@28,56,56|Boy@72,56,56", "00A6A6", TALK),
     ("stories", "Stories", "Open book", "8338EC", [(t, [page(t, p)] + s + [speak(x["text"], x["picture"]) for x in (s[0], s[4])]) for t, p, s in STORIES]),
+    ("manners", "Islamic Manners", "Mosque", "2A9D8F", MANNERS),
     ("follow", "Listen and Do", "Ear", "E76F51", [(None, s) for s in FOLLOW]),
     ("doing", "Actions", "Man running", "F3722C", [(None, s) for s in DOING]),
     ("opposites", "Opposites", "scene:none|Elephant@38,42,74|Mouse@80,80,34", "3A86FF", [(None, s) for s in OPPOSITES]),

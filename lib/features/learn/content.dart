@@ -186,11 +186,37 @@ class LearnTopic {
   String get pictureAsset => 'assets/learn/pictures/$picture.webp';
 }
 
+/// A talk for two people, who take a part each and then change.
+class LearnDuo {
+  LearnDuo.fromJson(int number, Map<String, dynamic> json)
+    : id = 'together_$number',
+      title = json['title'] as String,
+      picture = json['picture'] as String,
+      parts = List<String>.from(json['parts'] as List),
+      lines = List<String>.from(json['lines'] as List);
+
+  final String id;
+  final String title;
+  final String picture;
+
+  /// Who the two are, such as Shopkeeper and Customer. The first one starts.
+  final List<String> parts;
+  final List<String> lines;
+
+  late final List<ScriptStep> steps = [
+    for (final line in lines) ScriptStep(type: ScriptType.speak, text: line, picture: picture),
+  ];
+}
+
 /// All topics, read from `assets/learn/content.json`
 /// (written by `tool/build_learning_assets.py`).
 class LearnContent {
   LearnContent.fromJson(Map<String, dynamic> json)
-    : topics = [for (final t in json['topics'] as List) LearnTopic.fromJson(t as Map<String, dynamic>)];
+    : topics = [for (final t in json['topics'] as List) LearnTopic.fromJson(t as Map<String, dynamic>)],
+      together = [
+        for (final (i, d) in (json['together'] as List).indexed)
+          LearnDuo.fromJson(i + 1, d as Map<String, dynamic>),
+      ];
 
   static Future<LearnContent> load() async => LearnContent.fromJson(
     jsonDecode(await rootBundle.loadString('assets/learn/content.json')) as Map<String, dynamic>,
@@ -199,6 +225,9 @@ class LearnContent {
   static const levels = [1, 2];
 
   final List<LearnTopic> topics;
+
+  /// Talks for two children.
+  final List<LearnDuo> together;
 
   List<LearnTopic> topicsIn(int level) => topics.where((t) => t.level == level).toList();
 
@@ -224,6 +253,10 @@ class LearnContent {
   late final Map<String, LearnLesson> _byId = {for (final l in allLessons) l.id: l, reviewId: review};
   bool has(String lessonId) => _byId.containsKey(lessonId);
   LearnLesson lesson(String id) => _byId[id]!;
+
+  /// What to call anything a child can finish. Null if it is no longer there.
+  String? titleOf(String id) =>
+      _byId[id]?.title ?? together.where((d) => d.id == id).map((d) => 'Together: ${d.title}').firstOrNull;
 
   late final List<LearnLesson> allLessons = [for (final l in levels) ...path(l)];
 
@@ -268,6 +301,10 @@ abstract final class Say {
   static const sayAgain = 'Now you say it again.';
   static const goodTrying = 'Good trying!';
   static const dayDone = 'You finished today! See you tomorrow!';
+  static const together = 'Talk together';
+  static const whoWith = 'Who will talk with you?';
+  static const changeParts = 'Now change parts!';
+  static const togetherDone = 'You did it together!';
   static const praise = ['Yes!', 'Great job!', 'Well done!'];
 
   static const levelNames = ['Words', 'Talking'];
@@ -292,6 +329,10 @@ abstract final class Say {
     sayAgain,
     goodTrying,
     dayDone,
+    together,
+    whoWith,
+    changeParts,
+    togetherDone,
     ...praise,
     ...levelNames, //
   ];
